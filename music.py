@@ -1,0 +1,425 @@
+import disnake
+from disnake.ext import commands
+import wavelink
+from wavelink.client import WavelinkClient
+
+class Music(commands.Cog):
+    def __init__(self, bot):
+        self.bot=bot
+        if not hasattr(bot, 'wavelink'):
+            self.bot.wavelink=WavelinkClient(bot=self.bot)
+            self.bot.loop.create_task(self.start_nodes())
+    async def start_nodes(self):
+        await self.bot.wait_until_ready()
+        await self.bot.wavelink.initiate_node(
+        host='127.0.0.1',
+        port="2333",
+        password="youshallnotpass",
+        region="russia")
+
+
+    @commands.Cog.listener()
+    async def on_wavelink_node_ready(self, node:wavelink.Node):
+        print(f"Node <{node.identifier}> is now Ready!")
+
+
+    @commands.command()
+    async def join(self, ctx, channel:disnake.VoiceChannel):
+        if channel is None:
+            channel=ctx.author.voice.channel
+        node=await self.bot.wavelink.get_node()
+        player=node.get_player(ctx.guild)
+        if player is not None:
+            if player.is_connected():
+                return await ctx.send(
+                "Я уже нахожусь в голосовом канале")
+            await player.connect(channel.id)
+            await ctx.send(
+            f"Подключён к голосовому каналу {channel.mention}")
+
+
+        @commands.command()
+        async def leave(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if player is not None:
+                if not player.is_connected():
+                    return await ctx.send(
+                    "Я не нахожусь в голосовом канале")
+                await player.disconnect()
+                await ctx.send(
+                "Отключился от голосового канала")
+
+
+        @commands.command()
+        async def play(self, ctx, *, search:str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                await ctx.invoke(self.join)
+            track=await node.get_tracks(search)
+            if not track:
+                return await ctx.send(
+                "Трек не найден")
+            await player.play(track)
+            await ctx.send(
+            f"Играет: {track.title}")
+
+
+        @commands.command()
+        async def pause(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                    "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            await player.pause()
+            await ctx.send(
+            "Музыка поставлена на паузу")
+
+
+        @commands.command()
+        async def resume(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_paused:
+                return await ctx.send(
+                "Музыка не поставлена на паузу")
+            await player.resume()
+            await ctx.send(
+            "Музыка возобновлена")
+
+
+        @commands.command()
+        async def stop(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_stopped:
+                return await ctx.send(
+                "Музыка не остановлена")
+            await player.stop()
+            await ctx.send(
+            "Музыка остановлена")
+
+
+        @commands.command()
+        async def volume(self, ctx, volume:int):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not 0 < volume < 101:
+                return await ctx.send(
+                "Громкость должна быть от 1 до 100")
+            await player.set_volume(volume)
+            await ctx.send(
+            f"Громкость установлена на {volume}%")
+
+
+        @commands.command()
+        async def skip(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send("Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                    "Ничего не играет")
+            await player.skip()
+            await ctx.send(
+            "Трек пропущен")
+
+
+        @commands.command()
+        async def queue(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                    "Ничего не играет")
+            await ctx.send(
+            f"Очередь: {','.join([track.title for track in player.queue])}")
+
+
+        @commands.command()
+        async def remove(self, ctx, index:int):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                    "Ничего не играет")
+            if index > len(player.queue):
+                return await ctx.send(
+                "Трек не найден")
+            track=player.queue[index]
+            player.queue.remove(track)
+            await ctx.send(
+            f"Трек {track.title} удалён из очереди")
+
+
+        @commands.command()
+        async def add(self, ctx, index:int, *, search:str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                    "Ничего не играет")
+            track=await node.get_tracks(search)
+            if not track:
+                return await ctx.send(
+                "Трек не найден")
+            try:
+               track=player.queue[index]
+               player.queue.insert(index, track)
+               await ctx.send(
+               f"Трек {track.title} добавлен в очередь")
+            except IndexError:
+                await ctx.send(
+                "Неверный индекс")
+        
+
+        @commands.command()
+        async def remove(self, ctx, index: int, *, search:str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            track=await node.get_tracks(search)
+            if not track:
+                return await ctx.send(
+                "Трек не найден")
+            try:
+                track=player.queue[index]
+                player.queue.remove(track)
+                await ctx.send(
+                f"Трек {track.title} удалён из очереди")
+            except IndexError:
+                await ctx.send(
+                "Неверный индекс")
+
+
+        @commands.command()
+        async def lyrics(self, ctx, *, search:str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            lyrics=await player.lyrics(search)
+            if not lyrics:
+                return await ctx.send(
+                "Ничего не найдено")
+            await ctx.send(
+            f"Текст песни {search.title}|{lyrics.url}")
+
+
+        @commands.command()
+        async def shuffle(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            player.queue.shuffle()
+            await ctx.send(
+            "Очередь перемешана")
+
+
+        @commands.command()
+        async def np(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            await ctx.send(
+            f"Сейчас играет: {player.track.title}")
+
+
+        @commands.command()
+        async def playlist(self, ctx, *, search:str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            tracks=await node.get_tracks(search)
+            if not tracks:
+                return await ctx.send(
+                "Трек не найден")
+            player.queue.extend(tracks)
+            await ctx.send(
+            f"Плейлист {search} добавлен в очередь")
+
+
+        @commands.command()
+        async def add_playlist(self, ctx, *, search:str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            tracks=await node.get_tracks(search)
+            if not tracks:
+                return await ctx.send(
+                "Трек не найден")
+            player.queue.extend(tracks)
+            await ctx.send(
+            f"Плейлист {search} добавлен")
+
+
+        @commands.command()
+        async def remove_playlist(self, ctx, *, search:str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            tracks=await node.get_tracks(search)
+            if not tracks:
+                return await ctx.send(
+                "Трек не найден")
+            player.queue.remove(tracks)
+            await ctx.send(
+            f"Плейлист {search} удалён")
+
+
+        @commands.command()
+        async def clear_playlist(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            player.queue.clear()
+            await ctx.send(
+            "Плейлист очищен")
+
+
+        @commands.command()
+        async def promote(self, ctx, position: int):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.queue:
+                return await ctx.send(
+                "Очередь пуста")
+            if position < 1 or position > len(player.queue):
+                return await ctx.send(
+                "Некорректный номер трека")
+            track=player.queue[position - 1]
+            player.queue.remove(track)
+            player.queue.insert(0, track)
+            await ctx.send(
+            f"Трек {track.title} продвинут в начало очереди")
+
+
+        @commands.command()
+        async def current(self, ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.current:
+                return await ctx.send(
+                "Сейчас ничего не играет")
+            track=player.current
+            await ctx.send(
+            f"Сейчас играет: {track.title} ({track.uri})")
+            if hasattr(ctx, 'last_message'):
+                try:
+                    await ctx.last_message.delete()
+                except Exception as error:
+                    await ctx.send(f"Не удалось удалить предыдущее сообщение: {error}")
+                ctx.last_message=await ctx.send(
+                f"Сейчас играет: {track.title} ({track.uri})")
+
+
+        @commands.command()
+        async def repeat(ctx, mode: str):
+            valid_modes=['this', 'all', 'off']
+            if mode not in valid_modes:
+                return await ctx.send(
+                "Недопустимый режим! Используйте: this, all, off")
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if mode == 'this':
+                player.repeat_mode='this'
+                await ctx.send(
+                "Режим повторения установлен на: повтор текущей композиции")
+            elif mode == 'all':
+                player.repeat_mode='all'
+                await ctx.send(
+                "Режим повторения установлен на: повтор всей очереди")
+            elif mode == 'off':
+                player.repeat_mode=None
+                await ctx.send(
+                "Режим повторения отключен")
+
+
+        @commands.command()
+        async def restart(ctx):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_paused:
+                return await ctx.send(
+                "Музыка не на паузе")
+            await player.set_pause(False)
+            await ctx.send(
+            "Музыка снова играет")
+
+def setup(bot):
+    bot.add_cog(Music(bot))
