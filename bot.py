@@ -1326,7 +1326,7 @@ f"У пользователя {member.mention} достигнуто максим
             embed.set_image(url=member.avatar.url)
             await ctx.send(embed=embed)
 
-
+            
     @commands.command()
     async def servericon(self, ctx):
         embed=disnake.Embed(
@@ -1338,6 +1338,88 @@ f"У пользователя {member.mention} достигнуто максим
            await ctx.send(embed=embed)
 
 
+    @commands.command()
+    async def ownerinfo(self, ctx):
+        owner=await self.bot.application_info()
+        embed=disnake.Embed(
+        title="Информация о владельце:",
+        colour=000000
+        )
+        embed.add_field(
+        name="Имя владельца:",
+        value=owner.owner.name,
+        inline=True
+        )
+        embed.add_field(
+        name="ID владельца:",
+        value=owner.owner.id,
+        inline=True
+        )
+        if owner.owner.created_at is not None:
+           embed.add_field(
+           name="Дата создания:",
+           value=owner.owner.created_at.strftime("%d.%m.%Y %H:%M:%S"),
+           inline=True
+           )
+        if owner.owner.joined_at is not None:
+           embed.add_field(
+           name="Дата присоединения:",
+           value=owner.owner.joined_at.strftime("%d.%m.%Y %H:%M:%S"),
+           inline=True
+           )
+        if owner.owner.avatar:
+           embed.add_field(
+           name="Ссылка на аватар:",
+           value=owner.owner.avatar.url,
+           inline=True
+           )
+           embed.add_field(
+           name="Статус:",
+           value=status_owner[str(owner.owner.status)],
+           inline=True
+           )
+        if owner.owner.activity is not None:
+           embed.add_field(
+           name="Активность:",
+           value=owner.owner.activity.name,
+           inline=True
+           )
+           embed.add_field(
+           name="Никнейм:",
+           value=owner.owner.display_name,
+           inline=True
+           )
+        if owner.owner.avatar is not None:
+              embed.add_field(
+              name="Ссылка на аватар:",
+              value=owner.owner.avatar.url,
+              inline=True
+              )
+              embed.add_field(
+              name="Упоминание:",
+              value=owner.owner.mention,
+              inline=True
+              )
+              embed.add_field(
+              name="Дискриминатор:",
+              value=owner.owner.discriminator,
+              inline=True
+              )
+              embed.add_field(
+              name="Бот?:",
+              value=owner_bot[str(owner.owner.bot)],
+              inline=True
+              )
+              embed.add_field(
+              name="Самая высокая роль:",
+              value=owner.owner.top_role.mention,
+              inline=True
+              )
+              if owner.owner.avatar:
+                 embed.set_thumbnail(url=owner.owner.avatar.url)
+                 await ctx.send(embed=embed)
+
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def report(self, ctx, member:disnake.Member=None, *, reason:str=None):
