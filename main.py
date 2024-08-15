@@ -15,6 +15,16 @@ async def on_ready():
     print("Бот онлайн")
 
 
+@bot.event
+async def on_disconnect():
+    print("Бот отключился")
+
+
+@bot.event
+async def on_connect():
+    print("Бот подключился")
+
+
 @bot.command()
 async def help(ctx):
     embed1=disnake.Embed(
