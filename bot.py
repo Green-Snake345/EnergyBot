@@ -155,6 +155,35 @@ class Commands(commands.Cog):
 
     @commands.command()
     @commands.has_permissions(administrator=True)
+    async def muted(self, ctx):
+        if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
+            "У вас недостаточно прав чтобы использовать эту команду")
+        muteRole=disnake.utils.get(ctx.guild.roles, id="ID роли")
+        if muteRole:
+            muted=[member for member in ctx.guild.members if muteRole in member.roles]
+            if muted:
+               muted= ', '.join([member.mention for member in muted])
+               embed=disnake.Embed(
+               title="Заглушенные пользователи",
+               colour=000000
+               )
+               embed.add_field(
+               name="Заглушенные пользователи:",
+               value=muted,
+               inline=True
+               )
+               await ctx.send(embed=embed)
+            else:
+                await ctx.send(
+                "Нет заглушенных пользователей")
+        else:
+            await ctx.send(
+            "Роль мута не найдена")
+
+            
+    @commands.command()
+    @commands.has_permissions(administrator=True)
     async def tempmute(self, ctx, member:disnake.Member=None, time:str=None):
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
