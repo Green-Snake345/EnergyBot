@@ -421,5 +421,24 @@ class Music(commands.Cog):
             await ctx.send(
             "Музыка снова играет")
 
+
+        @commands.command()
+        async def search(self, ctx, *, query: str):
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            track=await node.get_tracks(query)
+            if not track:
+                return await ctx.send(
+                "Трек не найден")
+            track=track
+            await ctx.send(
+            f"Найден трек: {track.title}\\nСсылка: {track.uri}")
+
 def setup(bot):
     bot.add_cog(Music(bot))
