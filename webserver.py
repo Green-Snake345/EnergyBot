@@ -17,7 +17,7 @@ def run():
     http_server.serve_forever()
 
 
-def awake():
+def keep_awake():
     t=Thread(target=run)
     t.start()
 
