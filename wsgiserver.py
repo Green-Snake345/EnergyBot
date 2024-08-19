@@ -19,8 +19,7 @@ def awaken_server():
             run_server()
         except Exception as error:
             print(f"Внутренняя ошибка сервера: {str(error)}")
-            print(
-            "Сервер WSGI переход в спящий режим, перезапуск через 5 секунд")
+            print("Сервер WSGI переход в спящий режим, перезапуск через 5 секунд")
             time.sleep(5)
 
 if __name__ == "__main__":
