@@ -3,7 +3,7 @@ from disnake.ext import commands
 from config import settings
 import random2
 import json
-from webserver import awake
+from webserver import keep_awake
 from Cybernator import Paginator
 
 bot=commands.Bot(settings['prefix'],intents=disnake.Intents.all(),case_insensitive=True)
@@ -164,8 +164,10 @@ async def on_message(message):
 
 
 try: 
-   awake()
+   keep_awake()
    bot.run(settings['token'])
+except ConnectionError as error:
+    print(f"Ошибка: {error}")
 except disnake.errors.HTTPException as error:
     print(f"Ошибка: {error}")
 except disnake.errors.LoginFailure as error:
