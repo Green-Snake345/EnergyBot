@@ -13,3 +13,7 @@
 ## 🧐 Информация
 
 * [🧐 Команды информации](informaciya/komandy-informacii.md)
+
+## 🔧 Утилиты
+
+* [🔧 Команда утилит](utility/komanda-utilit.md)
