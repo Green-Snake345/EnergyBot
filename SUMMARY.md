@@ -1,3 +1,3 @@
 # Table of contents
 
-* [Начало работы](README.md)
+* [Добро пожаловать на документацию ForzaBot!](README.md)
