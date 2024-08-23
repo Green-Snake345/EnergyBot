@@ -9,3 +9,7 @@
 ## 👮 Модерация
 
 * [👮 Команды модерации](moderaciya/komandy-moderacii.md)
+
+## 🧐 Информация
+
+* [🧐 Команды информации](informaciya/komandy-informacii.md)
