@@ -6,22 +6,22 @@ description: Вы можете посмотреть что добавилось 
 
 **Добавлено**:
 
-• ��‍♂️ Модерация
+• Модерация
 
 ban, unban, kick, mute, unmute, muted, tempmute, tempban, addrole, removerole, warn, unwarn, warns, resetwarn, timeout, untimeout, clear, report
 
-• �� Веселье
+• Веселье
 
 8ball, random, start\_guess, guess, rps, coinflip, quote
 
-• 🔍 Информация
+• Информация
 
 userinfo, serverinfo, botinfo, emojiinfo, stats, backupinfo, roleinfo, ownerinfo
 
-• 🔧 Утилиты
+• Утилиты
 
 avatar, servericon, set\_gender, reverse, create\_invite, delete\_invite, backup, restore, suggest, feedback
 
-• 🎭Ролевые
+• Ролевые
 
 hug, kiss, kill, bite, cuddle, bonk, blush, cry, dance, wink, pat, lick, smug, smile, yeet, wave, highfive, handhold, nom, slap, poke, leg, cringe, happy, bully, angry, love, laugh, run, shoot, shrug, sip, sleepy, stab, stare, suicide, tease, think, thumbsup, midfing, nervous, nuzzle, peck, pout, wag, yes, nope, tickle, facepalm, sad, punch, lurk, panic, hold, bored, disgust, hi, bye, cheer, die, chase, triggered
