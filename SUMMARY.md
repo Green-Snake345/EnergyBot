@@ -4,7 +4,7 @@
 
 ## 📝 Список изменений
 
-* [🛠️ Список изменений и обновлений](spisok-izmenenii/spisok-izmenenii-i-obnovlenii.md)
+* [🛠️ Изменения](spisok-izmenenii/izmeneniya.md)
 
 ## 👮 Модерация
 
