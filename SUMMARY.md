@@ -2,9 +2,9 @@
 
 * [👋 Добро пожаловать на документацию ForzaBot!](README.md)
 
-## 📝 Изменения
+## 📝 Changes
 
-* [🛠️ Changes](izmeneniya/changes.md)
+* [🛠️ Changes](changes/changes.md)
 
 ## 👮 Модерация
 
