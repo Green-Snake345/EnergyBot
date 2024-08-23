@@ -1,3 +1,7 @@
 # Table of contents
 
-* [Добро пожаловать на документацию ForzaBot!](README.md)
+* [👋 Добро пожаловать на документацию ForzaBot!](README.md)
+
+## 📝 Список изменений
+
+* [🛠️ Список изменений и обновлений](spisok-izmenenii/spisok-izmenenii-i-obnovlenii.md)
