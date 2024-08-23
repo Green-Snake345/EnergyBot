@@ -4,7 +4,7 @@
 
 ## 📝 Изменения
 
-* [🛠️ Изменения](izmeneniya/izmeneniya.md)
+* [🛠️ Changes](izmeneniya/changes.md)
 
 ## 👮 Модерация
 
