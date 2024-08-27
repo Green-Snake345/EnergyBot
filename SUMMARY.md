@@ -17,3 +17,7 @@
 ## 🔧 Utilities
 
 * [🔧 Utilities](utilities/komanda-utilit.md)
+
+## 🎭 RolePlay
+
+* [🎭 RolePlay](roleplay/roleplay.md)
