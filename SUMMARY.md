@@ -12,7 +12,7 @@
 
 ## 🧐 Информация
 
-* [🧐 Команды информации](informaciya/komandy-informacii.md)
+* [🧐 Information](informaciya/information.md)
 
 ## 🔧 Утилиты
 
