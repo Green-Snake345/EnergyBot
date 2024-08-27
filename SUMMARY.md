@@ -10,10 +10,10 @@
 
 * [👮 Moderation](moderaciya/moderation.md)
 
-## 🧐 Информация
+## 🧐 Information
 
-* [🧐 Information](informaciya/information.md)
+* [🧐 Information](information/information.md)
 
-## 🔧 Утилиты
+## 🔧 Utilities
 
-* [🔧 Utilities](utility/komanda-utilit.md)
+* [🔧 Utilities](utilities/komanda-utilit.md)
