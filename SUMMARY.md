@@ -6,9 +6,9 @@
 
 * [🛠️ Changes](changes/changes.md)
 
-## 👮 Модерация
+## 👮 Moderation
 
-* [👮 Moderation](moderaciya/moderation.md)
+* [👮 Moderation](moderation/moderation.md)
 
 ## 🧐 Information
 
