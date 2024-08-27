@@ -8,7 +8,7 @@
 
 ## 👮 Модерация
 
-* [👮 Команды модерации](moderaciya/komandy-moderacii.md)
+* [👮 Moderation](moderaciya/moderation.md)
 
 ## 🧐 Информация
 
