@@ -16,4 +16,4 @@
 
 ## 🔧 Утилиты
 
-* [🔧 Команда утилит](utility/komanda-utilit.md)
+* [🔧 Utilities](utility/komanda-utilit.md)
