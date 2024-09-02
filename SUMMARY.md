@@ -2,22 +2,22 @@
 
 * [👋 Добро пожаловать на документацию ForzaBot!](README.md)
 
-## 📝 Changes
+## 📝 Изменения <a href="#changes" id="changes"></a>
 
 * [🛠️ Изменения](changes/changes.md)
 
-## 👮 Moderation
+## 👮 Модерация <a href="#moderation" id="moderation"></a>
 
 * [👮 Модерация](moderation/moderation.md)
 
-## 🧐 Information
+## 🧐 Информация <a href="#information" id="information"></a>
 
 * [🧐 Информация](information/information.md)
 
-## 🔧 Utilities
+## 🔧 Утилиты <a href="#utilities" id="utilities"></a>
 
-* [🔧 Utilities](utilities/utilities.md)
+* [🔧 Утилиты](utilities/utility.md)
 
-## 🎭 RolePlay
+## 🎭 Ролевые <a href="#roleplay" id="roleplay"></a>
 
 * [🎭 RolePlay](roleplay/roleplay.md)
