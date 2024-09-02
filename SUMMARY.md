@@ -1,4 +1,4 @@
-# Table of contents
+# Содержание
 
 * [👋 Добро пожаловать на документацию ForzaBot!](README.md)
 
