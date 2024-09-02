@@ -1482,5 +1482,33 @@ f"У пользователя {member.mention} достигнуто максим
         )
         await ctx.send(embed=embed)
 
+
+    @commands.command()
+    async def feedback(self, ctx, *, feedback:str):
+         with open(
+             "feedback/{}.feedback".format(str(ctx.message.id)),
+             "w",
+             encoding="utf-8",
+         ) as f:
+             f.write(ctx.stamp + "\n\n" + feedback)
+         await ctx.send(
+         "Отзыв отправлен")
+
+
+ @commands.command()
+ async def banner(self, ctx, member:disnake.Member=None):
+     member=member or ctx.author
+     member=await self.bot.fetch_user(member.id)
+     if member.banner is None:
+        return await ctx.send(
+        "У этого пользователя не установлен баннер")
+     embed=disnake.Embed(
+     title=f"Баннер - {member.mention}",
+     description=f"Ссылка на баннер - {member.banner}",
+     colour=000000
+     )
+     embed.set_image(url=member.banner)
+     await ctx.send(embed=embed)
+
 def setup(bot):
     bot.add_cog(Commands(bot))
