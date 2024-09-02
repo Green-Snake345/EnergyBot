@@ -1,4 +1,4 @@
-# Содержание
+# Table of contents
 
 * [👋 Добро пожаловать на документацию ForzaBot!](README.md)
 
@@ -20,4 +20,4 @@
 
 ## 🎭 Ролевые <a href="#roleplay" id="roleplay"></a>
 
-* [🎭 RolePlay](roleplay/roleplay.md)
+* [🎭 Ролевые](roleplay/roleplay.md)
