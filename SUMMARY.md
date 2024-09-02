@@ -4,15 +4,15 @@
 
 ## 📝 Changes
 
-* [🛠️ Changes](changes/changes.md)
+* [🛠️ Изменения](changes/changes.md)
 
 ## 👮 Moderation
 
-* [👮 Moderation](moderation/moderation.md)
+* [👮 Модерация](moderation/moderation.md)
 
 ## 🧐 Information
 
-* [🧐 Information](information/information.md)
+* [🧐 Информация](information/information.md)
 
 ## 🔧 Utilities
 
