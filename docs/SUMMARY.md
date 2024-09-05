@@ -9,3 +9,7 @@
 ## 🔧 Утилиты <a href="#utilities" id="utilities"></a>
 
 * [🔧 Утилиты](utilities/utilities.md)
+
+## 👮 Модерация <a href="#moderation" id="moderation"></a>
+
+* [👮 Модерация](moderation/moderaciya.md)
