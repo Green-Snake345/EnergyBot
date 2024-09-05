@@ -1,12 +1,8 @@
 # Table of contents
 
-## 👮 Модерация <a href="#moderation" id="moderation"></a>
-
-* [👮 Модерация](../README.md)
-
 ## 🧐 Информация <a href="#information" id="information"></a>
 
-* [🧐 Информация](information/information.md)
+* [🧐 Информация](../README.md)
 
 ## 🔧 Утилиты <a href="#utilities" id="utilities"></a>
 
