@@ -12,4 +12,4 @@
 
 ## 👮 Модерация <a href="#moderation" id="moderation"></a>
 
-* [👮 Модерация](moderation/moderaciya.md)
+* [👮 Модерация](moderation/moderation.md)
