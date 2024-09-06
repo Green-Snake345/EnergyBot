@@ -1,0 +1,7 @@
+---
+description: Список команд ForzaBot 🐺
+---
+
+# 🤖 Команды
+
+<table data-full-width="true"><thead><tr><th>Модерация</th><th>Информация</th><th>Утилиты</th><th>Ролевые</th></tr></thead><tbody><tr><td><code>ban</code> - Заблокировать пользователя</td><td>userinfo - Показывает информацию о пользователе</td><td></td><td></td></tr><tr><td><code>kick</code> - Выгнать пользователя с сервера</td><td></td><td></td><td></td></tr><tr><td><code>unban</code> - Разблокировать пользователя по ID</td><td></td><td></td><td></td></tr><tr><td><code>mute</code> - Отбирает у пользователя возможность отправки сообщений</td><td></td><td></td><td></td></tr><tr><td><code>unmute</code> - Возвращает пользователю возможность отправки сообщений</td><td></td><td></td><td></td></tr><tr><td><code>tempmute</code> - Временно отбирает у пользователя возможность отправки сообщений</td><td></td><td></td><td></td></tr><tr><td><code>muted</code> - Показывает список заглушенных пользователей</td><td></td><td></td><td></td></tr><tr><td><code>warn</code> - Выдаёт предупреждение пользователю</td><td></td><td></td><td></td></tr><tr><td><code>unwarn</code> - Убирает предупреждение с пользователя</td><td></td><td></td><td></td></tr><tr><td><code>warns</code> - Показывает предупреждения пользователя</td><td></td><td></td><td></td></tr><tr><td>resetwarn - Сбрасывает предупреждения пользователя</td><td></td><td></td><td></td></tr></tbody></table>
