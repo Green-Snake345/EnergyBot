@@ -13,3 +13,7 @@
 ## 👮 Модерация <a href="#moderation" id="moderation"></a>
 
 * [👮 Модерация](moderation/moderation.md)
+
+## 🤖 Команды <a href="#commands" id="commands"></a>
+
+* [🤖 Команды](commands/komandy.md)
