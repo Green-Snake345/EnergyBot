@@ -25,6 +25,11 @@ async def on_connect():
     print("Бот подключился")
 
 
+@bot.event
+async def on_resumed():
+    print("Бот снова подключён")
+
+
 @bot.command()
 async def help(ctx):
     embed1=disnake.Embed(
