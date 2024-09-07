@@ -16,4 +16,4 @@
 
 ## 🤖 Команды <a href="#commands" id="commands"></a>
 
-* [🤖 Команды](commands/komandy.md)
+* [🤖 Команды](commands/commands.md)
