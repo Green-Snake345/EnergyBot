@@ -1510,5 +1510,17 @@ f"У пользователя {member.mention} достигнуто максим
      embed.set_image(url=member.banner)
      await ctx.send(embed=embed)
 
+
+@commands.command()
+async def poll(self, ctx, *, message:str=None):
+    embed=disnake.Embed(
+     title="Опрос",
+     description=f"{message}",
+     colour=000000
+     )
+     message=await ctx.channel.send(embed=embed)
+     await message.add_reaction(👍)
+     await message.add_rection(👎)
+
 def setup(bot):
     bot.add_cog(Commands(bot))
