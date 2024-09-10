@@ -1,6 +1,7 @@
 # Table of contents
 
-* [👋 Приветствуем тебя, друг!](../README.md)
+* [Главная](../README.md)
+  * [👋 Приветствуем тебя, друг!](glavnaya/untitled.md)
 
 ## 🧐 Информация <a href="#information" id="information"></a>
 
