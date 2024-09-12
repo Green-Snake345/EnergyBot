@@ -17,3 +17,7 @@
 ## 🤖 Команды <a href="#commands" id="commands"></a>
 
 * [🤖 Команды](commands/commands.md)
+
+## FAQ <a href="#question-answer" id="question-answer"></a>
+
+* [Часто задаваемые вопросы](question-answer/chasto-zadavaemye-voprosy.md)
