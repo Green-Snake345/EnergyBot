@@ -1536,5 +1536,42 @@ async def poll(self, ctx, *, message:str=None):
      await ctx.send(embed=embed)
      await self.bot.close()
 
+
+@commands.command()
+@commands.is_owner()
+async def login(self, ctx):
+    embed=disnake.Embed(
+    title="Вход",
+    description="Подключение бота...",
+    colour=000000
+    )
+    await ctx.send(embed=embed)
+    await self.bot.login()
+
+
+@commands.command()
+async def reputation(self, ctx, reputation:str=None, member:disnake.Member=None):
+    if reputation is None:
+       return await ctx.send(
+       "Укажите репутацию")
+    if member is None:
+       return await ctx.send(
+       "Укажите пользователя")
+    if reputation == "Нравится":
+       await ctx.send(
+       f"{ctx.author.mention} оценил {member.mention}")
+    elif reputation == "Не нравится":
+         await ctx.send(
+         f"{ctx.author.mention} не оценил {member.mention}")
+    elif reputation == "Позор":
+         await ctx.send(
+         f"{ctx.author.mention} не очень оценил {member.mention}")
+    elif reputation == "Супер":
+         await ctx.send(
+         f"{ctx.author.mention} очень оценил {member.mention}")
+    else:
+         await ctx.send(
+         "Пожалуйста, укажите корректную репутацию")
+
 def setup(bot):
     bot.add_cog(Commands(bot))
