@@ -18,6 +18,6 @@
 
 * [🤖 Команды](commands/commands.md)
 
-## FAQ <a href="#question-answer" id="question-answer"></a>
+## Вопросы-Ответы <a href="#question-answer" id="question-answer"></a>
 
 * [Часто задаваемые вопросы](question-answer/chasto-zadavaemye-voprosy.md)
