@@ -9,6 +9,8 @@ import platform
 import datetime
 import time
 import psutil
+from humanize import naturalsize
+from os import getpid
 
 warnings={}
 
@@ -1521,6 +1523,18 @@ async def poll(self, ctx, *, message:str=None):
     message=await ctx.channel.send(embed=embed)
     await message.add_reaction(👍)
     await message.add_rection(👎)
+
+
+ @commands.command()
+ @commands.is_owner()
+ async def logout(self, ctx):
+     embed=disnake.Embed(
+     title="Выход",
+     description="Отключение бота...",
+     colour=000000
+     )
+     await ctx.send(embed=embed)
+     await self.bot.close()
 
 def setup(bot):
     bot.add_cog(Commands(bot))
