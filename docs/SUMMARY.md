@@ -17,7 +17,3 @@
 ## 🤖 Команды <a href="#commands" id="commands"></a>
 
 * [🤖 Команды](commands/commands.md)
-
-## Команды и использование <a href="#commands-and-usage" id="commands-and-usage"></a>
-
-* [Команды и использование](commands-and-usage/komandy-i-ispolzovanie.md)
