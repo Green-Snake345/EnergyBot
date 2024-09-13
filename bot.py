@@ -1573,5 +1573,23 @@ async def reputation(self, ctx, reputation:str=None, member:disnake.Member=None)
          await ctx.send(
          "Пожалуйста, укажите корректную репутацию")
 
+
+@commands.command()
+async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None):
+    if member is None:
+        member=ctx.author
+    if nick is None:
+       return await ctx.send(
+       "Пожалуйста, укажите новый никнейм")
+       return
+   try:
+       await member.edit(nick=nick)
+       await ctx.send(
+       f"Никнейм пользователя {member.mention} успешно изменен на **{nick}**")
+  except disnake.HTTPException as error:
+      await ctx.send(
+      f"Произошла ошибка при изменении никнейма: {error}")
+
+
 def setup(bot):
     bot.add_cog(Commands(bot))
