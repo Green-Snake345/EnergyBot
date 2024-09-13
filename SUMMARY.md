@@ -3,7 +3,7 @@
 * [👋 Приветствуем тебя, друг!](README.md)
 * [Содержание раздела](docs/README.md)
   * [👇 Содержание](docs/SUMMARY.md)
-  * [🤖 Команды](docs/commands/README.md)
+  * [🤖 Раздел с командами](docs/commands/README.md)
     * [🤖 Команды](docs/commands/commands.md)
   * [🧐 Раздел команд информации](docs/information/README.md)
     * [🧐 Информация](docs/information/information.md)
