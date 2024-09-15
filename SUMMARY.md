@@ -2,7 +2,9 @@
 
 * [👋 Приветствуем тебя, друг!](README.md)
 * [Содержание раздела](docs/README.md)
-  * [Карта](docs/SUMMARY.md)
+  * [Карта](docs/summary/README.md)
+    * [👮 Раздел команд модерации](docs/summary/moderation/README.md)
+      * [👮 Модерация](docs/summary/moderation/moderaciya.md)
   * [🤖 Раздел команд](docs/commands/README.md)
     * [🤖 Команды](docs/commands/commands.md)
   * [🧐 Раздел команд информации](docs/information/README.md)
@@ -11,5 +13,3 @@
     * [Список обновлений](docs/list-of-updates/updates.md)
   * [🛠️ Раздел команд утилит](docs/utilities/README.md)
     * [🔧 Утилиты](docs/utilities/utilities.md)
-  * [👮 Раздел команд модерации](docs/razdel-komand-moderacii/README.md)
-    * [👮 Модерация](docs/razdel-komand-moderacii/moderation.md)
