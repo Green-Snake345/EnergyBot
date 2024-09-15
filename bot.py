@@ -1409,7 +1409,7 @@ f"У пользователя {member.mention} достигнуто максим
            )
            embed.add_field(
            name="Статус:",
-           value=status_owner[str(owner.owner.status)],
+           value=owner_status[str(owner.owner.status)],
            inline=True
            )
         if owner.owner.activity is not None:
