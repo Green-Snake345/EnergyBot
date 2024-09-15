@@ -58,19 +58,19 @@ class Commands(commands.Cog):
     async def ping(self, ctx):
         await ctx.send(f"Понг! {round(self.bot.latency*1000)}мс")
 
-
+            
     @commands.command()
     async def random(self, ctx):
         await ctx.send(randint(1,100))
 
-
+            
     @commands.command()
     async def say(self, ctx, *, message):
         await ctx.message.delete()
         await ctx.send(
         f"{message}".format(message))
 
-    
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def ban(self, ctx, member:disnake.Member=None, *, reason:str=None):
@@ -87,7 +87,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Пользователь {member.mention} был забанен\nПричина: {reason}")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def kick(self, ctx, member:disnake.Member=None, *, reason:str=None):
@@ -104,7 +104,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Пользователь {member.mention} был кикнут\nПричина: {reason}")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unban(self, ctx, id:int=None):
@@ -122,7 +122,7 @@ class Commands(commands.Cog):
                 await ctx.send(
                 "Пользователь был разбанен")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def mute(self, ctx, member:disnake.Member=None):
@@ -138,7 +138,7 @@ class Commands(commands.Cog):
            await ctx.send(
            f"Пользователь {member.mention} был заглушен")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unmute(self, ctx, member:disnake.Member=None):
@@ -154,7 +154,7 @@ class Commands(commands.Cog):
            await ctx.send(
            f"Пользователь {member.mention} был разглушен")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def muted(self, ctx):
@@ -217,7 +217,7 @@ class Commands(commands.Cog):
         await member.remove_roles(muteRole)
         await ctx.send(f"Пользователь {member.mention} был разглушен")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def tempban(self, ctx, member:disnake.Member=None, time:int=None):
@@ -387,7 +387,7 @@ f"У пользователя {member.mention} достигнуто максим
         reverse=text[::-1]
         await ctx.send(reverse)
 
-
+            
     @commands.command()
     async def set_prefix(self, ctx, prefix:str=None):
         if prefix is None:
@@ -401,7 +401,7 @@ f"У пользователя {member.mention} достигнуто максим
         await ctx.send(
         f"Префикс изменён на {prefix}")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def timeout(self, ctx, member:disnake.Member=None, duration:str=None):        
@@ -431,7 +431,7 @@ f"У пользователя {member.mention} достигнуто максим
         await ctx.send(
         f"{member.mention} получил тайм-аут на {duration}")
 
-
+            
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def untimeout(self, ctx, member:disnake.Member=None):
@@ -445,7 +445,7 @@ f"У пользователя {member.mention} достигнуто максим
         await ctx.send(
         f"Пользователь {member.mention} больше не в тайм-ауте")
 
-    
+            
     @commands.command()
     async def botinfo(self, ctx):
         embed=disnake.Embed(
@@ -574,7 +574,7 @@ f"У пользователя {member.mention} достигнуто максим
         )
         await ctx.send(embed=embed)
 
-
+            
     @commands.command()
     async def userinfo(self, ctx, member:disnake.Member=None):
         if member is None:
@@ -662,7 +662,7 @@ f"У пользователя {member.mention} достигнуто максим
               )
               await ctx.send(embed=embed)
 
-
+            
     @commands.command()
     async def serverinfo(self, ctx):
         embed=disnake.Embed(
@@ -881,7 +881,7 @@ f"У пользователя {member.mention} достигнуто максим
         )
         await ctx.send(embed=embed)
 
-    
+            
     @commands.command()
     async def create_invite(self, ctx):
         try:
@@ -892,7 +892,7 @@ f"У пользователя {member.mention} достигнуто максим
             await ctx.send(
             f"Произошла ошибка при создании приглашения: {error}")
 
-
+            
     @commands.command()
     async def delete_invite(self, ctx, code:str=None):
         if code is None:
@@ -957,7 +957,7 @@ f"У пользователя {member.mention} достигнуто максим
 
 
     @commands.command()
-    async def backup_info(self, ctx):
+    async def backupinfo(self, ctx):
         if ctx.guild.id in backups:
             guild_data=backups[ctx.guild.id]
             embed=disnake.Embed(
@@ -1521,8 +1521,8 @@ async def poll(self, ctx, *, message:str=None):
     colour=000000
     )
     message=await ctx.channel.send(embed=embed)
-    await message.add_reaction(👍)
-    await message.add_rection(👎)
+    await message.add_reaction('👍')
+    await message.add_rection('👎')
 
 
  @commands.command()
@@ -1598,7 +1598,7 @@ async def slowmode(ctx, time:int=None):
         "У вас недостаточно прав чтобы использовать эту команду")
         return
    try:
-       if time == 0
+       if time == 0:
           await ctx.send("Медленный режим выключен")
           await ctx.channel.edit(slowmode_delay=0)
        elif time > 21600:
