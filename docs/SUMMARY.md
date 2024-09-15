@@ -14,9 +14,7 @@ icon: map
 
 * [🔧 Утилиты](utilities/utilities.md)
 
-## 👮 Модерация <a href="#moderation" id="moderation"></a>
 
-* [👮 Модерация](broken-reference)
 
 ## 🤖 Команды <a href="#commands" id="commands"></a>
 
