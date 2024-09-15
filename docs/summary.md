@@ -1,23 +1,13 @@
 ---
 icon: map
+description: >-
+  Приветствуем вас в разделе карты. Ниже приведены пункты которые вы можете
+  посетить.
 ---
 
 # Карта
 
-* [👋 Приветствуем тебя, друг!](../)
-
-## 🧐 Информация <a href="#information" id="information"></a>
-
-* [🧐 Информация](information/information.md)
-
-## 🔧 Утилиты <a href="#utilities" id="utilities"></a>
-
-* [🔧 Утилиты](utilities/utilities.md)
-
-## 🤖 Команды <a href="#commands" id="commands"></a>
-
-* [🤖 Команды](commands/commands.md)
-
-### 👮‍♂️ Модерация <a href="#moderation" id="moderation"></a>
-
-• [👮‍♂️ модерация](moderation/moderation.md)
+* 👋 Приветствуем тебя, друг! - [..](../ "mention")
+* 🤖 Команды - [commands.md](commands/commands.md "mention")
+* 🧐 Информация- [information.md](information/information.md "mention")
+* �� Утилиты - [utilities.md](utilities/utilities.md "mention")
