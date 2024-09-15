@@ -326,7 +326,7 @@ class Commands(commands.Cog):
                        f"Предупреждений: {warnings[member.id]}")
         if warnings[member.id] == 3:
            await ctx.send(
-f"У пользователя {member.mention} достигнуто максимальное количество предупреждений")
+           f"У пользователя {member.mention} достигнуто максимальное количество предупреждений")
 
 
     @commands.command()
