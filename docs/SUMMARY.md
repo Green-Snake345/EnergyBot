@@ -16,7 +16,7 @@ icon: map
 
 ## 👮 Модерация <a href="#moderation" id="moderation"></a>
 
-* [👮 Модерация](moderation/moderation.md)
+* [👮 Модерация](broken-reference)
 
 ## 🤖 Команды <a href="#commands" id="commands"></a>
 
