@@ -11,7 +11,5 @@
     * [Список обновлений](docs/list-of-updates/updates.md)
   * [🛠️ Раздел команд утилит](docs/utilities/README.md)
     * [🔧 Утилиты](docs/utilities/utilities.md)
-  * [👮 Раздел модерации](docs/razdel-moderacii/README.md)
-    * [👮 Модерация](docs/razdel-moderacii/moderaciya.md)
   * [👮 Раздел команд модерации](docs/razdel-komand-moderacii/README.md)
     * [👮 Модерация](docs/razdel-komand-moderacii/moderation.md)
