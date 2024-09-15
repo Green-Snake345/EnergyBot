@@ -13,3 +13,7 @@
     * [👮 Модерация](docs/moderation/moderation.md)
   * [🛠️ Раздел команд утилит](docs/utilities/README.md)
     * [🔧 Утилиты](docs/utilities/utilities.md)
+
+## 👮 Модерация <a href="#moderation" id="moderation"></a>
+
+* [👮 Модерация](moderation/moderaciya.md)
