@@ -46,7 +46,10 @@ bot_activity={
 system={
 "windows": "Windows",
 "linux": "Linux"}
-
+owner_status={"online": "В сети",
+              "offline": "Не в сети",
+              "idle": "Не активен",
+              "dnd": "Не беспокоить"}
 
 class Commands(commands.Cog):
     def __init__(self, bot):
