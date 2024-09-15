@@ -18,3 +18,6 @@ icon: map
 
 * [🤖 Команды](commands/commands.md)
 
+  ## 👮‍♂️ Модерация <a href="#moderation" id="moderation"></a>
+  
+  • [👮‍♂️ модерация](moderation/moderation.md)
