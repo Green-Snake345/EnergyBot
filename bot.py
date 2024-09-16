@@ -80,6 +80,9 @@ class Commands(commands.Cog):
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
+        if member == self.bot.user:
+           return await ctx.send(
+           f"Ты не можешь заблокировать {self.bot.user.mention}")   
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
