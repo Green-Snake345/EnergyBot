@@ -13,3 +13,5 @@
     * [🔧 Утилиты](docs/utilities/utilities.md)
   * [👮 Раздел команд модерации](docs/moderation/README.md)
     * [👮 Модерация](docs/moderation/moderation.md)
+  * [🎵 Раздел музыкальных команд](docs/razdel-muzykalnykh-komand/README.md)
+    * [🎵 Музыка](docs/razdel-muzykalnykh-komand/muzyka.md)
