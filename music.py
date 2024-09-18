@@ -437,7 +437,7 @@ class Music(commands.Cog):
                 "Трек не найден")
             track=track
             await ctx.send(
-            f"Найден трек: {track.title}\\nСсылка: {track.uri}")
+            f"Найден трек: {track.title}\\nСсылка: {track.url}")
 
 def setup(bot):
     bot.add_cog(Music(bot))
