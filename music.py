@@ -1,14 +1,13 @@
 import disnake
 from disnake.ext import commands
 import wavelink
-from wavelink.client import WavelinkClient
 
 class Music(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
         if not hasattr(bot, 'wavelink'):
-            self.bot.wavelink=WavelinkClient(bot=self.bot)
-            self.bot.loop.create_task(self.start_nodes())
+             bot.wavelink=wavelink.Client(bot=self.bot)
+        self.bot.loop.create_task(self.start_nodes())
     async def start_nodes(self):
         await self.bot.wait_until_ready()
         await self.bot.wavelink.initiate_node(
@@ -20,7 +19,7 @@ class Music(commands.Cog):
 
     @commands.Cog.listener()
     async def on_wavelink_node_ready(self, node:wavelink.Node):
-        print(f"Node <{node.identifier}> is now Ready!")
+        print(f"Узел <{node.identifier}> теперь всё готово!")
 
 
     @commands.command()
