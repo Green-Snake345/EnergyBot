@@ -1595,25 +1595,27 @@ async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None
 
 
 @commands.command()
-async def slowmode(ctx, time:int=None):
-    if not ctx.author.guild_permissions.administrator:
-        return await ctx.send(
-        "У вас недостаточно прав чтобы использовать эту команду")
-        return
-   try:
-       if time == 0:
-          await ctx.send("Медленный режим выключен")
-          await ctx.channel.edit(slowmode_delay=0)
-       elif time > 21600:
-           await ctx.send(
-           "Вы не можете установить медленный режим на 6 часов")
-           return
-       else:
-            await ctx.channel.edit(slowmode_delay=time)
-            await ctx.send(f"Медленный режим установлен на {time} секунд")
-except Exception:
-    return await ctx.send(
-    "Упс...")
+async def slowmode(self, ctx, time:int=None):
+        if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
+            "У вас недостаточно прав чтобы использовать эту команду")
+        try:
+           if time == 0:
+             await ctx.send(
+             "Медленный режим выключен")
+             await ctx.channel.edit(slowmode_delay=0)
+           elif time > 21600:
+               await ctx.send(
+               "Вы не можете установить медленный режим на 6 часов")
+               return
+           else:
+               await ctx.channel.edit(slowmode_delay=time)
+               await ctx.send(
+               f"Медленный режим установлен на {time} секунд")
+
+        except Exception:
+            return await ctx.send(
+            "Упс...")
 
 def setup(bot):
     bot.add_cog(Commands(bot))
