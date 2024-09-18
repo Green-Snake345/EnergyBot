@@ -15,3 +15,5 @@
     * [👮 Модерация](docs/moderation/moderation.md)
   * [🎵 Раздел музыкальных команд](docs/razdel-muzykalnykh-komand/README.md)
     * [🎵 Музыка](docs/razdel-muzykalnykh-komand/muzyka.md)
+  * [🎭 Раздел ролевых игр](docs/roleplay/README.md)
+    * [🎭 Ролевые игры](docs/roleplay/rolevye-igry.md)
