@@ -50,6 +50,8 @@ owner_status={"online": "В сети",
               "offline": "Не в сети",
               "idle": "Не активен",
               "dnd": "Не беспокоить"}
+owner_bot={"true": "Да",
+     "false": "Нет"}
 
 class Commands(commands.Cog):
     def __init__(self, bot):
@@ -1500,119 +1502,114 @@ class Commands(commands.Cog):
          "Отзыв отправлен")
 
 
- @commands.command()
- async def banner(self, ctx, member:disnake.Member=None):
-     member=member or ctx.author
-     member=await self.bot.fetch_user(member.id)
-     if member.banner is None:
-        return await ctx.send(
-        "У этого пользователя не установлен баннер")
-     embed=disnake.Embed(
-     title=f"Баннер - {member.mention}",
-     description=f"Ссылка на баннер - {member.banner}",
-     colour=000000
-     )
-     embed.set_image(url=member.banner)
-     await ctx.send(embed=embed)
+    @commands.command()
+    async def banner(self, ctx, member:disnake.Member=None):
+        member=member or ctx.author
+        member=await self.bot.fetch_user(member.id)
+        if member.banner is None:
+           return await ctx.send(
+           "У этого пользователя не установлен баннер")
+        embed=disnake.Embed(
+        title=f"Баннер - {member.mention}",
+        description=f"Ссылка на баннер - {member.banner}",
+        colour=000000
+        )
+        embed.set_image(url=member.banner)
+        await ctx.send(embed=embed)
 
 
-@commands.command()
-async def poll(self, ctx, *, message:str=None):
-    embed=disnake.Embed(
-    title="Опрос",
-    description=f"{message}",
-    colour=000000
-    )
-    message=await ctx.channel.send(embed=embed)
-    await message.add_reaction('👍')
-    await message.add_rection('👎')
+    @commands.command()
+    async def poll(self, ctx, *, message:str=None):
+        embed=disnake.Embed(
+        title="Опрос",
+        description=f"{message}",
+        colour=000000
+        )
+        message=await ctx.channel.send(embed=embed)
+        await message.add_reaction('👍')
+        await message.add_rection('👎')
 
 
- @commands.command()
- @commands.is_owner()
- async def logout(self, ctx):
-     embed=disnake.Embed(
-     title="Выход",
-     description="Отключение бота...",
-     colour=000000
-     )
-     await ctx.send(embed=embed)
-     await self.bot.close()
+    @commands.command()
+    @commands.is_owner()
+    async def logout(self, ctx):
+        embed=disnake.Embed(
+        title="Выход",
+        description="Отключение бота...",
+        colour=000000
+        )
+        await ctx.send(embed=embed)
+        await self.bot.close()
 
 
-@commands.command()
-@commands.is_owner()
-async def login(self, ctx):
-    embed=disnake.Embed(
-    title="Вход",
-    description="Подключение бота...",
-    colour=000000
-    )
-    await ctx.send(embed=embed)
-    await self.bot.login()
+    @commands.command()
+    @commands.is_owner()
+    async def login(self, ctx):
+       embed=disnake.Embed(
+       title="Вход",
+       description="Подключение бота...",
+       colour=000000
+       )
+       await ctx.send(embed=embed)
+       await self.bot.login()
 
 
-@commands.command()
-async def reputation(self, ctx, reputation:str=None, member:disnake.Member=None):
-    if reputation is None:
-       return await ctx.send(
-       "Укажите репутацию")
-    if member is None:
-       return await ctx.send(
-       "Укажите пользователя")
-    if reputation == "Нравится":
-       await ctx.send(
-       f"{ctx.author.mention} оценил {member.mention}")
-    elif reputation == "Не нравится":
-         await ctx.send(
-         f"{ctx.author.mention} не оценил {member.mention}")
-    elif reputation == "Позор":
-         await ctx.send(
-         f"{ctx.author.mention} не очень оценил {member.mention}")
-    elif reputation == "Супер":
-         await ctx.send(
-         f"{ctx.author.mention} очень оценил {member.mention}")
-    else:
-         await ctx.send(
-         "Пожалуйста, укажите корректную репутацию")
-
-
-@commands.command()
-async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None):
-    if member is None:
-        member=ctx.author
-    if nick is None:
-       return await ctx.send(
-       "Пожалуйста, укажите новый никнейм")
-       return
-   try:
-       await member.edit(nick=nick)
-       await ctx.send(
-       f"Никнейм пользователя {member.mention} успешно изменен на **{nick}**")
-  except disnake.HTTPException as error:
-      await ctx.send(
-      f"Произошла ошибка при изменении никнейма: {error}")
-
-
-@commands.command()
-async def slowmode(self, ctx, time:int=None):
-        if not ctx.author.guild_permissions.administrator:
-            return await ctx.send(
-            "У вас недостаточно прав чтобы использовать эту команду")
-        try:
-           if time == 0:
+    @commands.command()
+    async def reputation(self, ctx, reputation:str=None, member:disnake.Member=None):
+        if reputation is None:
+           return await ctx.send(
+           "Укажите репутацию")
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя")
+        if reputation == "Нравится":
+           await ctx.send(
+           f"{ctx.author.mention} оценил {member.mention}")
+        elif reputation == "Не нравится":
              await ctx.send(
-             "Медленный режим выключен")
-             await ctx.channel.edit(slowmode_delay=0)
-           elif time > 21600:
-               await ctx.send(
-               "Вы не можете установить медленный режим на 6 часов")
-               return
-           else:
-               await ctx.channel.edit(slowmode_delay=time)
-               await ctx.send(
-               f"Медленный режим установлен на {time} секунд")
-
+             f"{ctx.author.mention} не оценил {member.mention}")
+        elif reputation == "Позор":
+             await ctx.send(
+             f"{ctx.author.mention} не очень оценил {member.mention}")
+        elif reputation == "Супер":
+             await ctx.send(
+             f"{ctx.author.mention} очень оценил {member.mention}")
+        else:
+            await ctx.send(
+            "Пожалуйста, укажите корректную репутацию")
+                    
+    @commands.command()
+    async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None):
+        if member is None:
+           member=ctx.author
+        if nick is None:
+           return await ctx.send(
+           "Пожалуйста, укажите новый никнейм")
+        try:
+           await member.edit(nick=nick)
+           await ctx.send(
+           f"Никнейм пользователя {member.mention} успешно изменен на **{nick}**")
+        except disnake.HTTPException as error:
+            await ctx.send(
+            f"Произошла ошибка при изменении никнейма: {error}")
+ @commands.command()
+ async def slowmode(self, ctx, time:int=None):
+     if not ctx.author.guild_permissions.administrator:
+         return await ctx.send(
+         "У вас недостаточно прав чтобы использовать эту команду")
+     try:
+        if time == 0:
+           await ctx.send(
+           "Медленный режим выключен")
+            await ctx.channel.edit(slowmode_delay=0)
+        elif time > 21600:
+             await ctx.send(
+             "Вы не можете установить медленный режим на 6 часов")
+             return
+        else:
+            await ctx.channel.edit(slowmode_delay=time)
+            await ctx.send(
+            f"Медленный режим установлен на {time} секунд")
         except Exception:
             return await ctx.send(
             "Упс...")
