@@ -1592,6 +1592,8 @@ class Commands(commands.Cog):
         except disnake.HTTPException as error:
             await ctx.send(
             f"Произошла ошибка при изменении никнейма: {error}")
+
+
  @commands.command()
  async def slowmode(self, ctx, time:int=None):
      if not ctx.author.guild_permissions.administrator:
