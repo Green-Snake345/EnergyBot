@@ -1455,6 +1455,71 @@ class Commands(commands.Cog):
                  embed.set_thumbnail(url=owner.owner.avatar.url)
                  await ctx.send(embed=embed)
 
+
+    @commands.command()
+    async def channelinfo(self, ctx, channel:disnake.TextChannel):
+        embed=disnake.Embed(
+        title="Информация о владельце:",
+        colour=000000
+        )
+        embed.add_field(
+        name="Название:",
+        value=channel.name,
+        inline=True
+        )
+        embed.add_field(
+        name="ID:",
+        value=channel.id,
+        inline=True
+        )
+        if channel.created_at is not None:
+           embed.add_field(
+           name="Дата создания:",
+           value=channel.created_at.strftime("%d.%m.%Y %H:%M:%S"),
+           inline=True
+           )
+           embed.add_field(
+           name="Находится в категории:",
+           value=channel.category.name,
+           inline=True
+           )
+           embed.add_field(
+           name="Тема:",
+           value=channel.topic,
+           inline=True
+           )
+           embed.add_field(
+           name="Тип:",
+           value=channel.type,
+           inline=True
+           )
+           embed.add_field(
+           name="Позиция:",
+           value=channel.position,
+           inline=True
+           )
+           embed.add_field(
+           name="Пользователей:",
+           value=channel.members,
+           inline=True
+           )
+           embed.add_field(
+           name="Ветки:",
+           value=channel.threads,
+           inline=True
+           )
+           embed.add_field(
+           name="Сервер:",
+           value=channel.guild.name,
+           inline=True
+           )
+           embed.add_field(
+           name="Упоминание:",
+           value=channel.mention,
+           inline=True
+           )
+           await ctx.send(embed=embed)
+
             
     @commands.command()
     @commands.has_permissions(administrator=True)
