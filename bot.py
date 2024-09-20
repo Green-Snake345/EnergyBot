@@ -11,6 +11,7 @@ import time
 import psutil
 from humanize import naturalsize
 from os import getpid
+import transliterate
 
 warnings={}
 
@@ -1642,7 +1643,8 @@ class Commands(commands.Cog):
         else:
             await ctx.send(
             "Пожалуйста, укажите корректную репутацию")
-                    
+
+            
     @commands.command()
     async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None):
         if member is None:
@@ -1658,6 +1660,17 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка при изменении никнейма: {error}")
 
+
+   @commands.command()
+    async def translit(self, ctx, *, text:str=None):
+        if text is None:
+           return await ctx.send(
+           "Укажите сообщение")
+        try:
+            result=transliterate.translit(text, reversed=True)
+            await ctx.send(result)
+        except Exception as error:
+            await ctx.send(f"Произошла ошибка: {error}")
 
 def setup(bot):
     bot.add_cog(Commands(bot))
