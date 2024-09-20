@@ -93,3 +93,7 @@ icon: clipboard
 • Добавлена команда resetwarn
 
 • Добавлена команда slowmode
+
+• Добавлена команда change\_nickname
+
+• Добавлена команда translit
