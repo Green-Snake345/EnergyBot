@@ -1533,7 +1533,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка при изменении никнейма: {error}")
 
-  
+            
     @commands.command()
     async def translit(self, ctx, *, text:str=None):
         if text is None:
@@ -1545,7 +1545,6 @@ class Commands(commands.Cog):
         except Exception as error:
             await ctx.send(
             f"Произошла ошибка: {error}")
-
-
+                    
 def setup(bot):
     bot.add_cog(Commands(bot))
