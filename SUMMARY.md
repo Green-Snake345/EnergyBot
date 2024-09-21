@@ -17,3 +17,5 @@
     * [🎵 Музыка](docs/razdel-muzykalnykh-komand/muzyka.md)
   * [🎭 Раздел ролевых игр](docs/roleplay/README.md)
     * [🎭 Ролевые игры](docs/roleplay/rolevye-igry.md)
+  * [Раздел часто задаваемых вопрос](docs/razdel-chasto-zadavaemykh-vopros/README.md)
+    * [Часто задаваемые вопросы](docs/razdel-chasto-zadavaemykh-vopros/chasto-zadavaemye-voprosy.md)
