@@ -10,44 +10,57 @@ import datetime
 import time
 import psutil
 import transliterate
+
 warnings={}
+
 backups={}
+
 games={}
+
 user_genders={}
+
 status_bot={"online": "В сети",
             "offline": "Не в сети",
             "idle": "Не активен",
             "dnd": "Не беспокоить",
             "playing": "Играет в",
             "streaming": "Стримит"}
+
 status={"online": "В сети",
         "offline": "Не в сети",
         "idle": "Не активен",
         "dnd": "Не беспокоить"}
+
 bot={"true": "Да",
      "false": "Нет"}
+
 verification_level={
 "none": "Отсутствует",
 "low": "Низкий",
 "medium": "Средний",
 "high": "Высокий",
 "highest": "Самый высокий"}
+
 bot_activity={
 "playing": "Играет",
 "streaming": "Стримит",
 "listening": "Слушает",
 "watching": "Смотрит"}
+
 system={
 "windows": "Windows",
 "linux": "Linux"}
+
 status_owner={"online": "В сети",
               "offline": "Не в сети",
               "idle": "Не активен",
               "dnd": "Не беспокоить",
               "playing": "Играет в",
               "streaming": "Стримит"}
+
 owner_bot={"true": "Да",
            "false": "Нет"}
+
 class Commands(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
