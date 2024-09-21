@@ -461,7 +461,7 @@ class Music(commands.Cog):
         "Некорректная позиция")
     player.seek(position * 1000)
     await ctx.send(
-    (f"Трек перемотан на {position} секунд назад")
+    f"Трек перемотан на {position} секунд назад")
 
 
 def setup(bot):
