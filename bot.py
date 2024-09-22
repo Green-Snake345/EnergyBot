@@ -1540,7 +1540,20 @@ class Commands(commands.Cog):
 
             
     @commands.command()
-    async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
+    async def translit(self, ctx, *, text:str=None):
+        if text is None:
+           return await ctx.send(
+           "Укажите сообщение")
+        try:
+            result=transliterate.translit(text, reversed=True)
+            await ctx.send(result)
+        except Exception as error:
+            await ctx.send(
+            f"Произошла ошибка: {error}")
+
+            
+     @commands.command()
+     async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
@@ -1562,18 +1575,6 @@ class Commands(commands.Cog):
         else:
             await ctx.send(
             "Пожалуйста, укажите корректную репутацию")
-            
-    @commands.command()
-    async def translit(self, ctx, *, text:str=None):
-        if text is None:
-           return await ctx.send(
-           "Укажите сообщение")
-        try:
-            result=transliterate.translit(text, reversed=True)
-            await ctx.send(result)
-        except Exception as error:
-            await ctx.send(
-            f"Произошла ошибка: {error}")
                     
 def setup(bot):
     bot.add_cog(Commands(bot))
