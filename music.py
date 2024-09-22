@@ -459,10 +459,53 @@ class Music(commands.Cog):
     if position < 0:
         return await ctx.send(
         "Некорректная позиция")
+    player.rewind(position * 1000)
+    await ctx.send(
+    f"Трек перемотан на {position} секунд назад")
+
+
+@commands.command()
+async def seek(self, ctx, position: int=None):
+     if position is None:
+           return await ctx.send(
+           "Укажите позицию")
+        if not position:
+            return await ctx.send(
+            "Позиция не найдена")
+        node=await self.bot.wavelink.get_node()
+        player=node.get_player(ctx.guild)
+    if not player.is_connected:
+        return await ctx.send(
+        "Я не нахожусь в голосовом канале")
+    if not player.is_playing:
+        return await ctx.send(
+        "Ничего не играет")
+    if position < 0:
+        return await ctx.send(
+        "Некорректная позиция")
     player.seek(position * 1000)
     await ctx.send(
     f"Трек перемотан на {position} секунд назад")
 
 
+@commands.command()
+async def forward(self, ctx, seconds: int = None):
+    if seconds is None or seconds < 0:
+       return await ctx.send(
+       "Укажите корректное количество секунд для перемотки вперёд")
+    node=await self.bot.wavelink.get_node()
+    player=node.get_player(ctx.guild)
+    if not player.is_connected:
+        return await ctx.send(
+        "Я не нахожусь в голосовом канале")
+    if not player.is_playing:
+        return await ctx.send(
+        "Ничего не играет")
+        new=player.position + (seconds * 1000)
+        player.seek(new)
+        await ctx.send(
+        f"Трек перемотан вперёд на {seconds} секунд")
+    
+    
 def setup(bot):
     bot.add_cog(Music(bot))
