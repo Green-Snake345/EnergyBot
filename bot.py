@@ -887,6 +887,11 @@ class Commands(commands.Cog):
         value=role.permissions,
         inline=True
         )
+        embed.add_field(
+        name="Интеграция:",
+        value={'Да' if role.is_integration() else 'Нет'},
+        inline=True
+        )
         await ctx.send(embed=embed)
 
   
