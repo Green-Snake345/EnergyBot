@@ -1540,6 +1540,30 @@ class Commands(commands.Cog):
 
             
     @commands.command()
+    async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя")
+        if reputation == "Нравится":
+           await ctx.send(
+           f"{ctx.author.mention} оценил {member.mention}")
+        if reputation == "Не нравится":
+           await ctx.send(
+           f"{ctx.author.mention} не оценил {member.mention}")
+        if reputation == "Не очень":
+           await ctx.send(
+           f"{ctx.author.mention} не очень оценил {member.mention}")
+        if reputation == "Гадость":
+           await ctx.send(
+           f"{ctx.author.mention} съёживается от {member.mention}")
+        if reputation == "Что это такое?":
+           await ctx.send(
+           f"{ctx.author.mention} задаёт вопрос {member.mention}")
+        else:
+            await ctx.send(
+            "Пожалуйста, укажите корректную репутацию")
+            
+    @commands.command()
     async def translit(self, ctx, *, text:str=None):
         if text is None:
            return await ctx.send(
