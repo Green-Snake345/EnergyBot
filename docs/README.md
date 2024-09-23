@@ -6,7 +6,7 @@ description: Здесь показаны разделы которые може�
 
 # Содержание раздела
 
-\[[commands.md](commands/commands.md "mention")] \[[information.md](information/information.md "mention")] \[[list-of-updates](list-of-updates/ "mention")] \[[moderation.md](moderation/moderation.md "mention")] \[[muzyka.md](razdel-muzykalnykh-komand/muzyka.md "mention")] \[  [rolevye-igry.md](roleplay/rolevye-igry.md "mention")]
+\[[commands.md](commands/commands.md "mention")] \[[information.md](information/information.md "mention")] \[[list-of-updates](list-of-updates/ "mention")] \[[moderation.md](moderation/moderation.md "mention")] \[[muzyka.md](razdel-muzykalnykh-komand/muzyka.md "mention")] \[  [rolevye-igry.md](roleplay/roleplay.md "mention")]
 
 ## Описание каждого раздела команд и обновления
 
