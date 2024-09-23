@@ -1550,31 +1550,45 @@ class Commands(commands.Cog):
         except Exception as error:
             await ctx.send(
             f"Произошла ошибка: {error}")
+      
+    @commands.command()
+    async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя")
+        if reputation == "Нравится":
+           await ctx.send(
+           f"{ctx.author.mention} оценил {member.mention}")
+        if reputation == "Не нравится":
+           await ctx.send(
+           f"{ctx.author.mention} не оценил {member.mention}")
+        if reputation == "Не очень":
+           await ctx.send(
+           f"{ctx.author.mention} не очень оценил {member.mention}")
+        if reputation == "Гадость":
+           await ctx.send(
+           f"{ctx.author.mention} съёживается от {member.mention}")
+        if reputation == "Что это такое?":
+           await ctx.send(
+           f"{ctx.author.mention} задаёт вопрос {member.mention}")
+        else:
+            await ctx.send(
+            "Пожалуйста, укажите корректную репутацию")
 
-            
-@commands.command()
-async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
-    if member is None:
-       return await ctx.send(
-       "Укажите пользователя")
-    if reputation == "Нравится":
-       await ctx.send(
-       f"{ctx.author.mention} оценил {member.mention}")
-    if reputation == "Не нравится":
-       await ctx.send(
-       f"{ctx.author.mention} не оценил {member.mention}")
-    if reputation == "Не очень":
-       await ctx.send(
-       f"{ctx.author.mention} не очень оценил {member.mention}")
-    if reputation == "Гадость":
-       await ctx.send(
-       f"{ctx.author.mention} съёживается от {member.mention}")
-   if reputation == "Что это такое?":
-      await ctx.send(
-      f"{ctx.author.mention} задаёт вопрос {member.mention}")
-   else:
-       await ctx.send(
-       "Пожалуйста, укажите корректную репутацию")
+
+    @commands.command()
+    async def lock(ctx, channel:disnake.TextChannel):
+    await channel.set_permissions(ctx.guild.default_role,send_messages=False)
+    await ctx.send(
+    f"Канал {channel.mention} закрыт")
+
+
+    @commands.command()
+    async def unlock(ctx, channel:disnake.TextChannel):
+        await channel.set_permissions(ctx.guild.default_role, send_messages=True)
+        await ctx.send(
+        f"Канал {channe.mention} открыт")
+
                     
 def setup(bot):
     bot.add_cog(Commands(bot))
