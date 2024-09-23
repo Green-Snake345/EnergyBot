@@ -111,7 +111,7 @@ class Animals(commands.Cog):
             await ctx.send(embed=embed)
 
     @commands.command()
-    async def raccon(self, ctx):
+    async def redpanda(self, ctx):
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/red_panda')
             redpandajson=await request.json()
