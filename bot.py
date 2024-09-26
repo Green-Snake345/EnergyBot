@@ -1577,10 +1577,13 @@ class Commands(commands.Cog):
 
 
     @commands.command()
-    async def lock(ctx, channel:disnake.TextChannel):
-    await channel.set_permissions(ctx.guild.default_role,send_messages=False)
-    await ctx.send(
-    f"Канал {channel.mention} закрыт")
+    async def lock(ctx, channel:disnake.TextChannel=None):
+        if channel is None:
+           return await ctx.send(
+           "Укажите канал")
+        await channel.set_permissions(ctx.guild.default_role,send_messages=False)
+        await ctx.send(
+        f"Канал {channel.mention} закрыт")
 
 
     @commands.command()
