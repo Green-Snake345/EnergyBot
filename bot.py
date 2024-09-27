@@ -1550,7 +1550,8 @@ class Commands(commands.Cog):
         except Exception as error:
             await ctx.send(
             f"Произошла ошибка: {error}")
-      
+
+
     @commands.command()
     async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
         if member is None:
@@ -1587,10 +1588,22 @@ class Commands(commands.Cog):
 
 
     @commands.command()
-    async def unlock(ctx, channel:disnake.TextChannel):
+    async def unlock(ctx, channel:disnake.TextChannel=None):
+        if channel is None:
+           return await ctx.send(
+           "Укажите канал")
         await channel.set_permissions(ctx.guild.default_role, send_messages=True)
         await ctx.send(
         f"Канал {channe.mention} открыт")
+
+
+    @bot.command()
+    async def calculator(ctx, *, expression:str=None):
+        try:
+           result=eval(expression)
+        except Exception as error:
+            await ctx.send(
+            f"Ошибка при выполнении математического выражения: {error}")
 
                     
 def setup(bot):
