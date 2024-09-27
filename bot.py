@@ -1557,19 +1557,19 @@ class Commands(commands.Cog):
          if member is None:
             return await ctx.send(
             "Укажите пользователя")
-         if reputation == "Нравится":
+         elif reputation == "Нравится":
             await ctx.send(
             f"{ctx.author.mention} оценил {member.mention}")
-         if reputation == "Не нравится":
+         elif reputation == "Не нравится":
             await ctx.send(
             f"{ctx.author.mention} не оценил {member.mention}")
-         if reputation == "Не очень":
+         elif reputation == "Не очень":
             await ctx.send(
             f"{ctx.author.mention} не очень оценил {member.mention}")
-         if reputation == "Гадость":
+         elif reputation == "Гадость":
             await ctx.send(
             f"{ctx.author.mention} съёживается от {member.mention}")
-         if reputation == "Что это такое?":
+         elif reputation == "Что это такое?":
             await ctx.send(
             f"{ctx.author.mention} задаёт вопрос {member.mention}")
          else:
