@@ -1551,32 +1551,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка: {error}")
 
-
-     @commands.command()
-     async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
-         if member is None:
-            return await ctx.send(
-            "Укажите пользователя")
-         elif reputation == "Нравится":
-            await ctx.send(
-            f"{ctx.author.mention} оценил {member.mention}")
-         elif reputation == "Не нравится":
-            await ctx.send(
-            f"{ctx.author.mention} не оценил {member.mention}")
-         elif reputation == "Не очень":
-            await ctx.send(
-            f"{ctx.author.mention} не очень оценил {member.mention}")
-         elif reputation == "Гадость":
-            await ctx.send(
-            f"{ctx.author.mention} съёживается от {member.mention}")
-         elif reputation == "Что это такое?":
-            await ctx.send(
-            f"{ctx.author.mention} задаёт вопрос {member.mention}")
-         else:
-             await ctx.send(
-             "Пожалуйста, укажите корректную репутацию")
-
-
+            
     @commands.command()
     async def lock(ctx, channel:disnake.TextChannel=None):
         if channel is None:
@@ -1604,6 +1579,31 @@ class Commands(commands.Cog):
         except Exception as error:
             await ctx.send(
             f"Ошибка при выполнении математического выражения: {error}")
+
+            
+    @commands.command()
+     async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
+         if member is None:
+            return await ctx.send(
+            "Укажите пользователя")
+         elif reputation == "Нравится":
+            await ctx.send(
+            f"{ctx.author.mention} оценил {member.mention}")
+         elif reputation == "Не нравится":
+            await ctx.send(
+            f"{ctx.author.mention} не оценил {member.mention}")
+         elif reputation == "Не очень":
+            await ctx.send(
+            f"{ctx.author.mention} не очень оценил {member.mention}")
+         elif reputation == "Гадость":
+            await ctx.send(
+            f"{ctx.author.mention} съёживается от {member.mention}")
+         elif reputation == "Что это такое?":
+            await ctx.send(
+            f"{ctx.author.mention} задаёт вопрос {member.mention}")
+         else:
+             await ctx.send(
+             "Пожалуйста, укажите корректную репутацию")
 
                     
 def setup(bot):
