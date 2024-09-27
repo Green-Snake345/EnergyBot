@@ -1553,7 +1553,7 @@ class Commands(commands.Cog):
 
             
     @commands.command()
-    async def lock(ctx, channel:disnake.TextChannel=None):
+    async def lock(self, ctx, channel:disnake.TextChannel=None):
         if channel is None:
            return await ctx.send(
            "Укажите канал")
@@ -1563,7 +1563,7 @@ class Commands(commands.Cog):
 
 
     @commands.command()
-    async def unlock(ctx, channel:disnake.TextChannel=None):
+    async def unlock(self, ctx, channel:disnake.TextChannel=None):
         if channel is None:
            return await ctx.send(
            "Укажите канал")
@@ -1572,39 +1572,33 @@ class Commands(commands.Cog):
         f"Канал {channe.mention} открыт")
 
 
-    @bot.command()
-    async def calculator(ctx, *, expression:str=None):
+    @commands.command()
+    async def calculator(self, ctx, *, expression:str=None):
         try:
            result=eval(expression)
         except Exception as error:
             await ctx.send(
             f"Ошибка при выполнении математического выражения: {error}")
 
-            
-    @commands.command()
-     async def reputation(self, ctx, member:disnake.Member=None, reputation:int=None)
-         if member is None:
-            return await ctx.send(
-            "Укажите пользователя")
-         elif reputation == "Нравится":
-            await ctx.send(
-            f"{ctx.author.mention} оценил {member.mention}")
-         elif reputation == "Не нравится":
-            await ctx.send(
-            f"{ctx.author.mention} не оценил {member.mention}")
-         elif reputation == "Не очень":
-            await ctx.send(
-            f"{ctx.author.mention} не очень оценил {member.mention}")
-         elif reputation == "Гадость":
-            await ctx.send(
-            f"{ctx.author.mention} съёживается от {member.mention}")
-         elif reputation == "Что это такое?":
-            await ctx.send(
-            f"{ctx.author.mention} задаёт вопрос {member.mention}")
-         else:
-             await ctx.send(
-             "Пожалуйста, укажите корректную репутацию")
 
+    @commands.command()
+    async def randomemoji(self, ctx):
+        emoji=random2.choice(self.bot.emojis)
+        embed=disnake.Embed(
+        description=f"[**Скачать эмодзик**]({emoji.url})",
+        colour=000000
+        )
+        embed.set_author(
+        name=f"Эмодзи с {emoji.guild.name}",
+        icon=emoji.guild.icon.url if emoji.guild.icon else None
+        )
+        embed.add_field(
+        name="ID:",
+        value=emoji.id,
+        inline=True
+        )
+        embed.set_image(url=emoji.url)
+        await ctx.send(embed=embed)
                     
 def setup(bot):
     bot.add_cog(Commands(bot))
