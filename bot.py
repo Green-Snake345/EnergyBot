@@ -1585,7 +1585,7 @@ class Commands(commands.Cog):
     async def randomemoji(self, ctx):
         emoji=random2.choice(self.bot.emojis)
         embed=disnake.Embed(
-        description=f"[**Скачать эмодзик**]({emoji.url})",
+        description=f"[Скачать эмодзи]({emoji.url})",
         colour=000000
         )
         embed.set_author(
