@@ -148,6 +148,17 @@ async def help(ctx):
 
 
 @bot.event
+async def on_command_error(ctx, error):
+    if isinstance(error, commands.CommandNotFound):
+        embed=disnake.Embed(
+        title="Команда не найдена",
+        description=f"Используйте {bot.command_prefix}help чтобы посмотреть весь список доступных команд",
+        colour=FF0000
+        )
+        await ctx.send(embed=embed)
+
+
+@bot.event
 async def on_message(message):
     if message.author == bot.user:
         return
