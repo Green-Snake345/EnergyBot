@@ -1507,7 +1507,7 @@ class Commands(commands.Cog):
         if gender is None:
            return await ctx.send(
            "Укажите свой пол")
-        if not gender:
+        if gender:
            return await ctx.send(
            "Пол не найден")
         if gender.lower() not in ['Мужской', 'Женский']:
@@ -1715,17 +1715,13 @@ class Commands(commands.Cog):
         if member.banner is None:
            return await ctx.send(
            "У этого пользователя не установлен баннер")
-        if not member.banner:
-            return await ctx.send(
-            f"Баннер пользователя {member.mention} не найден")   
         embed=disnake.Embed(
         title=f"Баннер - {member.mention}",
         description=f"Ссылка на баннер - {member.banner}",
         colour=000000
         )
-        if member.banner:
-            embed.set_image(url=member.banner)
-            await ctx.send(embed=embed)
+        embed.set_image(url=member.banner)
+        await ctx.send(embed=embed)
 
   
     @commands.command()
@@ -1741,12 +1737,31 @@ class Commands(commands.Cog):
         try:
            await member.edit(nick=nick)
            await ctx.send(
-           f"Никнейм пользователя {member.mention} успешно изменен на **{nick}**")
+           f"Никнейм пользователя {member.mention} изменён на **{nick}**")
         except disnake.HTTPException as error:
             await ctx.send(
             f"Произошла ошибка при изменении никнейма: {error}")
 
-            
+
+    @commands.command()
+    async def reset_nickname(ctx, member:disnake.Member=None):
+        if member is None:
+           member=ctx.author
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        try:
+           await member.edit(nick=None)
+           await ctx.send(
+           f"Никнейм пользователя {member.mention} сброшен")
+        except disnake.HTTPException as error:
+            await ctx.send(
+            f"Произошла ошибка при сбросе никнейма: {error}")
+        except Exception as error:
+            await ctx.send(
+            f"Произошла непредвиденная ошибка: {error}")
+
+
     @commands.command()
     async def translit(self, ctx, *, text:str=None):
         if text is None:
