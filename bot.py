@@ -92,9 +92,18 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
-        if reason is None:
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if reaction is None:
            return await ctx.send(
            "Укажите причину")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете заблокировать себя")
+        if member and member.top_role.position >= ctx.author.top_role.position:
+           return await ctx.send(
+           "Вы не можете заблокировать пользователя, у которого роль выше вашей роли")
         await member.ban(reason=reason)
         await ctx.send(
         f"Пользователь {member.mention} был забанен\nПричина: {reason}")
@@ -109,9 +118,18 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         if reason is None:
            return await ctx.send(
            "Укажите причину")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете выгнать себя")
+        if member and member.top_role.position >= ctx.author.top_role.position:
+           return await ctx.send(
+           "Вы не можете выгнать пользователя, у которого роль выше вашей роли")
         await member.kick(reason=reason)
         await ctx.send(
         f"Пользователь {member.mention} был кикнут\nПричина: {reason}")
@@ -126,6 +144,9 @@ class Commands(commands.Cog):
         if id is None:
            return await ctx.send(
            "Укажите ID пользователя")
+        if not id:
+            return await ctx.send(
+            "ID не найден")
         users=await ctx.guild.bans()
         member=self.bot.get_user(id=id)
         for ban_user in users:
@@ -144,6 +165,15 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете заглушить себя")
+        if member and member.top_role.position >= ctx.author.top_role.position:
+           return await ctx.send(
+           "Вы не можете заглушить пользователя, у которого роль выше вашей роли")
         muteRole=disnake.utils.get(ctx.guild.roles, id="ID роли")
         if muteRole:
            await member.add_roles(muteRole)
@@ -160,6 +190,15 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете разглушить себя")
+        if member and member.top_role.position >= ctx.author.top_role.position:
+           return await ctx.send(
+           "Вы не можете разглушить пользователя, у которого роль выше вашей роли")
         muteRole=disnake.utils.get(ctx.guild.roles, id="ID роли")
         if muteRole:
            await member.remove_roles(muteRole)
@@ -195,6 +234,7 @@ class Commands(commands.Cog):
             await ctx.send(
             "Роль мута не найдена")
             
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def tempmute(self, ctx, member:disnake.Member=None, time:str=None):
@@ -215,18 +255,40 @@ class Commands(commands.Cog):
         if member is None:
             return await ctx.send(
             "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if not time:
+            return await ctx.send(
+            "Продолжительность не найдена")
+
         if time is None:
            return await ctx.send(
            "Укажите продолжительность")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете заглушить себя на время")
+        if member and member.top_role.position >= ctx.author.top_role.position:
+           return await ctx.send(
+           "Вы не можете заглушить пользователя на время, у которого роль выше вашей роли")
         muteRole=disnake.utils.get(ctx.guild.roles, id="ID роли")
         if not muteRole:
-            return await ctx.send("Роль для мута не найдена")
+            return await ctx.send(
+            "Роль для мута не найдена")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if not time:
+            return await ctx.send(
+            "Продолжительность не найдена")
+
         await member.add_roles(muteRole)
         await ctx.send(
         f"Пользователь {member.mention} был заглушен\nВремя: {time}")
         await asyncio.sleep(int(time_letter)*time_numbers)
         await member.remove_roles(muteRole)
-        await ctx.send(f"Пользователь {member.mention} был разглушен")
+        await ctx.send(
+        f"Пользователь {member.mention} был разглушен")
 
   
     @commands.command()
@@ -234,7 +296,7 @@ class Commands(commands.Cog):
     async def tempban(self, ctx, member:disnake.Member=None, time:int=None):
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
-            "У вас недостаточно прав чтобы использовать эту команду")        
+            "У вас недостаточно прав чтобы использовать эту команду")
         time_str=str(time)
         time_letter=time_str[-1:]
         time_numbers=int(time_str[:-1])
@@ -247,19 +309,31 @@ class Commands(commands.Cog):
                 return 60*60
             if time_letter == 'd':
                 return 60*60*24
-        if member is None:
-            return await ctx.send(
-            "Укажите пользователя")
-        if time is None:
-           return await ctx.send(
-           "Укажите продолжительность")
-        await member.ban()
-        await ctx.send(
-        f"Пользователь {member.mention} был забанен\nВремя: {time}")
-        await asyncio.sleep(int(time_letter)*time_numbers)
-        await member.unban()
-        await ctx.send(
-        f"Пользователь {member.mention} разбанен")
+            if member is None:
+               return await ctx.send(
+               "Укажите пользователя")
+            if time is None:
+               return await ctx.send(
+               "Укажите продолжительность")
+            if member == ctx.author:
+               return await ctx.send(
+               "Вы не можете заблокировать себя")
+            if member and member.top_role.position >= ctx.author.top_role.position:
+               return await ctx.send(
+               "Вы не можете заблокировать пользователя, у которого роль выше вашей роли")
+            if not member:
+                return await ctx.send(
+                "Пользователь не найден")
+            if not time:
+                return await ctx.send(
+                "Продолжительность не найдена")
+            await member.ban()
+            await ctx.send(
+            f"Пользователь {member.mention} был забанен\nВремя: {time}")
+            await asyncio.sleep(int(time_letter)*time_numbers)
+            await member.unban()
+            await ctx.send(
+            f"Пользователь {member.mention} разбанен")
 
   
     @commands.command()
@@ -277,9 +351,12 @@ class Commands(commands.Cog):
         if role in member.roles:
            return await ctx.send(
            "У пользователя уже есть эта роль")
-        if role.position > ctx.author.top_role.position:
-           return await ctx.send(
-           "Вы не можете выдать роль, которая выше вашей роли")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if not role:
+            return await ctx.send(
+            "Роль не найдена")
         if role not in member.roles:
            await member.add_roles(role)
            await ctx.send(
@@ -301,9 +378,12 @@ class Commands(commands.Cog):
         if role is None:
            return await ctx.send(
            "Укажите роль")
-        if role.position > ctx.author.top_role.position:
-           return await ctx.send(
-           "Вы не можете выдать роль, которая выше вашей роли")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if not role:
+            return await ctx.send(
+            "Роль не найдена")
         if role in member.roles:
            await member.remove_roles(role)
            await ctx.send(
@@ -312,7 +392,77 @@ class Commands(commands.Cog):
             await ctx.send(
             f"У пользователя {member.mention} уже нет роли {role.mention}")
 
-  
+
+    @commands.command()
+    @commands.has_permissions(administrator=True)
+    async def temprole(ctx, member:disnake.Member=None, role:disnake.Role=None, duration:int=None):
+        time_str=str(time)
+        time_letter=time_str[-1:]
+        time_numbers=int(time_str[:-1])
+        def t(time_letter):
+            if time_letter == 's':
+                return 1
+            if time_letter == 'm':
+                return 60
+            if time_letter == 'h':
+                return 60*60
+            if time_letter == 'd':
+                return 60*60*24
+            if member is None:
+               return await ctx.send(
+               "Укажите пользователя")
+            if role is None:
+               return await ctx.send(
+               "Укажите роль")
+            if not member:
+                return await ctx.send(
+                "Пользователь не найден")
+            if not duration:
+                return await ctx.send(
+                "Продолжительность не найдена")
+            if not role:
+                return await ctx.send(
+                "Роль не найдена")
+            if role in member.roles:
+               return await ctx.send(
+               "У пользователя уже есть эта роль")
+            if duration is None:
+               return await ctx.send(
+               "Укажите продолжительность")
+            if not member:
+                return await ctx.send(
+                "Пользователь не найден")
+            if role not in member.roles:
+               await member.add_roles(role)
+               await ctx.send(
+               f"Пользователь {member.mention} получает роль {role.mention}")
+               await asyncio.sleep(int(time_letter)*time_numbers)
+               await member.remove_roles(role)
+               await ctx.send(
+               f"У пользователя {member.mention} убрана роль {role.mention}")
+            else:
+                await ctx.send(
+                f"У пользователя {member.mention} уже нет роли {role.mention}")
+
+
+    @commands.command()
+    @commands.has_permissions(administrator=True)
+    async def temproles(self, ctx, member:disnake.Member=None):
+        if member is None:
+            member=ctx.author
+        roles=[role for role in member.roles if role.is_temporary()]
+        if not roles:
+            await ctx.send(
+            "Не найдены активные временные роли")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        else:
+            roles='\n'.join([role.mention for role in roles])
+            await ctx.send(f"Активные временные роли у {member.mention}:\n{roles}")
+
+
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def warn(self, ctx, member:disnake.Member=None, reason:str=None):
@@ -322,9 +472,15 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете выдавать себе предупреждение")
         if reason is None:
            return await ctx.send(
            "Укажите причину")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         if member.id not in warnings:
             warnings[member.id] = 1
         else:
@@ -346,6 +502,12 @@ class Commands(commands.Cog):
         if member is None:
             return await ctx.send(
             "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете выдавать себе предупреждение")
         if member.id in warnings and warnings[member.id] > 0:
             warnings[member.id] -= 1
             await ctx.send(f"Предупреждение с пользователя {member.mention} снято"
@@ -364,6 +526,9 @@ class Commands(commands.Cog):
         if member is None:
             return await ctx.send(
             "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         if member.id in warnings:
             await ctx.send(
             f"У пользователя {member.mention} {warnings[member.id]} предупреждений")
@@ -371,6 +536,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"У пользователя {member.mention} нет предупреждений")
     
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def resetwarn(self, ctx, member:disnake.Member=None):
@@ -380,6 +546,9 @@ class Commands(commands.Cog):
         if member is None:
             return await ctx.send(
             "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         if member.id in warnings:
             warnings[member.id] = 0
             await ctx.send(
@@ -387,7 +556,8 @@ class Commands(commands.Cog):
         else:
             await ctx.send(
             f"У пользователя {member.mention} нет предупреждений")
-    
+
+
     @commands.command()
     async def reverse(self, ctx, *, text:str=None):
         if text is None:
@@ -402,6 +572,9 @@ class Commands(commands.Cog):
         if prefix is None:
            return await ctx.send(
            "Укажите префикс")
+        if not prefix:
+            return await ctx.send(
+            "Указанный префикс не найден")
         with open('prefixes.json', 'r') as f:
             prefixes=json.load(f)
         prefixes[str(ctx.guild.id)]=prefix
@@ -427,6 +600,12 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
             "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if not duration:
+            return await ctx.send(
+            "Продолжительность не найдена")
         if duration is None:
            return await ctx.send(
            "Укажите продолжительность")
@@ -450,10 +629,14 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
             "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         await member.edit(timeout=None)
         await ctx.send(
         f"Пользователь {member.mention} больше не в тайм-ауте")
     
+
     @commands.command()
     async def botinfo(self, ctx):
         embed=disnake.Embed(
@@ -833,6 +1016,9 @@ class Commands(commands.Cog):
         if role is None:
            return await ctx.send(
            "Укажите роль")
+        if not role:
+            return await ctx.send(
+            "Роль не найдена")
         embed=disnake.Embed(
         title="Информация о роли",
         colour=000000
@@ -1007,11 +1193,15 @@ class Commands(commands.Cog):
             await ctx.send(
             "Резервная копия сервера не найдена")
         
+
     @commands.command()
     async def restore(self, ctx, backup_data:dict=None):
         if backup_data is None:
            return await ctx.send(
            "Укажите данные резервной копии сервера")
+        if not backup_data:
+            return await ctx.send(
+            "Данные резервной копии сервера не найдены")
         for role in backup_data["roles"]:
             permissions=disnake.Permissions(role["permissions"])
             await ctx.guild.create_role(name=role["name"],
@@ -1213,6 +1403,7 @@ class Commands(commands.Cog):
         await ctx.send(
         "Игра началась! Угадайте число от 1 до 100")
     
+
     @commands.command()
     async def guess(self, ctx, number:int=None):
         if ctx.channel.id not in games:
@@ -1238,12 +1429,16 @@ class Commands(commands.Cog):
             del games[ctx.channel.id]
             return await ctx.send(
             "Вы угадали число! Поздравляем")
-    
+
+
     @commands.command()
     async def emojiinfo(self, ctx, emoji:disnake.Emoji=None):
         if emoji is None:
            return await ctx.send(
            "Укажите эмодзи")
+        if not emoji:
+            return await ctx.send(
+            "Эмодзи не найден")
         embed=disnake.Embed(
         title="Информация о эмодзи",
         colour=000000
@@ -1312,6 +1507,9 @@ class Commands(commands.Cog):
         if gender is None:
            return await ctx.send(
            "Укажите свой пол")
+        if gender:
+           return await ctx.send(
+           "Пол не найден")
         if gender.lower() not in ['Мужской', 'Женский']:
             await ctx.send(
             "Пожалуйста, укажите корректный пол: 'мужской' или 'женский'")
@@ -1470,6 +1668,9 @@ class Commands(commands.Cog):
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         if reason is None:
            return await ctx.send(
            "Укажите причину")
@@ -1529,7 +1730,10 @@ class Commands(commands.Cog):
            member=ctx.author
         if nick is None:
            return await ctx.send(
-           "Пожалуйста, укажите новый никнейм")
+           "Укажите новый никнейм")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         try:
            await member.edit(nick=nick)
            await ctx.send(
@@ -1557,6 +1761,10 @@ class Commands(commands.Cog):
         if channel is None:
            return await ctx.send(
            "Укажите канал")
+        if not channel:
+            return await ctx.send(
+            "Канал не найден")
+
         await channel.set_permissions(ctx.guild.default_role,send_messages=False)
         await ctx.send(
         f"Канал {channel.mention} закрыт")
@@ -1567,6 +1775,10 @@ class Commands(commands.Cog):
         if channel is None:
            return await ctx.send(
            "Укажите канал")
+        if not channel:
+            return await ctx.send(
+            "Канал не найден")
+
         await channel.set_permissions(ctx.guild.default_role, send_messages=True)
         await ctx.send(
         f"Канал {channe.mention} открыт")
@@ -1574,6 +1786,12 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def calculator(self, ctx, *, expression:str=None):
+        if expression is None:
+           return await ctx.send(
+           "Укажите математическое выражение")
+        if not expression:
+            return await ctx.send(
+            "Математическое выражение не найдено")
         try:
            result=eval(expression)
         except Exception as error:
@@ -1599,6 +1817,64 @@ class Commands(commands.Cog):
         )
         embed.set_image(url=emoji.url)
         await ctx.send(embed=embed)
+
+
+    @commands.command()
+    async def marry(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        embed=disnake.Embed(
+        title="Свадьба",
+        descriptionf"{ctx.author.mention} решил предложить {member.mention} пожениться",
+        colour=000000
+        )
+        await ctx.send(embed=embed)
+        def check(m):
+            return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
+        try:
+           payload=await bot.wait_for('message', check=check, timeout=60.0, check=check)
+           if str(payload.message) == 'Да':
+               await ctx.send(
+               f"{ctx.author.mention} и {member.mention} поженились")
+           elif str(payload.message) == 'Нет':
+               await ctx.send(
+               f"{member.mention} не соглашается пожениться")
+        except asyncio.TimeoutError:
+            await ctx.send(
+            f"{ctx.author.mention} время вышло")
+
+
+    @commands.command()
+    async def divorce(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        embed=disnake.Embed(
+        title="Развод",
+        descriptionf"{ctx.author.mention} решил предложить {member.mention} развестись",
+        colour=000000
+        )
+        await ctx.send(embed=embed)
+        def check(m):
+            return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
+        try:
+           payload=await bot.wait_for('message', check=check, timeout=60.0, check=check)
+           if str(payload.message) == 'Да':
+               await ctx.send(
+               f"{ctx.author.mention} и {member.mention} поженились")
+           elif str(payload.message) == 'Нет':
+               await ctx.send(
+               f"{member.mention} не соглашается разводиться")
+        except asyncio.TimeoutError:
+            await ctx.send(
+            f"{ctx.author.mention} время вышло")
                     
 def setup(bot):
     bot.add_cog(Commands(bot))
