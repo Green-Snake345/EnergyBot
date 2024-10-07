@@ -1507,7 +1507,7 @@ class Commands(commands.Cog):
         if gender is None:
            return await ctx.send(
            "Укажите свой пол")
-        if gender:
+        if not gender:
            return await ctx.send(
            "Пол не найден")
         if gender.lower() not in ['Мужской', 'Женский']:
@@ -1715,13 +1715,17 @@ class Commands(commands.Cog):
         if member.banner is None:
            return await ctx.send(
            "У этого пользователя не установлен баннер")
+        if not member.banner:
+            return await ctx.send(
+            f"Баннер пользователя {member.mention} не найден")   
         embed=disnake.Embed(
         title=f"Баннер - {member.mention}",
         description=f"Ссылка на баннер - {member.banner}",
         colour=000000
         )
-        embed.set_image(url=member.banner)
-        await ctx.send(embed=embed)
+        if member.banner:
+            embed.set_image(url=member.banner)
+            await ctx.send(embed=embed)
 
   
     @commands.command()
