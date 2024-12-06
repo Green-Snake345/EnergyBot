@@ -1867,8 +1867,9 @@ class Commands(commands.Cog):
             await ctx.send(
             f"{ctx.author.mention} время вышло")
 
+            
     @commands.command()
-    async def translate(ctx, lang:str=None,*, text:str=None):
+    async def translate(self, ctx, lang:str=None,*, text:str=None):
         translator=Translator()
         translated=translator.translate(text, dest=lang)
         embed=disnake.Embed(
@@ -1879,6 +1880,46 @@ class Commands(commands.Cog):
         await ctx.send(embed=embed)
 
             
+    @commands.command()
+    async def inviteinfo(self, ctx, url: str):
+        try:
+           invite=await bot.fetch_invite(url)
+    except disnake.NotFound:
+        embed=disnake.Embed(
+        description="Приглашение не найдено...Убедитесь, что ссылка правильная.", 
+        color=0xc80005)
+        return await ctx.send(embed=embed)
+    except disnake.HTTPException:
+        embed=disnake.Embed(
+        description="Произошла ошибка при получении информации о приглашении",
+        colour=0xc80005)
+        return await ctx.send(embed=embed)
+    offline=invite.approximate_member_count - invite.approximate_presence_count
+    link=f"https://discord.gg/{invite.code}"
+    if invite.inviter is not None:
+       inviter=f"Автор: {invite.inviter.name} | {invite.inviter.id} | {invite.inviter.display_name}"
+    else: 
+        await ctx.send(
+        "Автор неизвестен")
+    embed=disnake.Embed(
+    title="Информация о приглашении",
+    description=(
+    f"Код: {invite.code}|{invite_link}\n"
+    f"Сервер: {invite.guild.name}\n"
+    f"ID сервера: {invite.guild.id}\n"
+    f"Канал: {invite.channel.name}\n"
+    f"ID канала: {invite.channel.id}\n"
+    f"{inviter}"),
+    colour=0x2b2d31
+    )
+    embed.add_field(
+    name="По статусам",
+    value=f"Участников: {invite.approximate_member_count}\n"
+          f"Онлайн: {invite.approximate_presence_count}\n"
+          f"Не в сети: {offline}")
+    await ctx.send(embed=embed)
+
+
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
         if member is None:
