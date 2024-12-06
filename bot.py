@@ -1881,7 +1881,10 @@ class Commands(commands.Cog):
 
             
     @commands.command()
-    async def inviteinfo(self, ctx, url: str):
+    async def inviteinfo(self, ctx, url:str=None):
+        if url is None:
+           return await ctx.send(
+           "Укажите ссылку-приглашение")
         try:
            invite=await bot.fetch_invite(url)
     except disnake.NotFound:
@@ -1905,8 +1908,8 @@ class Commands(commands.Cog):
     title="Информация о приглашении",
     description=(
     f"Код: {invite.code}|{invite_link}\n"
-    f"Сервер: {invite.guild.name}\n"
-    f"ID сервера: {invite.guild.id}\n"
+    f"Сервер: {invite.guild.name if invite.guild else 'Персональная ссылка'}"
+    f"ID сервера: {invite.guild.id if invite.guild else 'N/A'}\n"
     f"Канал: {invite.channel.name}\n"
     f"ID канала: {invite.channel.id}\n"
     f"{inviter}"),
