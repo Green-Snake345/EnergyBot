@@ -10,6 +10,7 @@ import datetime
 import time
 import psutil
 import transliterate
+from googletrans import Translator
 
 warnings={}
 
@@ -1866,7 +1867,18 @@ class Commands(commands.Cog):
             await ctx.send(
             f"{ctx.author.mention} время вышло")
 
+    @commands.command()
+    async def translate(ctx, lang:str=None,*, text:str=None):
+        translator=Translator()
+        translated=translator.translate(text, dest=lang)
+        embed=disnake.Embed(
+        title="Перевод на различные языки",
+        description=f"Текст {text} - Язык {lang} - Перевод {translated.text}",
+        colour=000000
+        )
+        await ctx.send(embed=embed)
 
+            
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
         if member is None:
