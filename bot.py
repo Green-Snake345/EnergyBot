@@ -1879,6 +1879,9 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
+    @commands.command()
+    async def autorole(self, ctx, role:disnake.Role=None)
+
             
     @commands.command()
     async def inviteinfo(self, ctx, url:str=None):
