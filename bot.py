@@ -1784,7 +1784,6 @@ class Commands(commands.Cog):
         if not channel:
             return await ctx.send(
             "Канал не найден")
-
         await channel.set_permissions(ctx.guild.default_role,send_messages=False)
         await ctx.send(
         f"Канал {channel.mention} закрыт")
@@ -1798,7 +1797,6 @@ class Commands(commands.Cog):
         if not channel:
             return await ctx.send(
             "Канал не найден")
-
         await channel.set_permissions(ctx.guild.default_role, send_messages=True)
         await ctx.send(
         f"Канал {channe.mention} открыт")
@@ -1879,8 +1877,30 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
+            
     @commands.command()
+    @commands.has_permissions(administrator=True)
     async def autorole(self, ctx, role:disnake.Role=None)
+         if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
+            "У вас недостаточно прав чтобы использовать эту команду")
+         if role.position == 0:
+            return await ctx.send(
+            "Давай отложим `@everyone` для объявлений и общих уведомлений, а автороли сделаем более неповторимыми")
+         if role.is_premium_subscriber():
+            return await ctx.send(
+            "Хм, роль бустера слишком `крутая` для авторолей, она настролько крутая, что я не могу её выдать автоматически")
+         if role.is_integration():
+            return await ctx.send(
+            "Ого, роль интеграции в автороли? Ну, следующий шаг - автоматические сообщения от тостера! Лучше оставим интеграции на их месте и не путаем роли с коробкой печенек")
+         if role.is_bot_managed():
+            return await ctx.send(
+            "Роль приложения? Ну, она такая необычная, что даже автороли не могут её понять")
+         embed=disnake.Embed(
+         description=f"Когда кто-то присоединяется к серверу, роль {role.mention} будет автоматически выдана пользователю",
+         colour=000000
+         )
+         await ctx.send(embed=embed)
 
             
     @commands.command()
