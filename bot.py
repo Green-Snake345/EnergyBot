@@ -61,6 +61,8 @@ status_owner={"online": "В сети",
 
 owner_bot={"true": "Да",
            "false": "Нет"}
+description_guild={
+"none": "Отсутствует"
 
 class Commands(commands.Cog):
     def __init__(self, bot):
@@ -282,7 +284,6 @@ class Commands(commands.Cog):
         if not time:
             return await ctx.send(
             "Продолжительность не найдена")
-
         await member.add_roles(muteRole)
         await ctx.send(
         f"Пользователь {member.mention} был заглушен\nВремя: {time}")
@@ -1007,6 +1008,11 @@ class Commands(commands.Cog):
         embed.add_field(
         name="Премиум-роль:",
         value=ctx.guild.premium_subscriber_role,
+        inline=True
+        )
+        embed.add_field(
+        name="Описание:",
+        value=ctx.guild.decription,
         inline=True
         )
         await ctx.send(embed=embed)
