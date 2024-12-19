@@ -264,7 +264,6 @@ class Commands(commands.Cog):
         if not time:
             return await ctx.send(
             "Продолжительность не найдена")
-
         if time is None:
            return await ctx.send(
            "Укажите продолжительность")
@@ -1012,7 +1011,7 @@ class Commands(commands.Cog):
         )
         embed.add_field(
         name="Описание:",
-        value=ctx.guild.decription,
+        value=bot_activity[str(ctx.guild.description)]
         inline=True
         )
         await ctx.send(embed=embed)
