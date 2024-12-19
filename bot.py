@@ -503,6 +503,9 @@ class Commands(commands.Cog):
         if member is None:
             return await ctx.send(
             "Укажите пользователя")
+        if reason is None:
+           return await ctx.send(
+           "Укажите причину")
         if not member:
             return await ctx.send(
             "Пользователь не найден")
@@ -537,7 +540,37 @@ class Commands(commands.Cog):
             await ctx.send(
             f"У пользователя {member.mention} нет предупреждений")
     
+    @commands.command()
+    async def tempwarn(self, ctx, member:disnake.Member=None, duration:int=None, *, reason:str=None):
+        if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
+            "У вас недостаточно прав чтобы использовать эту команду")
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете выдавать себе предупреждение")
+        if reason is None:
+           return await ctx.send(
+           "Укажите причину")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if member.id in warnings:
+           warnings[member.id] += 1
+        else:
+            warnings[member.id] = 1
+            await ctx.send(
+            f"Пользователь {member.mention} был предупреждён\nПричина: {reason}\nВсего предупреждений: {warnings[member.id]}")
+            if member.id in warnings:
+               warnings[member.id] -= 1
+            if warnings[member.id] == 0:
+               del warnings[member.id]
+                   await ctx.send(
+                   f"У пользователя {member.mention} предупреждение убрано")
 
+                
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def resetwarn(self, ctx, member:disnake.Member=None):
