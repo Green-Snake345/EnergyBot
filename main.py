@@ -153,10 +153,15 @@ async def on_command_error(ctx, error):
         embed=disnake.Embed(
         title="Команда не найдена",
         description=f"Используйте {bot.command_prefix}help чтобы посмотреть весь список доступных команд",
-        colour=FF0000
+        colour=disnake.Colour.red()
         )
         await ctx.send(embed=embed)
-
+    elif isinstance(error, commands.UserInputError):
+          embed=disnake.Embed(
+          title="Неправильное использование команды",
+          description=f"Правильное использование команды: `{ctx.prefix}{ctx.command.name}` ({ctx.command.brief})\nExample: {ctx.prefix}{ctx.command.usage}",
+          colour=disnake.Colour.red()
+          )
 
 @bot.event
 async def on_message(message):
