@@ -30,6 +30,33 @@ async def on_resumed():
     print("Бот снова подключён")
 
 
+@bot.event
+async def on_member_join(member):
+    role=await disnake.utils.get(member.guild.roles, id="ID роли")
+	channel=member.guild.system_channel
+    embed=disnake.Embed(
+    title="Добро пожаловать",
+    description=f"Привет, {member.mention}! Добро пожаловать на сервер",
+    colour=0x000000
+    )
+    if role:
+       await member.add_roles(role)
+       await ctx.send(embed=embed)
+
+
+@bot.event
+async def on_member_remove(member):
+     role=await disnake.utils.get(member.guild.roles, id="ID роли")
+	 channel=member.guild.system_channel
+     embed=disnake.Embed(
+     title="Добро пожаловать",
+     description=f"Привет, {member.mention}! Добро пожаловать на сервер",
+     colour=0x000000
+     )
+     if role:
+        await member.add_roles(role)
+        await ctx.send(embed=embed)
+
 @bot.command()
 async def help(ctx):
     embed1=disnake.Embed(
@@ -153,15 +180,16 @@ async def on_command_error(ctx, error):
         embed=disnake.Embed(
         title="Команда не найдена",
         description=f"Используйте {bot.command_prefix}help чтобы посмотреть весь список доступных команд",
-        colour=disnake.Colour.red()
+        colour=0xFF0000
         )
         await ctx.send(embed=embed)
     elif isinstance(error, commands.UserInputError):
           embed=disnake.Embed(
           title="Неправильное использование команды",
           description=f"Правильное использование команды: `{ctx.prefix}{ctx.command.name}` ({ctx.command.brief})\nExample: {ctx.prefix}{ctx.command.usage}",
-          colour=disnake.Colour.red()
+          colour=0xff0000
           )
+          await ctx.send(embed=embed)
 
 @bot.event
 async def on_message(message):
