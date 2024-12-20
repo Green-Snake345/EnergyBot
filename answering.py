@@ -18,7 +18,7 @@ def get_answer(text: str) -> str:
     text=text.lower()
     answers=[]
     for question, answer in data['answers'].items():
-        similar = text_similarity(text, question.lower())
+        similar=text_similarity(text, question.lower())
         for a in answer:
             answers.append([a, similar])
     shuffle(answers)
