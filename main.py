@@ -33,7 +33,7 @@ async def on_resumed():
 @bot.event
 async def on_member_join(member):
     role=await disnake.utils.get(member.guild.roles, id="ID роли")
-	channel=member.guild.system_channel
+    channel=member.guild.system_channel
     embed=disnake.Embed(
     title="Добро пожаловать",
     description=f"Привет, {member.mention}! Добро пожаловать на сервер",
@@ -47,7 +47,7 @@ async def on_member_join(member):
 @bot.event
 async def on_member_remove(member):
      role=await disnake.utils.get(member.guild.roles, id="ID роли")
-	 channel=member.guild.system_channel
+     channel=member.guild.system_channel
      embed=disnake.Embed(
      title="Добро пожаловать",
      description=f"Привет, {member.mention}! Добро пожаловать на сервер",
