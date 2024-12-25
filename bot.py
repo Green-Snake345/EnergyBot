@@ -1597,6 +1597,7 @@ class Commands(commands.Cog):
     @commands.command()
     async def avatar(self, ctx, *, member:disnake.Member=None):
          member=member if member else ctx.author
+         member.avatar.url if member.avatar else member.default_avatar.url
          embed=disnake.Embed(
          title=member.name + "#" + member.display_name,
          colour=000000
