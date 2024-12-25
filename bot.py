@@ -61,6 +61,7 @@ status_owner={"online": "В сети",
 
 owner_bot={"true": "Да",
            "false": "Нет"}
+
 description_guild={
 "none": "Отсутствует"}
 
