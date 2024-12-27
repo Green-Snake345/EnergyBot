@@ -33,6 +33,7 @@ class Music(commands.Cog):
                 return await ctx.send(
                 "Я уже нахожусь в голосовом канале")
             await player.connect(channel.id)
+            await ctx.message.add_reaction('🎵')
             await ctx.send(
             f"Подключён к голосовому каналу {channel.mention}")
 
@@ -76,6 +77,7 @@ class Music(commands.Cog):
                 return await ctx.send(
                 "Ничего не играет")
             await player.pause()
+            await ctx.message.add_reaction('⏸️')
             await ctx.send(
             "Музыка поставлена на паузу")
 
@@ -91,6 +93,7 @@ class Music(commands.Cog):
                 return await ctx.send(
                 "Музыка не поставлена на паузу")
             await player.resume()
+            await ctx.message.add_reaction('⏯️')
             await ctx.send(
             "Музыка возобновлена")
 
@@ -111,16 +114,22 @@ class Music(commands.Cog):
 
 
         @commands.command()
-        async def volume(self, ctx, volume:int):
+        async def volume(self, ctx, vol:int):
+            try:
+               vol=int(vol)
+            except ValueError:
+                return await ctx.send(
+                "Объём должен быть числом")
+            if vol not in range(0, 101):
+               return await ctx.send(
+               "Громкость может находиться только в диапазоне 0-100")
             node=await self.bot.wavelink.get_node()
             player=node.get_player(ctx.guild)
             if not player.is_connected:
                 return await ctx.send(
                 "Я не нахожусь в голосовом канале")
-            if not 0 < volume < 101:
-                return await ctx.send(
-                "Громкость должна быть от 1 до 100")
-            await player.set_volume(volume)
+            await player.set_volume(vol)
+            await ctx.message.add_reaction('📶')
             await ctx.send(
             f"Громкость установлена на {volume}%")
 
@@ -136,7 +145,7 @@ class Music(commands.Cog):
                     "Ничего не играет")
             await player.skip()
             await ctx.send(
-            "Трек пропущен")
+            "Текущий трек пропущен")
 
 
         @commands.command()
@@ -465,31 +474,60 @@ class Music(commands.Cog):
 
 
 @commands.command()
-async def seek(self, ctx, position: int=None):
-     if position is None:
-           return await ctx.send(
-           "Укажите позицию")
-        if not position:
-            return await ctx.send(
-            "Позиция не найдена")
-        node=await self.bot.wavelink.get_node()
-        player=node.get_player(ctx.guild)
+async def seek(self, ctx, time:str=None):
+    node=await self.bot.wavelink.get_node()
+    player=node.get_player(ctx.guild)
+     if time is None:
+        return await ctx.send(
+        "Укажите время")
+     if not time:
+         return await ctx.send(
+         "Время не найдено")
     if not player.is_connected:
         return await ctx.send(
         "Я не нахожусь в голосовом канале")
     if not player.is_playing:
         return await ctx.send(
         "Ничего не играет")
-    if position < 0:
+    except Exception:
         return await ctx.send(
-        "Некорректная позиция")
-    player.seek(position * 1000)
+        "Не удалось определить время, пожалуйста, используйте правильный формат! И убедитесь, что оно указано не в отрицательных значениях")
+    as_milli=seconds*1000
+    if as_milli > player.current.duration:
+       return await ctx.send(
+       "Эта продолжительность больше, чем продолжительность песни")
+    if time < 0:
+        return await ctx.send(
+        "Некорректное время")
+    player.seek(as_milli)
     await ctx.send(
-    f"Трек перемотан на {position} секунд назад")
+    f"Трек перемотан на {position} секунд назад" % await self.pretty_convert(int(seconds)),)
 
 
 @commands.command()
-async def forward(self, ctx, seconds: int = None):
+async def loop(self, ctx):
+     node=await self.bot.wavelink.get_node()
+     player=node.get_player(ctx.guild)
+     if not player.is_connected:
+         return await ctx.send(
+        "Я не нахожусь в голосовом канале")
+     if not player.is_playing:
+         return await ctx.send(
+         "Ничего не играет")
+    if not player.repeat:
+         player.repeat=True
+         await ctx.send(
+         "Повтор включён")
+         await ctx.message.add_reaction('🔁')
+    else:
+        player.repeat=False
+        await ctx.send(
+        "Повтор выключен")
+        await ctx.message.add_reaction('🔂')
+
+
+@commands.command()
+async def forward(self, ctx, seconds: int=None):
     if seconds is None or seconds < 0:
        return await ctx.send(
        "Укажите корректное количество секунд для перемотки вперёд")
