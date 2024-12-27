@@ -1557,12 +1557,12 @@ class Commands(commands.Cog):
             return
         user_genders[ctx.author.id]=gender.lower()
         await ctx.send(f"Пол установлен: {gender.lower()}")
-
-  
+                
+            
     @commands.command()
     async def suggest(self, ctx, *, suggestion:str=None):
-        channel=disnake.utils.get(ctx.guild.text_channels,
-                                  id='Здесь ID канала для предложений')
+        await ctx.channel.purge(limit=1)
+        channel=disnake.utils.get(ctx.guild.text_channels, id='Здесь ID канала для предложений')
         if not channel:
             return await ctx.send(
             "Канал для предложений не найден")
@@ -1580,6 +1580,7 @@ class Commands(commands.Cog):
         name=ctx.author.display_name,
              icon_url=ctx.author.avatar.url)
         message=await channel.send(embed=embed)
+        await channel.send(f"ID предложения: {message.id}")
         await message.add_reaction('✅')
         await message.add_reaction('❌')
         def check(reaction, user):
@@ -1590,11 +1591,54 @@ class Commands(commands.Cog):
                 )
         reaction, user=await ctx.bot.wait_for('reaction_add', check=check)
         if str(reaction.emoji) == '✅':
-            await ctx.send("Ваше предложение принято")
+            await ctx.send(
+            "Ваше предложение нравится")
         elif str(reaction.emoji) == '❌':
-            await ctx.send("Ваше предложение отклонено")
+            await ctx.send(
+            "Ваше предложение не нравится")
 
-  
+            
+    @commands.command()
+    async def deny(self, ctx, id:int=None,*,reason:str=None):
+        if id is None:
+           return await ctx.send(
+           "Укажите ID")
+        channel=disnake.utils.get(ctx.guild.text_channels, id='Здесь ID канала для предложений')
+        if reason is None:
+           return await ctx.send(
+           "Укажите причину")
+        if channel is None:
+           return await ctx.send(
+           "Укажите канал")
+        message=await channel.fetch_message(id)
+        embed=disnake.Embed(
+        title="Предложение одобрено",
+        description=f"Предложение с ID {message.id} было отказано {ctx.author.mention} | Причина: {reason}",
+        colour=000000
+        )
+        await ctx.channel.send(embed=embed)
+
+            
+    @commands.command()
+    async def approve(self, ctx, id:int=None,*,reason:str=None):
+        if id is None:
+           return await ctx.send(
+           "Укажите ID")
+        channel=disnake.utils.get(ctx.guild.text_channels, id='Здесь ID канала для предложений')
+        if reason is None:
+           return await ctx.send(
+           "Укажите причину")
+        if channel is None:
+           return await ctx.send(
+           "Укажите канал")
+        message=await channel.fetch_message(id)
+        embed=disnake.Embed(
+        title="Предложение одобрено",
+        description=f"Предложение с ID {message.id} было одобрено {ctx.author.mention} | Причина: {reason}",
+        colour=000000
+        )
+        await ctx.channel.send(embed=embed)
+            
     @commands.command()
     async def avatar(self, ctx, *, member:disnake.Member=None):
          member=member if member else ctx.author
