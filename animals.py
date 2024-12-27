@@ -65,7 +65,7 @@ class Animals(commands.Cog):
             request=await session.get('https://some-random-api.com/animal/kangaroo')
             kangaroojson=await request.json()
             embed=disnake.Embed(
-            title="Коварная лиса",
+            title="Прыгающий кенгуру",
             colour=000000
             )
             embed.set_image(url=kangaroojson['link'])
