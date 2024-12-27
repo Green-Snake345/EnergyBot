@@ -25,7 +25,8 @@ status_bot={"online": "В сети",
             "idle": "Не активен",
             "dnd": "Не беспокоить",
             "playing": "Играет в",
-            "streaming": "Стримит"}
+            "streaming": "Стримит",
+            "competing": "Соревнуется в"}
 
 status={"online": "В сети",
         "offline": "Не в сети",
