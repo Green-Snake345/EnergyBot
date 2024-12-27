@@ -1987,6 +1987,21 @@ class Commands(commands.Cog):
 
 
     @commands.command()
+    @commands.is_owner()
+     async def toggle(self, ctx, *, command:str=None):
+         command=self.bot.get_command(command)
+         if command is None:
+            await ctx.send(
+            "Укажите команду")
+        elif ctx.command == command:
+            await ctx.send("You cannot disable this command.")
+        else:
+            command.enabled=not command.enabled
+            ternary="включено" if command.enabled else "выключено"
+            await ctx.send(f"У меня {ternary} {command.qualified_name}")
+
+
+    @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
         if member is None:
            return await ctx.send(
