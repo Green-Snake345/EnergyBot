@@ -54,7 +54,7 @@ async def on_member_remove(member):
      colour=0x000000
      )
      if role:
-        await member.add_roles(role)
+        await member.remove_roles(role)
         await ctx.send(embed=embed)
 
 @bot.command()
