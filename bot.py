@@ -1934,11 +1934,11 @@ class Commands(commands.Cog):
         if not member:
             return await ctx.send(
             "Пользователь не найден")
-            embed=disnake.Embed(
-            title="Свадьба",
-            descriptionf"{ctx.author.mention} решил предложить {member.mention} пожениться",
-            colour=000000
-            )
+        embed=disnake.Embed(
+        title="Свадьба",
+        description=f"{ctx.author.mention} предложил {member.mention} пожениться",
+        colour=000000
+        )
         await ctx.send(embed=embed)
         def check(m):
             return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
@@ -2064,7 +2064,7 @@ class Commands(commands.Cog):
             "Пользователь не найден")
         embed=disnake.Embed(
         title="Развод",
-        descriptionf"{ctx.author.mention} решил предложить {member.mention} развестись",
+        description=f"{ctx.author.mention} решил с {member.mention} развестись",
         colour=000000
         )
         await ctx.send(embed=embed)
