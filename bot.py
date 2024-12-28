@@ -1116,7 +1116,7 @@ class Commands(commands.Cog):
         )
         embed.add_field(
         name="Интеграция:",
-        value={'Да' if role.is_integration() else 'Нет'},
+        value=role.is_integration(),
         inline=True
         )
         await ctx.send(embed=embed)
@@ -1548,7 +1548,7 @@ class Commands(commands.Cog):
         if gender is None:
            return await ctx.send(
            "Укажите свой пол")
-        if gender:
+        if not gender:
            return await ctx.send(
            "Пол не найден")
         if gender.lower() not in ['Мужской', 'Женский']:
@@ -1638,6 +1638,7 @@ class Commands(commands.Cog):
         colour=000000
         )
         await ctx.channel.send(embed=embed)
+
             
     @commands.command()
     async def avatar(self, ctx, *, member:disnake.Member=None):
@@ -1801,6 +1802,9 @@ class Commands(commands.Cog):
         if member.banner is None:
            return await ctx.send(
            "У этого пользователя не установлен баннер")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         embed=disnake.Embed(
         title=f"Баннер - {member.mention}",
         description=f"Ссылка на баннер - {member.banner}",
@@ -1930,11 +1934,11 @@ class Commands(commands.Cog):
         if not member:
             return await ctx.send(
             "Пользователь не найден")
-        embed=disnake.Embed(
-        title="Свадьба",
-        descriptionf"{ctx.author.mention} решил предложить {member.mention} пожениться",
-        colour=000000
-        )
+            embed=disnake.Embed(
+            title="Свадьба",
+            descriptionf"{ctx.author.mention} решил предложить {member.mention} пожениться",
+            colour=000000
+            )
         await ctx.send(embed=embed)
         def check(m):
             return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
@@ -1981,6 +1985,9 @@ class Commands(commands.Cog):
          if role.is_bot_managed():
             return await ctx.send(
             "Роль приложения? Ну, она такая необычная, что даже автороли не могут её понять")
+         if not role:
+             return await ctx.send(
+             "Роль не найдена")
          embed=disnake.Embed(
          description=f"Когда кто-то присоединяется к серверу, роль {role.mention} будет автоматически выдана пользователю",
          colour=000000
@@ -2039,7 +2046,8 @@ class Commands(commands.Cog):
             await ctx.send(
             "Укажите команду")
         elif ctx.command == command:
-            await ctx.send("You cannot disable this command.")
+            await ctx.send(
+            "Вы не можете отключить эту команду")
         else:
             command.enabled=not command.enabled
             ternary="включено" if command.enabled else "выключено"
