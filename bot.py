@@ -73,16 +73,22 @@ class Commands(commands.Cog):
     
     @commands.command()
     async def ping(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         await ctx.send(f"Понг! {round(self.bot.latency*1000)}мс")
 
   
     @commands.command()
     async def random(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         await ctx.send(randint(1,100))
 
   
     @commands.command()
     async def say(self, ctx, *, message):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         await ctx.message.delete()
         await ctx.send(
         f"{message}".format(message))
@@ -91,6 +97,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def ban(self, ctx, member:disnake.Member=None, *, reason:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return    
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -117,6 +125,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def kick(self, ctx, member:disnake.Member=None, *, reason:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return   
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -143,6 +153,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unban(self, ctx, id:int=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -164,6 +176,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def mute(self, ctx, member:disnake.Member=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -189,6 +203,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unmute(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return  
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -214,6 +230,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def muted(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -243,6 +261,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def tempmute(self, ctx, member:disnake.Member=None, time:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return 
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
                 "У вас недостаточно прав чтобы использовать эту команду")
@@ -297,6 +317,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def tempban(self, ctx, member:disnake.Member=None, time:int=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -342,6 +364,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def addrole(self, ctx, member:disnake.Member=None, role:disnake.Role=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -372,6 +396,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def removerole(self, ctx, member:disnake.Member=None, role:disnake.Role=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -399,6 +425,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def temprole(ctx, member:disnake.Member=None, role:disnake.Role=None, duration:int=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         time_str=str(time)
         time_letter=time_str[-1:]
         time_numbers=int(time_str[:-1])
@@ -451,6 +479,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def temproles(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return 
         if member is None:
             member=ctx.author
         roles=[role for role in member.roles if role.is_temporary()]
@@ -469,6 +499,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def warn(self, ctx, member:disnake.Member=None, reason:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -499,6 +531,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unwarn(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -544,6 +578,8 @@ class Commands(commands.Cog):
     
     @commands.command()
     async def tempwarn(self, ctx, member:disnake.Member=None, duration:int=None, *, reason:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -576,6 +612,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def resetwarn(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -596,6 +634,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def reverse(self, ctx, *, text:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if text is None:
            return await ctx.send(
            "Укажите текст")
@@ -605,6 +645,9 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def set_prefix(self, ctx, prefix:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
+                
         if prefix is None:
            return await ctx.send(
            "Укажите префикс")
@@ -622,7 +665,10 @@ class Commands(commands.Cog):
   
     @commands.command()
     @commands.has_permissions(administrator=True)
-    async def timeout(self, ctx, member:disnake.Member=None, duration:str=None):        
+    async def timeout(self, ctx, member:disnake.Member=None, duration:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
+                
         duration_map={
             "s": 60,
             "m": 10*60,
