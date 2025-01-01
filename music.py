@@ -5,8 +5,9 @@ import wavelink
 class Music(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
-        @commands.Cog.listener()
-        async def on_ready(self):
+    @commands.Cog.listener()
+    async def on_ready(self):
+        
             if not hasattr(bot, 'wavelink'):
                 bot.wavelink=wavelink.Client(bot=self.bot)
             self.bot.loop.create_task(self.start_nodes())
