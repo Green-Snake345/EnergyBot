@@ -7,6 +7,7 @@ class Music(commands.Cog):
         self.bot=bot
     @commands.Cog.listener()
     async def on_ready(self):
+        print("Модуль {} загружен".format(self.__class__.__name__))
         
             if not hasattr(bot, 'wavelink'):
                 bot.wavelink=wavelink.Client(bot=self.bot)
