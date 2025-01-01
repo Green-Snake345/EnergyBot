@@ -9,6 +9,8 @@ class Animals(commands.Cog):
       
     @commands.command()
     async def dog(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.ml/img/dog')
             dogjson=await request.json()
@@ -22,6 +24,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def cat(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.ml/img/cat')
             catjson=await request.json()
@@ -35,6 +39,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def bird(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.ml/img/bird')
             birdjson=await request.json()
@@ -48,6 +54,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def fox(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.ml/img/fox')
             foxjson=await request.json()
@@ -61,6 +69,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def kangaroo(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/kangaroo')
             kangaroojson=await request.json()
@@ -74,6 +84,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def koala(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/koala')
             koalajson=await request.json()
@@ -87,6 +99,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def panda(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/panda')
             pandajson=await request.json()
@@ -100,6 +114,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def raccon(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/raccoon')
             raccoonjson=await request.json()
@@ -112,6 +128,8 @@ class Animals(commands.Cog):
 
     @commands.command()
     async def redpanda(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/red_panda')
             redpandajson=await request.json()
