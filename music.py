@@ -78,6 +78,7 @@ class Music(commands.Cog):
                return await ctx.send(
                "Укажите запрос")
             await player.play(track)
+            await ctx.message.add_reaction('🎸')
             await ctx.send(
             f"Играет: {track.title}")
 
