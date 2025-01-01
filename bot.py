@@ -56,9 +56,7 @@ system={
 status_owner={"online": "В сети",
               "offline": "Не в сети",
               "idle": "Не активен",
-              "dnd": "Не беспокоить",
-              "playing": "Играет в",
-              "streaming": "Стримит"}
+              "dnd": "Не беспокоить"}
 
 owner_bot={"true": "Да",
            "false": "Нет"}
@@ -125,8 +123,9 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def kick(self, ctx, member:disnake.Member=None, *, reason:str=None):
-        if isinstance(ctx.channel, disnake.DMChannel):
-            return   
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return    
+                
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -560,6 +559,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def warns(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -646,8 +647,7 @@ class Commands(commands.Cog):
     @commands.command()
     async def set_prefix(self, ctx, prefix:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
-            return
-                
+            return 
         if prefix is None:
            return await ctx.send(
            "Укажите префикс")
@@ -667,8 +667,7 @@ class Commands(commands.Cog):
     @commands.has_permissions(administrator=True)
     async def timeout(self, ctx, member:disnake.Member=None, duration:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
-            return
-                
+            return  
         duration_map={
             "s": 60,
             "m": 10*60,
@@ -705,6 +704,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def untimeout(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -721,6 +722,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def botinfo(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return 
         embed=disnake.Embed(
         title="Информация о боте",
         colour=000000
@@ -850,6 +853,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def userinfo(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if member is None:
            member=ctx.author
         roles=list(member.roles)
@@ -938,6 +943,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def serverinfo(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         embed=disnake.Embed(
         title="Информация о сервере",
         colour=000000
@@ -1100,6 +1107,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def roleinfo(self, ctx, role:disnake.Role=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return    
         if role is None:
            return await ctx.send(
            "Укажите роль")
@@ -1170,6 +1179,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def create_invite(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         try:
             invite=await ctx.channel.create_invite(max_age=0, max_uses=0)
             await ctx.send(
@@ -1181,6 +1192,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def delete_invite(self, ctx, code:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if code is None:
            return await ctx.send(
            "Укажите код приглашения для удаления")
@@ -1203,6 +1216,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def backup(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         guild_data={
         "guild name": ctx.guild.name,
         "channels": [],
@@ -1215,9 +1230,10 @@ class Commands(commands.Cog):
             guild_data["channels"].append(channel_info)
         for role in ctx.guild.roles:
             role_info={
-                "name": role.name,
-                "color": role.color.to_rgb(),
-                "permissions": role.permissions.value}
+            "name": role.name,
+            "color": role.color.to_rgb(),
+            "permissions": role.permissions.value,
+            "position": role.position}
             guild_data["roles"].append(role_info)
         for category in ctx.guild.categories:
             category_info={
@@ -1231,11 +1247,18 @@ class Commands(commands.Cog):
                 guild_data["categories"].append(category_info)
         for emoji in ctx.guild.emojis:
             emoji_info={
-             "name emoji": emoji.name,
-             "url": emoji.url,
-             "animated": emoji.animated,
-             "id emoji": emoji.id}
+            "name emoji": emoji.name,
+            "url": emoji.url,
+            "animated": emoji.animated,
+            "id emoji": emoji.id}
             guild_data["emojis"].append(emoji_info)
+        for sticker in ctx.guild.stickers:
+            sticker_info{
+            "name sticker": sticker.name,
+            "url": sticker.url,
+            "animated": sticker.animated,
+            "id sticker": sticker.id}
+            guild_data["stickers"].append(sticker_info)  
         backups[ctx.guild.id]=guild_data
         await ctx.send(
         f"Резервная копия сервера '{guild_data['guild name']}' сохранена")
@@ -1244,6 +1267,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def backupinfo(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return 
         if ctx.guild.id in backups:
             guild_data=backups[ctx.guild.id]
             embed=disnake.Embed(
@@ -1275,6 +1300,9 @@ class Commands(commands.Cog):
             value=len(guild_data["emojis"]),
             inline=True
             )
+            embed.add_field(
+            name="Количество стикеров резервной копии:",
+            value=len(guild_data["stickers"]
             await ctx.send(embed=embed)
         else:
             await ctx.send(
@@ -1283,6 +1311,9 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def restore(self, ctx, backup_data:dict=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
+                      
         if backup_data is None:
            return await ctx.send(
            "Укажите данные резервной копии сервера")
@@ -1295,7 +1326,7 @@ class Commands(commands.Cog):
             color=disnake.Color(role["color"]), permissions=permissions)
         for category in backup_data["categories"]:
             new_category=await ctx.guild.create_category_channel(category
-                                                                ["category name"])
+                                                         ["category name"])
             for channel in category["channels"]:
                 if channel["type"] == "text":
                    await ctx.guild.create_text_channel(channel["name channel"],
@@ -1520,6 +1551,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def emojiinfo(self, ctx, emoji:disnake.Emoji=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if emoji is None:
            return await ctx.send(
            "Укажите эмодзи")
@@ -1591,6 +1624,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def set_gender(self, ctx, gender:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if gender is None:
            return await ctx.send(
            "Укажите свой пол")
@@ -1607,6 +1642,8 @@ class Commands(commands.Cog):
             
     @commands.command()
     async def suggest(self, ctx, *, suggestion:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         await ctx.channel.purge(limit=1)
         channel=disnake.utils.get(ctx.guild.text_channels, id='Здесь ID канала для предложений')
         if not channel:
@@ -1646,6 +1683,8 @@ class Commands(commands.Cog):
             
     @commands.command()
     async def deny(self, ctx, id:int=None,*,reason:str=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         if id is None:
            return await ctx.send(
            "Укажите ID")
@@ -1667,6 +1706,8 @@ class Commands(commands.Cog):
             
     @commands.command()
     async def approve(self, ctx, id:int=None,*,reason:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if id is None:
            return await ctx.send(
            "Укажите ID")
@@ -1688,6 +1729,8 @@ class Commands(commands.Cog):
             
     @commands.command()
     async def avatar(self, ctx, *, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
          member=member if member else ctx.author
          member.avatar.url if member.avatar else member.default_avatar.url
          embed=disnake.Embed(
@@ -1701,6 +1744,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def servericon(self, ctx):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         embed=disnake.Embed(
         title=ctx.guild.name + "Иконка сервера" + ctx.guild.icon.url,
         colour=000000
@@ -1712,6 +1757,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def ownerinfo(self, ctx):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         owner=await self.bot.application_info()
         embed=disnake.Embed(
         title="Информация о владельце:",
@@ -1795,6 +1842,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def report(self, ctx, member:disnake.Member=None, *, reason:str=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -1831,6 +1880,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def feedback(self, ctx, *, feedback:str):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return   
         with open(
             "feedback/{}.feedback".format(str(ctx.message.id)),
             "w",
@@ -1843,6 +1894,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def banner(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         member=member or ctx.author
         member=await self.bot.fetch_user(member.id)
         if member.banner is None:
@@ -1862,6 +1915,8 @@ class Commands(commands.Cog):
   
     @commands.command()
     async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         if member is None:
            member=ctx.author
         if nick is None:
@@ -1881,6 +1936,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def reset_nickname(ctx, member:disnake.Member=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return 
         if member is None:
            member=ctx.author
         if not member:
@@ -1900,6 +1957,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def translit(self, ctx, *, text:str=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         if text is None:
            return await ctx.send(
            "Укажите сообщение")
@@ -1913,6 +1972,8 @@ class Commands(commands.Cog):
             
     @commands.command()
     async def lock(self, ctx, channel:disnake.TextChannel=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         if channel is None:
            return await ctx.send(
            "Укажите канал")
@@ -1926,6 +1987,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def unlock(self, ctx, channel:disnake.TextChannel=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         if channel is None:
            return await ctx.send(
            "Укажите канал")
@@ -1939,6 +2002,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def calculator(self, ctx, *, expression:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if expression is None:
            return await ctx.send(
            "Укажите математическое выражение")
@@ -1954,6 +2019,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def randomemoji(self, ctx):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return
         emoji=random2.choice(self.bot.emojis)
         embed=disnake.Embed(
         description=f"[Скачать эмодзи]({emoji.url})",
@@ -1974,6 +2041,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def marry(self, ctx, member:disnake.Member=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
@@ -2003,6 +2072,8 @@ class Commands(commands.Cog):
             
     @commands.command()
     async def translate(self, ctx, lang:str=None,*, text:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         translator=Translator()
         translated=translator.translate(text, dest=lang)
         embed=disnake.Embed(
@@ -2015,7 +2086,9 @@ class Commands(commands.Cog):
             
     @commands.command()
     @commands.has_permissions(administrator=True)
-    async def autorole(self, ctx, role:disnake.Role=None)
+    async def autorole(self, ctx, role:disnake.Role=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return    
          if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -2043,6 +2116,8 @@ class Commands(commands.Cog):
             
     @commands.command()
     async def inviteinfo(self, ctx, url:str=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return    
         if url is None:
            return await ctx.send(
            "Укажите ссылку-приглашение")
@@ -2087,6 +2162,8 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.is_owner()
      async def toggle(self, ctx, *, command:str=None):
+          if isinstance(ctx.channel, disnake.DMChannel):
+              return   
          command=self.bot.get_command(command)
          if command is None:
             await ctx.send(
@@ -2102,6 +2179,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
+         if isinstance(ctx.channel, disnake.DMChannel):
+             return    
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
