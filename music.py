@@ -132,6 +132,7 @@ class Music(commands.Cog):
                 return await ctx.send(
                 "Музыка не остановлена")
             await player.stop()
+            await ctx.message.add_reaction('⛔️')
             await ctx.send(
             "Музыка остановлена")
 
@@ -174,6 +175,7 @@ class Music(commands.Cog):
                 return await ctx.send(
                     "Ничего не играет")
             await player.skip()
+            await ctx.message.add_reaction('➡️')
             await ctx.send(
             "Текущий трек пропущен")
 
@@ -214,6 +216,7 @@ class Music(commands.Cog):
                "Укажите индекс")
             track=player.queue[index]
             player.queue.remove(track)
+            await ctx.message.add_reaction('🗑')
             await ctx.send(
             f"Трек {track.title} удалён из очереди")
 
@@ -243,6 +246,7 @@ class Music(commands.Cog):
             try:
                track=player.queue[index]
                player.queue.insert(index, track)
+               await ctx.message.add_reaction('✅')
                await ctx.send(
                f"Трек {track.title} добавлен в очередь")
             except IndexError:
@@ -273,6 +277,7 @@ class Music(commands.Cog):
             try:
                 track=player.queue[index]
                 player.queue.remove(track)
+                await ctx.message.add_reaction('🗑')
                 await ctx.send(
                 f"Трек {track.title} удалён из очереди")
             except IndexError:
@@ -294,6 +299,7 @@ class Music(commands.Cog):
             if not lyrics:
                 return await ctx.send(
                 "Ничего не найдено")
+            await ctx.message.add_reaction('📃')
             await ctx.send(
             f"Текст песни {search.title}|{lyrics.url}")
 
@@ -309,8 +315,10 @@ class Music(commands.Cog):
                 return await ctx.send(
                 "Ничего не играет")
             player.queue.shuffle()
+            await ctx.message.add_reaction('🔄')
             await ctx.send(
             "Очередь перемешана")
+            
         @commands.command()
         async def np(self, ctx):
             node=await self.bot.wavelink.get_node()
@@ -402,6 +410,7 @@ class Music(commands.Cog):
                 return await ctx.send(
                 "Ничего не играет")
             player.queue.clear()
+            await ctx.message.add_reaction('🧹')
             await ctx.send(
             "Плейлист очищен")
 
@@ -425,6 +434,7 @@ class Music(commands.Cog):
             track=player.queue[position - 1]
             player.queue.remove(track)
             player.queue.insert(0, track)
+            await ctx.message.add_reaction('➡️')
             await ctx.send(
             f"Трек {track.title} продвинут в начало очереди")
 
@@ -475,9 +485,10 @@ class Music(commands.Cog):
                 "Режим повторения установлен на: повтор всей очереди")
             elif mode == 'Выключено':
                 player.repeat_mode=None
+                await ctx.message.add_reaction('⚙️')
                 await ctx.send(
                 "Режим повторения отключен")
-
+                
         
         @commands.command()
         async def restart(ctx):
@@ -509,6 +520,7 @@ class Music(commands.Cog):
                 return await ctx.send(
                 "Трек не найден")
             track=track
+            await ctx.message.add_message('🔍')
             await ctx.send(
             f"Найден трек: {track.title}\\nСсылка: {track.url}")
 
@@ -533,6 +545,7 @@ class Music(commands.Cog):
         return await ctx.send(
         "Некорректная позиция")
     player.rewind(position * 1000)
+    await ctx.message.add_reaction('')
     await ctx.send(
     f"Трек перемотан на {position} секунд назад")
 
