@@ -1,7 +1,6 @@
 import disnake
 from disnake.ext import commands
 import wavelink
-
 class Music(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
@@ -9,8 +8,8 @@ class Music(commands.Cog):
     async def on_ready(self):
         print("Модуль {} загружен".format(self.__class__.__name__))
         
-            if not hasattr(bot, 'wavelink'):
-                bot.wavelink=wavelink.Client(bot=self.bot)
+        if not hasattr(bot, 'wavelink'):
+            bot.wavelink=wavelink.Client(bot=self.bot)
             self.bot.loop.create_task(self.start_nodes())
         async def start_nodes(self):
             await self.bot.wait_until_ready()
@@ -20,12 +19,12 @@ class Music(commands.Cog):
             password="youshallnotpass",
             region="russia")
 
-
+    
     @commands.Cog.listener()
     async def on_wavelink_node_ready(self, node:wavelink.Node):
         print(f"Узел <{node.identifier}> теперь всё готово!")
 
-
+    
     @commands.command()
     async def join(self, ctx, channel:disnake.VoiceChannel):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -43,7 +42,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Подключён к голосовому каналу {channel.mention}")
 
-
+        
         @commands.command()
         async def leave(self, ctx):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -58,7 +57,7 @@ class Music(commands.Cog):
                 await ctx.send(
                 "Отключился от голосового канала")
 
-
+        
         @commands.command()
         async def play(self, ctx, *, search:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -81,7 +80,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Играет: {track.title}")
 
-
+        
         @commands.command()
         async def pause(self, ctx):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -99,7 +98,7 @@ class Music(commands.Cog):
             await ctx.send(
             "Музыка поставлена на паузу")
 
-
+        
         @commands.command()
         async def resume(self, ctx):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -117,7 +116,7 @@ class Music(commands.Cog):
             await ctx.send(
             "Музыка возобновлена")
 
-
+        
         @commands.command()
         async def stop(self, ctx):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -134,7 +133,7 @@ class Music(commands.Cog):
             await ctx.send(
             "Музыка остановлена")
 
-
+        
         @commands.command()
         async def volume(self, ctx, vol:int=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -160,7 +159,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Громкость установлена на {volume}%")
 
-
+        
         @commands.command()
         async def skip(self, ctx):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -176,7 +175,7 @@ class Music(commands.Cog):
             await ctx.send(
             "Текущий трек пропущен")
 
-
+        
         @commands.command()
         async def queue(self, ctx):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -192,7 +191,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Очередь: {','.join([track.title for track in player.queue])}")
 
-
+        
         @commands.command()
         async def remove(self, ctx, index:int=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -216,7 +215,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Трек {track.title} удалён из очереди")
 
-
+        
         @commands.command()
         async def add(self, ctx, index:int=None, *, search:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -247,8 +246,8 @@ class Music(commands.Cog):
             except IndexError:
                 await ctx.send(
                 "Неверный индекс")
-        
 
+        
         @commands.command()
         async def remove(self, ctx, index:int=None, *, search:str=None):
             node=await self.bot.wavelink.get_node()
@@ -278,7 +277,7 @@ class Music(commands.Cog):
                 await ctx.send(
                 "Неверный индекс")
 
-
+        
         @commands.command()
         async def lyrics(self, ctx, *, search:str=None):
             node=await self.bot.wavelink.get_node()
@@ -296,7 +295,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Текст песни {search.title}|{lyrics.url}")
 
-
+        
         @commands.command()
         async def shuffle(self, ctx):
             node=await self.bot.wavelink.get_node()
@@ -310,8 +309,6 @@ class Music(commands.Cog):
             player.queue.shuffle()
             await ctx.send(
             "Очередь перемешана")
-
-
         @commands.command()
         async def np(self, ctx):
             node=await self.bot.wavelink.get_node()
@@ -325,7 +322,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Сейчас играет: {player.track.title}")
 
-
+        
         @commands.command()
         async def playlist(self, ctx, *, search:str=None):
             node=await self.bot.wavelink.get_node()
@@ -347,7 +344,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Плейлист {search} добавлен в очередь")
 
-
+        
         @commands.command()
         async def add_playlist(self, ctx, *, search:str=None):
             node=await self.bot.wavelink.get_node()
@@ -369,7 +366,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Плейлист {search} добавлен")
 
-
+        
         @commands.command()
         async def remove_playlist(self, ctx, *, search:str=None):
             node=await self.bot.wavelink.get_node()
@@ -391,7 +388,7 @@ class Music(commands.Cog):
             await ctx.send(
             f"Плейлист {search} удалён")
 
-
+        
         @commands.command()
         async def clear_playlist(self, ctx):
             node=await self.bot.wavelink.get_node()
@@ -406,7 +403,7 @@ class Music(commands.Cog):
             await ctx.send(
             "Плейлист очищен")
 
-
+        
         @commands.command()
         async def promote(self, ctx, position:int=None):
             node=await self.bot.wavelink.get_node()
@@ -422,14 +419,14 @@ class Music(commands.Cog):
                 "Некорректный номер трека")
             if position is None:
                return await ctx.send(
-               "")
+               "Укажите позицию")
             track=player.queue[position - 1]
             player.queue.remove(track)
             player.queue.insert(0, track)
             await ctx.send(
             f"Трек {track.title} продвинут в начало очереди")
 
-
+        
         @commands.command()
         async def current(self, ctx):
             node=await self.bot.wavelink.get_node()
@@ -451,7 +448,7 @@ class Music(commands.Cog):
                 ctx.last_message=await ctx.send(
                 f"Сейчас играет: {track.title} ({track.uri})")
 
-
+        
         @commands.command()
         async def repeat(ctx, mode:str=None):
             valid_modes=['Этот', 'Все', 'Выключено']
@@ -466,20 +463,20 @@ class Music(commands.Cog):
             if not player.is_connected:
                 return await ctx.send(
                 "Я не нахожусь в голосовом канале")
-            if mode == 'this':
-                player.repeat_mode='this'
+            if mode == 'Этот':
+                player.repeat_mode='Этот'
                 await ctx.send(
                 "Режим повторения установлен на: повтор текущей композиции")
-            elif mode == 'all':
-                player.repeat_mode='all'
+            elif mode == 'Все':
+                player.repeat_mode='Все'
                 await ctx.send(
                 "Режим повторения установлен на: повтор всей очереди")
-            elif mode == 'off':
+            elif mode == 'Выключено':
                 player.repeat_mode=None
                 await ctx.send(
                 "Режим повторения отключен")
 
-
+        
         @commands.command()
         async def restart(ctx):
             node=await self.bot.wavelink.get_node()
@@ -494,7 +491,7 @@ class Music(commands.Cog):
             await ctx.send(
             "Музыка снова играет")
 
-
+        
         @commands.command()
         async def search(self, ctx, *, query: str):
             node=await self.bot.wavelink.get_node()
