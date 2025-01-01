@@ -69,7 +69,7 @@ class Commands(commands.Cog):
         self.bot=bot
         @commands.Cog.listener()
         async def on_ready(self)
-            print("Модуль {} загружен".format(self.__class__.__name__))
+            print(f"Модуль {} загружен".format(self.__class__.__name__))
     
     @commands.command()
     async def ping(self, ctx):
