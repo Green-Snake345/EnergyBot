@@ -2181,6 +2181,23 @@ class Commands(commands.Cog):
 
 
     @commands.command()
+    async def set_timer(self, ctx, timer:int=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
+        if timer == 0:
+           await ctx.send(
+           "Невозможно поставить таймер меньше одной минуты")
+        if timer is None:
+           return await ctx.send(
+           "Укажите время таймера")
+        await ctx.send(
+        "Таймер успешно поставлен")
+        await asyncio.sleep(timer)
+        await ctx.send(
+        "Время вышло")
+
+
+    @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return    
