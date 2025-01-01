@@ -1,6 +1,7 @@
 import disnake
 from disnake.ext import commands
 import wavelink
+
 class Music(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
