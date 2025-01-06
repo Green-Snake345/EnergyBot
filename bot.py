@@ -11,6 +11,7 @@ import time
 import psutil
 import transliterate
 from googletrans import Translator
+import wikipedia
 
 warnings={}
 
@@ -2198,6 +2199,28 @@ class Commands(commands.Cog):
 
 
     @commands.command()
+    async def wiki(ctx,*,message:int=None):
+        if message is None:
+           embed=disnake.Embed(title="Википедия",description="Укажите запрос для википедии!",color=discord.Colour.red())
+    else:
+        try:
+      wikipedia.set_lang("ru")
+      page=wikipedia.page(message.replace(" ","_"))
+      summ=wikipedia.summary(message)
+      embed = discord.Embed(title=wiki_page.title,description=wiki_summ,color=discord.Colour.blue())
+     except wikipedia.exceptions.DisambiguationError:
+      wiki_embed = discord.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
+     except wikipedia.exceptions.PageError:
+      wiki_embed = discord.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
+     try:
+      await ctx.send(embed = wiki_embed)
+     except discord.HTTPException:
+      wiki_embed = discord.Embed(title="Википедия",description="Извините, бот не может отобразить текст состоящий из 2000 и более символов!",color=discord.Colour.blue())
+      wiki_embed.add_field(name="Ссылка:",value=wiki_page.url)
+      await ctx.send(embed = wiki_embed)
+
+
+    @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return    
@@ -2219,7 +2242,7 @@ class Commands(commands.Cog):
            payload=await bot.wait_for('message', check=check, timeout=60.0, check=check)
            if str(payload.message) == 'Да':
                await ctx.send(
-               f"{ctx.author.mention} и {member.mention} поженились")
+               f"{ctx.author.mention} и {member.mention} развелись")
            elif str(payload.message) == 'Нет':
                await ctx.send(
                f"{member.mention} не соглашается разводиться")
