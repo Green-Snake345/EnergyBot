@@ -128,9 +128,8 @@ class Commands(commands.Cog):
     @commands.has_permissions(administrator=True)
     async def kick(self, ctx, member:disnake.Member=None, *, reason:str=None):
          if isinstance(ctx.channel, disnake.DMChannel):
-             return    
-                
-        if not ctx.author.guild_permissions.administrator:
+             return     
+         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
         if member is None:
