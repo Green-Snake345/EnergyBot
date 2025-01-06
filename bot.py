@@ -2203,20 +2203,20 @@ class Commands(commands.Cog):
            embed=disnake.Embed(title="Википедия",description="Укажите запрос для википедии!",color=discord.Colour.red())
         else:
             try:
-      wikipedia.set_lang("ru")
-      page=wikipedia.page(message.replace(" ","_"))
-      summ=wikipedia.summary(message)
-      embed = discord.Embed(title=wiki_page.title,description=wiki_summ,color=discord.Colour.blue())
+        wikipedia.set_lang("ru")
+        page=wikipedia.page(message.replace(" ","_"))
+        summ=wikipedia.summary(message)
+        embed=disnake.Embed(title=wiki_page.title,description=wiki_summ,color=discord.Colour.blue())
      except wikipedia.exceptions.DisambiguationError:
-      wiki_embed = discord.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
+         embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
      except wikipedia.exceptions.PageError:
-      wiki_embed = discord.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
+         embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
      try:
-      await ctx.send(embed = wiki_embed)
-     except discord.HTTPException:
-      wiki_embed = discord.Embed(title="Википедия",description="Извините, бот не может отобразить текст состоящий из 2000 и более символов!",color=discord.Colour.blue())
-      wiki_embed.add_field(name="Ссылка:",value=wiki_page.url)
-      await ctx.send(embed = wiki_embed)
+      await ctx.send(embed=embed)
+     except disnake.HTTPException:
+         embed=disnake.Embed(title="Википедия",description="Извините, бот не может отобразить текст состоящий из 2000 и более символов!",color=discord.Colour.blue())
+         embed.add_field(name="Ссылка:",value=wiki_page.url)
+         await ctx.send(embed = wiki_embed)
 
 
     @commands.command()
