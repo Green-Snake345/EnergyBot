@@ -61,10 +61,22 @@ class Music(commands.Cog):
         
         @commands.command()
         async def play(self, ctx, *, search:str=None):
+            try:
+                if not ctx.author.voice:
+                    return await ctx.send(
+                    "Вы должны присоединиться к голосовому каналу, чтобы начать прослушивание музыки")
+            except wavelink.NoNodesAvailable as error:
+                   return await ctx.send(
+                   "Упс...Кажется, нет доступных музыкальных серверов, повторите попытку позже или обратитесь на сервер поддержки")
+            
             if isinstance(ctx.channel, disnake.DMChannel):
                 return
             node=await self.bot.wavelink.get_node()
             player=node.get_player(ctx.guild)
+            service_blacklist={"www.youtube.com", "twitch.tv", "www.deezer.com", "www.jango.com"}
+            if any(service in search for service in service_blacklist):
+                return await ctx.send(
+                "Данный сервис не поддерживается, используйте другой")
             if not player.is_connected:
                 await ctx.invoke(self.join)
             track=await node.get_tracks(search)
@@ -77,6 +89,7 @@ class Music(commands.Cog):
             if search is None:
                return await ctx.send(
                "Укажите запрос")
+            
             await player.play(track)
             await ctx.message.add_reaction('🎸')
             await ctx.send(
