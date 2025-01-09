@@ -193,9 +193,10 @@ async def on_command_error(ctx, error):
 
 @bot.event
 async def on_message(message):
-    print(message.channel)
-    print(message.author)
-    print(message.content)
+    print(f"Канал: {message.channel} | {message.channel.id}")
+    print(f"Автор: {message.author} | {message.author.id}")
+    print(f"Сообщение: {message.content} | {mesage.id}")
+    print(f"Сервер: {message.guild.name} | {message.guild.id}")
     if message.author == bot.user:
         return
     msg=message.content.lower()
