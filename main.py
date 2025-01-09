@@ -193,6 +193,9 @@ async def on_command_error(ctx, error):
 
 @bot.event
 async def on_message(message):
+    print(message.channel)
+    print(message.author)
+    print(message.content)
     if message.author == bot.user:
         return
     msg=message.content.lower()
