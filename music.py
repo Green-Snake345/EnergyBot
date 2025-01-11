@@ -9,7 +9,7 @@ class Music(commands.Cog):
     async def on_ready(self):
         print("Модуль {} загружен".format(self.__class__.__name__))
         
-        if not hasattr(bot, 'wavelink'):
+        if not hasattr(self.bot, 'wavelink'):
             bot.wavelink=wavelink.Client(bot=self.bot)
             self.bot.loop.create_task(self.start_nodes())
         async def start_nodes(self):
