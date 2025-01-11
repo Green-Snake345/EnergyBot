@@ -20,11 +20,13 @@ class Music(commands.Cog):
             password="youshallnotpass",
             region="russia")
 
+       async def setup_hook(self):
+            nodes=[wavelink.Node(host='127.0.0.1', password='youshallnotpass', region='russia')] 
+
     
     @commands.Cog.listener()
-    async def on_wavelink_node_ready(self, node:wavelink.Node):
-        print(f"Узел <{node.identifier}> теперь всё готово!")
-
+    async def on_wavelink_node_ready(self, payload: wavelink.NodeReadyEventPayload):
+        print(f"Узел подключён: %r | Возобновлено: %s", payload.node, )
     
     @commands.command()
     async def join(self, ctx, channel:disnake.VoiceChannel):
