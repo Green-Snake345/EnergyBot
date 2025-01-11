@@ -2207,10 +2207,10 @@ class Commands(commands.Cog):
         page=wikipedia.page(message.replace(" ","_"))
         summ=wikipedia.summary(message)
         embed=disnake.Embed(title=wiki_page.title,description=wiki_summ,color=discord.Colour.blue())
-     except wikipedia.exceptions.DisambiguationError:
-         embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
-     except wikipedia.exceptions.PageError:
-         embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
+        except wikipedia.exceptions.DisambiguationError:
+            embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
+        except wikipedia.exceptions.PageError:
+            embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
      try:
       await ctx.send(embed=embed)
      except disnake.HTTPException:
