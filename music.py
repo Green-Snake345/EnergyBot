@@ -19,7 +19,6 @@ class Music(commands.Cog):
             port="2333",
             password="youshallnotpass",
             region="russia")
-
        async def setup_hook(self):
            nodes=[wavelink.Node(host='127.0.0.1', password='youshallnotpass', region='russia')]
            await wavelink.Pool.connect(nodes=nodes, client=self, cache_capacity=None)
