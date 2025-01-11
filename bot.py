@@ -2200,7 +2200,7 @@ class Commands(commands.Cog):
     @commands.command()
     async def wiki(ctx,*,message:int=None):
         if message is None:
-           embed=disnake.Embed(title="Википедия",description="Укажите запрос для википедии!",color=discord.Colour.red())
+           return await ctx.send
         else:
             try:
         wikipedia.set_lang("ru")
