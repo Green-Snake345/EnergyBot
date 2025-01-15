@@ -2168,7 +2168,10 @@ class Commands(commands.Cog):
     @commands.is_owner()
      async def toggle(self, ctx, *, command:str=None):
           if isinstance(ctx.channel, disnake.DMChannel):
-              return   
+              return
+          if not ctx.author.guild_permissions.administrator:
+              return await ctx.send(
+              "У вас недостаточно прав чтобы использовать эту команду")
          command=self.bot.get_command(command)
          if command is None:
             await ctx.send(
