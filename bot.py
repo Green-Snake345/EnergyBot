@@ -2242,7 +2242,7 @@ class Commands(commands.Cog):
                 await ctx.channel.edit(slowmode_delay=time)
                 await ctx.send(
                 f"Медленный режим установлен на {time} секунд")
-            except Exception:
+           except Exception:
                 return await ctx.send(
                 "Упс...")
             
