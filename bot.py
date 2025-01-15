@@ -1271,42 +1271,44 @@ class Commands(commands.Cog):
     @commands.command()
     async def backupinfo(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
-            return 
+            return
         if ctx.guild.id in backups:
-            guild_data=backups[ctx.guild.id]
-            embed=disnake.Embed(
-            title="Информация о резервной копии сервера",
-            colour=000000
-            )
-            embed.add_field(
-            name="Название сервера резервной копии",
-            value=guild_data["guild name"],
-            inline=True
-            )
-            embed.add_field(
-            name="Количество каналов резервной копии",
-            value=len(guild_data["channels"]),
-            inline=True
-            )
-            embed.add_field(
-            name="Количество ролей резервной копии:",
-            value=len(guild_data["roles"]),
-            inline=True
-            )
-            embed.add_field(
-            name="Количество категорий резервной копии:",
-            value=len(guild_data["categories"]),
-            inline=True
-            )
-            embed.add_field(
-            name="Количество эмодзи резервной копии:",
-            value=len(guild_data["emojis"]),
-            inline=True
-            )
-            embed.add_field(
-            name="Количество стикеров резервной копии:",
-            value=len(guild_data["stickers"]
-            await ctx.send(embed=embed)
+           guild_data=backups[ctx.guild.id]
+           embed=disnake.Embed(
+           title="Информация о резервной копии сервера",
+           colour=000000
+           )
+           embed.add_field(
+           name="Название сервера резервной копии",
+           value=guild_data["guild name"],
+           inline=True
+           )
+           embed.add_field(
+           name="Количество каналов резервной копии",
+           value=len(guild_data["channels"]),
+           inline=True
+           )
+           embed.add_field(
+           name="Количество ролей резервной копии:",
+           value=len(guild_data["roles"]),
+           inline=True
+           )
+           embed.add_field(
+           name="Количество категорий резервной копии:",
+           value=len(guild_data["categories"]),
+           inline=True
+           )
+           embed.add_field(
+           name="Количество эмодзи резервной копии:",
+           value=len(guild_data["emojis"]),
+           inline=True
+           )
+           embed.add_field(
+           name="Количество стикеров резервной копии:",
+           value=len(guild_data["stickers"]),
+           inline=True
+           )
+           await ctx.send(embed=embed)
         else:
             await ctx.send(
             "Резервная копия сервера не найдена")
