@@ -2218,8 +2218,34 @@ class Commands(commands.Cog):
      except disnake.HTTPException:
          embed=disnake.Embed(title="Википедия",description="Извините, бот не может отобразить текст состоящий из 2000 и более символов!",color=discord.Colour.blue())
          embed.add_field(name="Ссылка:",value=wiki_page.url)
-         await ctx.send(embed = wiki_embed)
+         await ctx.send(embed=embed)
 
+
+    @commands.command()
+    async def slowmode(self, ctx, time:int):
+        if isinstance(ctx.channel, disnake.DMChannel):
+             return
+        if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
+            "У вас недостаточно прав чтобы использовать эту команду")
+            return
+        try:
+            if time == 0:
+               return await ctx.send(
+               "Медленный режим выключен")
+               await ctx.channel.edit(slowmode_delay=0)
+            elif time > 21600:
+                 await ctx.send(
+                 "Вы не можете установить медленный режим более чем на 6 часов")
+                 return
+            else:
+                await ctx.channel.edit(slowmode_delay=time)
+                await ctx.send(
+                f"Медленный режим установлен на {time} секунд")
+            except Exception:
+                return await ctx.send(
+                "Упс...")
+            
 
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
