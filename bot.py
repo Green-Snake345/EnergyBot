@@ -72,21 +72,21 @@ class Commands(commands.Cog):
     async def on_ready(self):
         print("Модуль {} загружен".format(self.__class__.__name__))
 
-            
+
     @commands.command()
     async def ping(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
         await ctx.send(f"Понг! {round(self.bot.latency*1000)}мс")
 
-  
+
     @commands.command()
     async def random(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
         await ctx.send(randint(1,100))
 
-  
+
     @commands.command()
     async def say(self, ctx, *, message):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -95,7 +95,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"{message}".format(message))
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def ban(self, ctx, member:disnake.Member=None, *, reason:str=None):
@@ -123,7 +123,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Пользователь {member.mention} был забанен\nПричина: {reason}")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def kick(self, ctx, member:disnake.Member=None, *, reason:str=None):
@@ -151,7 +151,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Пользователь {member.mention} был кикнут\nПричина: {reason}")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unban(self, ctx, id:int=None):
@@ -174,7 +174,7 @@ class Commands(commands.Cog):
                 await ctx.send(
                 "Пользователь был разбанен")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def mute(self, ctx, member:disnake.Member=None):
@@ -201,7 +201,7 @@ class Commands(commands.Cog):
            await ctx.send(
            f"Пользователь {member.mention} был заглушен")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unmute(self, ctx, member:disnake.Member=None):
@@ -228,7 +228,7 @@ class Commands(commands.Cog):
            await ctx.send(
            f"Пользователь {member.mention} был разглушен")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def muted(self, ctx):
@@ -258,7 +258,7 @@ class Commands(commands.Cog):
         else:
             await ctx.send(
             "Роль мута не найдена")
-            
+
 
     @commands.command()
     @commands.has_permissions(administrator=True)
@@ -315,7 +315,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Пользователь {member.mention} был разглушен")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def tempban(self, ctx, member:disnake.Member=None, time:int=None):
@@ -362,7 +362,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Пользователь {member.mention} разбанен")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def addrole(self, ctx, member:disnake.Member=None, role:disnake.Role=None):
@@ -394,7 +394,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"У пользователя {member.mention} уже есть роль {role.mention}")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def removerole(self, ctx, member:disnake.Member=None, role:disnake.Role=None):
@@ -529,7 +529,7 @@ class Commands(commands.Cog):
            await ctx.send(
            f"У пользователя {member.mention} достигнуто максимальное количество предупреждений")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def unwarn(self, ctx, member:disnake.Member=None):
@@ -558,7 +558,7 @@ class Commands(commands.Cog):
             await ctx.send(
             "У пользователя нет предупреждений или он не найден")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def warns(self, ctx, member:disnake.Member=None):
@@ -579,7 +579,7 @@ class Commands(commands.Cog):
         else:
             await ctx.send(
             f"У пользователя {member.mention} нет предупреждений")
-    
+
     @commands.command()
     async def tempwarn(self, ctx, member:disnake.Member=None, duration:int=None, *, reason:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -612,7 +612,7 @@ class Commands(commands.Cog):
                    await ctx.send(
                    f"У пользователя {member.mention} предупреждение убрано")
 
-                
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def resetwarn(self, ctx, member:disnake.Member=None):
@@ -646,7 +646,7 @@ class Commands(commands.Cog):
         reverse=text[::-1]
         await ctx.send(reverse)
 
-  
+
     @commands.command()
     async def set_prefix(self, ctx, prefix:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -665,7 +665,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Префикс изменён на {prefix}")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def timeout(self, ctx, member:disnake.Member=None, duration:str=None):
@@ -703,7 +703,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"{member.mention} получил тайм-аут на {duration}")
 
-  
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def untimeout(self, ctx, member:disnake.Member=None):
@@ -721,7 +721,7 @@ class Commands(commands.Cog):
         await member.edit(timeout=None)
         await ctx.send(
         f"Пользователь {member.mention} больше не в тайм-ауте")
-    
+
 
     @commands.command()
     async def botinfo(self, ctx):
@@ -853,7 +853,7 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def userinfo(self, ctx, member:disnake.Member=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -943,7 +943,7 @@ class Commands(commands.Cog):
               )
               await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def serverinfo(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1107,7 +1107,7 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def roleinfo(self, ctx, role:disnake.Role=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1179,7 +1179,7 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def create_invite(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1192,7 +1192,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка при создании приглашения: {error}")
 
-  
+
     @commands.command()
     async def delete_invite(self, ctx, code:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1216,7 +1216,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка: {error}")
 
-  
+
     @commands.command()
     async def backup(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1255,19 +1255,12 @@ class Commands(commands.Cog):
             "animated": emoji.animated,
             "id emoji": emoji.id}
             guild_data["emojis"].append(emoji_info)
-        for sticker in ctx.guild.stickers:
-            sticker_info{
-            "name sticker": sticker.name,
-            "url": sticker.url,
-            "animated": sticker.animated,
-            "id sticker": sticker.id}
-            guild_data["stickers"].append(sticker_info)  
         backups[ctx.guild.id]=guild_data
         await ctx.send(
         f"Резервная копия сервера '{guild_data['guild name']}' сохранена")
         await ctx.send(file=disnake.File)
 
-  
+
     @commands.command()
     async def backupinfo(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1312,13 +1305,12 @@ class Commands(commands.Cog):
         else:
             await ctx.send(
             "Резервная копия сервера не найдена")
-        
+
 
     @commands.command()
     async def restore(self, ctx, backup_data:dict=None):
-         if isinstance(ctx.channel, disnake.DMChannel):
+        if isinstance(ctx.channel, disnake.DMChannel):
              return
-                      
         if backup_data is None:
            return await ctx.send(
            "Укажите данные резервной копии сервера")
@@ -1347,7 +1339,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Сервер '{backup_data['guild name']}' был восстановлен из резервной копии")
 
-  
+
     @commands.command()
     async def stats(self, ctx):
         embed=disnake.Embed(
@@ -1393,7 +1385,7 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def quote(self, ctx):
         try:
@@ -1428,7 +1420,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка при получении цитаты: {error}")
 
-  
+
     @commands.command()
     async def _8ball(self, ctx, *, question:str=None):
         if question is None:
@@ -1474,7 +1466,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"Вопрос: {question}\nОтвет: {random2.choice(responses)}")
 
-  
+
     @commands.command()
     async def rps(self, ctx, user_choice: str):
         options=["Камень", "Ножницы", "Бумага"]
@@ -1504,7 +1496,7 @@ class Commands(commands.Cog):
              await self.bot.send(
              f"Ты выбрал {user_choice} Я выбрал {bot_choice}\nХа-ха-ха! Я чемпион!")
 
-  
+
     @commands.command()
     async def coinflip(self, ctx):
         coin=random2.choice(["Орёл", "Решка"])
@@ -1519,13 +1511,13 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def start_guess(self, ctx):
         games[ctx.channel.id]=random2.randint(1,100)
         await ctx.send(
         "Игра началась! Угадайте число от 1 до 100")
-    
+
 
     @commands.command()
     async def guess(self, ctx, number:int=None):
@@ -1626,7 +1618,7 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def set_gender(self, ctx, gender:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1643,8 +1635,8 @@ class Commands(commands.Cog):
             return
         user_genders[ctx.author.id]=gender.lower()
         await ctx.send(f"Пол установлен: {gender.lower()}")
-                
-            
+
+
     @commands.command()
     async def suggest(self, ctx, *, suggestion:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1685,10 +1677,10 @@ class Commands(commands.Cog):
             await ctx.send(
             "Ваше предложение не нравится")
 
-            
+
     @commands.command()
     async def deny(self, ctx, id:int=None,*,reason:str=None):
-         if isinstance(ctx.channel, disnake.DMChannel):
+        if isinstance(ctx.channel, disnake.DMChannel):
              return
         if id is None:
            return await ctx.send(
@@ -1708,7 +1700,7 @@ class Commands(commands.Cog):
         )
         await ctx.channel.send(embed=embed)
 
-            
+
     @commands.command()
     async def approve(self, ctx, id:int=None,*,reason:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1731,38 +1723,38 @@ class Commands(commands.Cog):
         )
         await ctx.channel.send(embed=embed)
 
-            
+
     @commands.command()
     async def avatar(self, ctx, *, member:disnake.Member=None):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
-         member=member if member else ctx.author
-         member.avatar.url if member.avatar else member.default_avatar.url
-         embed=disnake.Embed(
-         title=member.name + "#" + member.display_name,
-         colour=000000
-         )
-         if member.avatar:
-            embed.set_image(url=member.avatar.url)
-            await ctx.send(embed=embed)
+        member=member if member else ctx.author
+        member.avatar.url if member.avatar else member.default_avatar.url
+        embed=disnake.Embed(
+        title=member.name + "#" + member.display_name,
+        colour=000000
+        )
+        if member.avatar:
+           embed.set_image(url=member.avatar.url)
+           await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def servericon(self, ctx):
          if isinstance(ctx.channel, disnake.DMChannel):
              return
-        embed=disnake.Embed(
-        title=ctx.guild.name + "Иконка сервера" + ctx.guild.icon.url,
-        colour=000000
-        )
-        if ctx.guild.icon:
-           embed.set_image(url=ctx.guild.icon.url)
-           await ctx.send(embed=embed)
+         embed=disnake.Embed(
+         title=ctx.guild.name + "Иконка сервера" + ctx.guild.icon.url,
+         colour=000000
+         )
+         if ctx.guild.icon:
+            embed.set_image(url=ctx.guild.icon.url)
+            await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def ownerinfo(self, ctx):
-         if isinstance(ctx.channel, disnake.DMChannel):
+        if isinstance(ctx.channel, disnake.DMChannel):
              return
         owner=await self.bot.application_info()
         embed=disnake.Embed(
@@ -1842,12 +1834,12 @@ class Commands(commands.Cog):
               if owner.owner.avatar:
                  embed.set_thumbnail(url=owner.owner.avatar.url)
                  await ctx.send(embed=embed)
-              
-    
+
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def report(self, ctx, member:disnake.Member=None, *, reason:str=None):
-         if isinstance(ctx.channel, disnake.DMChannel):
+        if isinstance(ctx.channel, disnake.DMChannel):
              return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
@@ -1882,7 +1874,7 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def feedback(self, ctx, *, feedback:str):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1896,7 +1888,7 @@ class Commands(commands.Cog):
         await ctx.send(
         "Отзыв отправлен")
 
-  
+
     @commands.command()
     async def banner(self, ctx, member:disnake.Member=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -1917,92 +1909,80 @@ class Commands(commands.Cog):
         embed.set_image(url=member.banner)
         await ctx.send(embed=embed)
 
-  
+
     @commands.command()
     async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return
-        if member is None:
-           member=ctx.author
-        if nick is None:
-           return await ctx.send(
-           "Укажите новый никнейм")
-        if not member:
+         if member is None:
+            member=ctx.author
+         if nick is None:
+            return await ctx.send(
+            "Укажите новый никнейм")
+         if not member:
             return await ctx.send(
             "Пользователь не найден")
-        try:
-           await member.edit(nick=nick)
-           await ctx.send(
-           f"Никнейм пользователя {member.mention} изменён на **{nick}**")
-        except disnake.HTTPException as error:
+         try:
+            await member.edit(nick=nick)
             await ctx.send(
-            f"Произошла ошибка при изменении никнейма: {error}")
+            f"Никнейм пользователя {member.mention} изменён на **{nick}**")
+         except disnake.HTTPException as error:
+             await ctx.send(
+             f"Произошла ошибка при изменении никнейма: {error}")
 
 
     @commands.command()
     async def reset_nickname(ctx, member:disnake.Member=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return 
-        if member is None:
+         if member is None:
            member=ctx.author
-        if not member:
+         if not member:
             return await ctx.send(
             "Пользователь не найден")
-        try:
-           await member.edit(nick=None)
-           await ctx.send(
-           f"Никнейм пользователя {member.mention} сброшен")
-        except disnake.HTTPException as error:
+         try:
+            await member.edit(nick=None)
             await ctx.send(
+            f"Никнейм пользователя {member.mention} сброшен")
+         except disnake.HTTPException as error:
+             await ctx.send(
             f"Произошла ошибка при сбросе никнейма: {error}")
-        except Exception as error:
-            await ctx.send(
-            f"Произошла непредвиденная ошибка: {error}")
+         except Exception as error:
+             await ctx.send(
+             f"Произошла непредвиденная ошибка: {error}")
 
 
     @commands.command()
     async def translit(self, ctx, *, text:str=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return
-        if text is None:
-           return await ctx.send(
-           "Укажите сообщение")
-        try:
+         if text is None:
+            return await ctx.send(
+            "Укажите сообщение")
+         try:
             result=transliterate.translit(text, reversed=True)
             await ctx.send(result)
-        except Exception as error:
+         except Exception as error:
             await ctx.send(
             f"Произошла ошибка: {error}")
 
-            
+
     @commands.command()
-    async def lock(self, ctx, channel:disnake.TextChannel=None):
+    async def lockdown(self, ctx, channel:disnake.TextChannel=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return
-        if channel is None:
-           return await ctx.send(
-           "Укажите канал")
-        if not channel:
-            return await ctx.send(
-            "Канал не найден")
-        await channel.set_permissions(ctx.guild.default_role,send_messages=False)
-        await ctx.send(
-        f"Канал {channel.mention} закрыт")
+         await channel.set_permissions(ctx.guild.default_role,send_messages=False)
+         await ctx.send(
+         f"Канал {channel.mention} закрыт")
 
 
     @commands.command()
-    async def unlock(self, ctx, channel:disnake.TextChannel=None):
+    async def unlockdown(self, ctx, channel:disnake.TextChannel=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return
-        if channel is None:
-           return await ctx.send(
-           "Укажите канал")
-        if not channel:
-            return await ctx.send(
-            "Канал не найден")
-        await channel.set_permissions(ctx.guild.default_role, send_messages=True)
-        await ctx.send(
-        f"Канал {channe.mention} открыт")
+         await channel.set_permissions(ctx.guild.default_role, send_messages=True)
+         await ctx.send(
+         f"Канал {channe.mention} открыт")
 
 
     @commands.command()
@@ -2026,22 +2006,22 @@ class Commands(commands.Cog):
     async def randomemoji(self, ctx):
          if isinstance(ctx.channel, disnake.DMChannel):
              return
-        emoji=random2.choice(self.bot.emojis)
-        embed=disnake.Embed(
-        description=f"[Скачать эмодзи]({emoji.url})",
-        colour=000000
-        )
-        embed.set_author(
-        name=f"Эмодзи с {emoji.guild.name}",
-        icon=emoji.guild.icon.url if emoji.guild.icon else None
-        )
-        embed.add_field(
-        name="ID:",
-        value=emoji.id,
-        inline=True
-        )
-        embed.set_image(url=emoji.url)
-        await ctx.send(embed=embed)
+         emoji=random2.choice(self.bot.emojis)
+         embed=disnake.Embed(
+         description=f"[Скачать эмодзи]({emoji.url})",
+         colour=000000
+         )
+         embed.set_author(
+         name=f"Эмодзи с {emoji.guild.name}",
+         icon=emoji.guild.icon.url if emoji.guild.icon else None
+         )
+         embed.add_field(
+         name="ID:",
+         value=emoji.id,
+         inline=True
+         )
+         embed.set_image(url=emoji.url)
+         await ctx.send(embed=embed)
 
 
     @commands.command()
@@ -2074,7 +2054,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"{ctx.author.mention} время вышло")
 
-            
+
     @commands.command()
     async def translate(self, ctx, lang:str=None,*, text:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -2088,7 +2068,7 @@ class Commands(commands.Cog):
         )
         await ctx.send(embed=embed)
 
-            
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def autorole(self, ctx, role:disnake.Role=None):
@@ -2118,40 +2098,40 @@ class Commands(commands.Cog):
          )
          await ctx.send(embed=embed)
 
-            
+
     @commands.command()
     async def inviteinfo(self, ctx, url:str=None):
-         if isinstance(ctx.channel, disnake.DMChannel):
+        if isinstance(ctx.channel, disnake.DMChannel):
              return    
         if url is None:
            return await ctx.send(
            "Укажите ссылку-приглашение")
         try:
-           invite=await bot.fetch_invite(url)
-    except disnake.NotFound:
-        embed=disnake.Embed(
-        description="Приглашение не найдено...Убедитесь, что ссылка правильная.", 
-        color=0xc80005)
-        return await ctx.send(embed=embed)
-    except disnake.HTTPException:
-        embed=disnake.Embed(
+           invite=await self.bot.fetch_invite(url)
+        except disnake.NotFound:
+            embed=disnake.Embed(
+            description="Приглашение не найдено...Убедитесь, что ссылка правильная.", 
+            colour=0xc80005)
+            await ctx.send(embed=embed)
+        except disnake.HTTPException:
+            embed=disnake.Embed(
         description="Произошла ошибка при получении информации о приглашении",
         colour=0xc80005)
-        return await ctx.send(embed=embed)
-    offline=invite.approximate_member_count - invite.approximate_presence_count
-    link=f"https://discord.gg/{invite.code}"
-    if invite.inviter is not None:
-       inviter=f"Автор: {invite.inviter.name} | {invite.inviter.id} | {invite.inviter.display_name}"
-    else: 
-        await ctx.send(
-        "Автор неизвестен")
-    embed=disnake.Embed(
-    title="Информация о приглашении",
-    description=(
-    f"Код: {invite.code}|{invite_link}\n"
-    f"Сервер: {invite.guild.name if invite.guild else 'Персональная ссылка'}"
-    f"ID сервера: {invite.guild.id if invite.guild else 'N/A'}\n"
-    f"Канал: {invite.channel.name}\n"
+        await ctx.send(embed=embed)
+        offline=invite.approximate_member_count - invite.approximate_presence_count
+        link=f"https://discord.gg/{invite.code}"
+        if invite.inviter is not None:
+           inviter=f"Автор: {invite.inviter.name} | {invite.inviter.id} | {invite.inviter.display_name}"
+        else: 
+            await ctx.send(
+            "Автор неизвестен")
+        embed=disnake.Embed(
+        title="Информация о приглашении",
+        description=(
+        f"Код: {invite.code}|{invite_link}\n"
+        f"Сервер: {invite.guild.name if invite.guild else 'Персональная ссылка'}"
+        f"ID сервера: {invite.guild.id if invite.guild else 'N/A'}\n"
+        f"Канал: {invite.channel.name}\n"
     f"ID канала: {invite.channel.id}\n"
     f"{inviter}"),
     colour=0x2b2d31
@@ -2166,14 +2146,14 @@ class Commands(commands.Cog):
 
     @commands.command()
     @commands.is_owner()
-     async def toggle(self, ctx, *, command:str=None):
-          if isinstance(ctx.channel, disnake.DMChannel):
-              return
-          if not ctx.author.guild_permissions.administrator:
-              return await ctx.send(
+    async def toggle(self, ctx, *, command:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
+        if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
               "У вас недостаточно прав чтобы использовать эту команду")
-         command=self.bot.get_command(command)
-         if command is None:
+        command=self.bot.get_command(command)
+        if command is None:
             await ctx.send(
             "Укажите команду")
         elif ctx.command == command:
@@ -2205,24 +2185,24 @@ class Commands(commands.Cog):
     @commands.command()
     async def wiki(ctx,*,message:int=None):
         if message is None:
-           return await ctx.send
+               return await ctx.send
         else:
             try:
-        wikipedia.set_lang("ru")
-        page=wikipedia.page(message.replace(" ","_"))
-        summ=wikipedia.summary(message)
-        embed=disnake.Embed(title=wiki_page.title,description=wiki_summ,color=discord.Colour.blue())
-        except wikipedia.exceptions.DisambiguationError:
-            embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
-        except wikipedia.exceptions.PageError:
-            embed=disnake.Embed(title="Википедия",description="Не найдена страница по вашему запросу!",color=discord.Colour.red())
-     try:
-      await ctx.send(embed=embed)
-     except disnake.HTTPException:
-         embed=disnake.Embed(title="Википедия",description="Извините, бот не может отобразить текст состоящий из 2000 и более символов!",color=discord.Colour.blue())
-         embed.add_field(name="Ссылка:",value=wiki_page.url)
-         await ctx.send(embed=embed)
-
+               wikipedia.set_lang("ru")
+               page=wikipedia.page(message.replace(" ","_"))
+               summ=wikipedia.summary(message)
+               embed=disnake.Embed(title=page.title,description=summ,color=disnake.Colour.blue())
+            except wikipedia.exceptions.DisambiguationError:
+                embed=disnake.Embed(description="Не найдена страница по вашему запросу!",color=disnake.Colour.red())
+            except wikipedia.exceptions.PageError:
+                embed=disnake.Embed(description="Не найдена страница по вашему запросу!",color=disnake.Colour.red())
+        try:
+          await ctx.send(embed=embed)
+        except disnake.HTTPException:
+             embed=disnake.Embed(description="Извините, бот не может отобразить текст состоящий из 2000 и более символов!",color=disnake.Colour.blue())
+        embed.add_field(name="Ссылка:",value=page.url)
+        await ctx.send(embed=embed)
+        
 
     @commands.command()
     async def slowmode(self, ctx, time:int):
@@ -2231,29 +2211,25 @@ class Commands(commands.Cog):
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
-            return
         try:
             if time == 0:
                return await ctx.send(
                "Медленный режим выключен")
-               await ctx.channel.edit(slowmode_delay=0)
             elif time > 21600:
-                 await ctx.send(
-                 "Вы не можете установить медленный режим более чем на 6 часов")
-                 return
-            else:
-                await ctx.channel.edit(slowmode_delay=time)
-                await ctx.send(
-                f"Медленный режим установлен на {time} секунд")
-           except Exception:
                 return await ctx.send(
-                "Упс...")
-            
+                "Вы не можете установить медленный режим более чем на 6 часов")
+            await ctx.channel.edit(slowmode_delay=0)
+            await ctx.send(
+            "Медленный режим выключен")
+        except Exception as error:
+            await ctx.send(
+            f"Произошла ошибка: {error}")
+
 
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
-         if isinstance(ctx.channel, disnake.DMChannel):
-             return    
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return    
         if member is None:
            return await ctx.send(
            "Укажите пользователя")
@@ -2263,7 +2239,7 @@ class Commands(commands.Cog):
         embed=disnake.Embed(
         title="Развод",
         description=f"{ctx.author.mention} решил с {member.mention} развестись",
-        colour=000000
+        color=disnake.Colour.red()
         )
         await ctx.send(embed=embed)
         def check(m):
@@ -2279,6 +2255,6 @@ class Commands(commands.Cog):
         except asyncio.TimeoutError:
             await ctx.send(
             f"{ctx.author.mention} время вышло")
-                    
+
 def setup(bot):
     bot.add_cog(Commands(bot))
