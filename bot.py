@@ -113,12 +113,6 @@ class Commands(commands.Cog):
         if reaction is None:
            return await ctx.send(
            "Укажите причину")
-        if member == ctx.author:
-           return await ctx.send(
-           "Вы не можете заблокировать себя")
-        if member and member.top_role.position >= ctx.author.top_role.position:
-           return await ctx.send(
-           "Вы не можете заблокировать пользователя, у которого роль выше вашей роли")
         await member.ban(reason=reason)
         await ctx.send(
         f"Пользователь {member.mention} был забанен\nПричина: {reason}")
@@ -166,20 +160,21 @@ class Commands(commands.Cog):
         if not id:
             return await ctx.send(
             "ID не найден")
-        users=await ctx.guild.bans()
-        member=self.bot.get_user(id=id)
-        for ban_user in users:
-            if ban_user.user == member:
-                await ctx.guild.unban(ban_user.user)
-                await ctx.send(
-                "Пользователь был разбанен")
+        user=await self.bot.fetch_user(id)
+        try:
+           await ctx.guild.unban(user)
+           await ctx.send(
+           "Пользователь разбанен")
+        except:
+              return await ctx.send(
+              "Пользователь не забанен")
 
 
     @commands.command()
     @commands.has_permissions(administrator=True)
-    async def mute(self, ctx, member:disnake.Member=None):
-         if isinstance(ctx.channel, disnake.DMChannel):
-             return
+    async def mute(self, ctx, member:disnake.Member=None):        
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
@@ -195,6 +190,10 @@ class Commands(commands.Cog):
         if member and member.top_role.position >= ctx.author.top_role.position:
            return await ctx.send(
            "Вы не можете заглушить пользователя, у которого роль выше вашей роли")
+        if member.bot is True:
+           return await ctx.send(
+           "Вы не можете заглушать ботов")
+        await member.move_to(channel=None)
         muteRole=disnake.utils.get(ctx.guild.roles, id="ID роли")
         if muteRole:
            await member.add_roles(muteRole)
@@ -2278,6 +2277,19 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка: {error}")
 
+    @commands.command()
+    async def dice(self ctx):
+        dice=random.randint(1,6)
+        embed=disnake.Embed(
+        title="Бросаем кубик...",
+        description=f"На кубике выпала цифра: {dice}",
+        colour=000000
+        )
+        embed.set_author(name="Игральные кости")
+        ctx.author.avatar:
+        embed.set_thumbnail(url=ctx.author.avatar.url)
+        embed.set_footer(text="Оп, оп-ля")
+        await ctx.send(embed=embed)
 
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
