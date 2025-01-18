@@ -10,7 +10,7 @@ import datetime
 import time
 import psutil
 import transliterate
-from googletrans import Translator
+from googletrans import Translator, LANGUAGES
 import wikipedia
 
 warnings={}
@@ -579,6 +579,7 @@ class Commands(commands.Cog):
         else:
             await ctx.send(
             f"У пользователя {member.mention} нет предупреждений")
+
 
     @commands.command()
     async def tempwarn(self, ctx, member:disnake.Member=None, duration:int=None, *, reason:str=None):
@@ -1342,6 +1343,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def stats(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         embed=disnake.Embed(
         title=f"Статистика бота {self.bot.user.name}",
         colour=000000
@@ -1388,6 +1391,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def quote(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return     
         try:
             response=requests.get("https://api.forismatic.com/api/1.0/?method=getQuote&format=json&lang=ru")
             data=json.loads(response.text)
@@ -1423,6 +1428,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def _8ball(self, ctx, *, question:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if question is None:
            return await ctx.send(
            "Пожалуйста, задайте ваш вопрос")
@@ -1468,12 +1475,17 @@ class Commands(commands.Cog):
 
 
     @commands.command()
-    async def rps(self, ctx, user_choice: str):
+    async def rps(self, ctx, user_choice:str=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         options=["Камень", "Ножницы", "Бумага"]
         if user_choice not in options:
             await ctx.send(
             "Выберите камень, ножницы, бумагу")
             return
+        if user_choice is None:
+           return await ctx.send(
+           "Выберите вариант")
         bot_choice=random2.choice(options)
         if user_choice == bot_choice:
            await self.bot.send(f"Ничья! Мы оба выбрали {bot_choice}")
@@ -1499,6 +1511,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def coinflip(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         coin=random2.choice(["Орёл", "Решка"])
         embed=disnake.Embed(
         title="Бросаем монетку...",
@@ -1514,6 +1528,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def start_guess(self, ctx):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         games[ctx.channel.id]=random2.randint(1,100)
         await ctx.send(
         "Игра началась! Угадайте число от 1 до 100")
@@ -1521,6 +1537,8 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def guess(self, ctx, number:int=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if ctx.channel.id not in games:
            return await ctx.send(
            "Игра начилась! Угадайте число от 1 до 100")
@@ -2132,16 +2150,16 @@ class Commands(commands.Cog):
         f"Сервер: {invite.guild.name if invite.guild else 'Персональная ссылка'}"
         f"ID сервера: {invite.guild.id if invite.guild else 'N/A'}\n"
         f"Канал: {invite.channel.name}\n"
-    f"ID канала: {invite.channel.id}\n"
-    f"{inviter}"),
-    colour=0x2b2d31
-    )
-    embed.add_field(
-    name="По статусам",
-    value=f"Участников: {invite.approximate_member_count}\n"
-          f"Онлайн: {invite.approximate_presence_count}\n"
-          f"Не в сети: {offline}")
-    await ctx.send(embed=embed)
+        f"ID канала: {invite.channel.id}\n"
+        f"{inviter}"),
+        colour=0x2b2d31
+        )
+        embed.add_field(
+        name="По статусам",
+        value=f"Участников: {invite.approximate_member_count}\n"
+              f"Онлайн: {invite.approximate_presence_count}\n"
+              f"Не в сети: {offline}")
+       await ctx.send(embed=embed)
 
 
     @commands.command()
@@ -2184,8 +2202,11 @@ class Commands(commands.Cog):
 
     @commands.command()
     async def wiki(ctx,*,message:int=None):
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return
         if message is None:
-               return await ctx.send
+           return await ctx.send(
+           "Укажите запрос в википедии")
         else:
             try:
                wikipedia.set_lang("ru")
