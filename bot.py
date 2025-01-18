@@ -67,10 +67,22 @@ description_guild={
 
 class Commands(commands.Cog):
     def __init__(self, bot):
-        self.bot=bot
+        self.bot=bot         
     @commands.Cog.listener()
     async def on_ready(self):
         print("Модуль {} загружен".format(self.__class__.__name__))
+
+            
+    @commands.Cog.listener()
+    async def on_guild_join(self, guild):
+        embed=disnake.Embed(
+        title=f"Спасибо что добавили меня на сервер {guild.name}",
+        description=f"Благодарю что добавили меня на сервер {guild.name}\nЧтобы узнать список команд, введите ``>help``",
+        colour=000000
+        )
+        embed.set_footer(text=f"{guild.name} | {guild.id}", icon=guild.icon)
+        embed.set_thumbnail(url=guild.icon)
+        await ctx.send(embed=embed)   
 
 
     @commands.command()
