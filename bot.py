@@ -267,7 +267,7 @@ class Commands(commands.Cog):
             return 
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
-                "У вас недостаточно прав чтобы использовать эту команду")
+            "У вас недостаточно прав чтобы использовать эту команду")
         time_letter=time[-1:]
         time_numbers=int(time[:-1])
         def t(time_letter):
@@ -429,6 +429,21 @@ class Commands(commands.Cog):
     async def temprole(ctx, member:disnake.Member=None, role:disnake.Role=None, duration:int=None):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
+        if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
+            "У вас недостаточно прав для использования этой команды")
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя")
+        if role is None:
+           return await ctx.send(
+           "Укажите роль")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if not role:
+            return await ctx.send(
+            "Временная роль не найдена")
         time_str=str(time)
         time_letter=time_str[-1:]
         time_numbers=int(time_str[:-1])
@@ -1015,10 +1030,10 @@ class Commands(commands.Cog):
         )
         embed.add_field(
         name="Участников по статусам:",
-    value=[len(list(filter(lambda m: str(m.status) == "Онлайн", ctx.guild.members))),
-    len(list(filter(lambda m: str(m.status) == "Неактивен", ctx.guild.members))),
-    len(list(filter(lambda m: str(m.status) == "Не беспокоить", ctx.guild.members))),
-    len(list(filter(lambda m: str(m.status) == "Не в сети", ctx.guild.members)))],
+        value=[len(list(filter(lambda m: str(m.status) == "Онлайн", ctx.guild.members))),
+        len(list(filter(lambda m: str(m.status) == "Неактивен", ctx.guild.members))),
+        len(list(filter(lambda m: str(m.status) == "Не беспокоить", ctx.guild.members))),
+        len(list(filter(lambda m: str(m.status) == "Не в сети", ctx.guild.members)))],
         inline=True
         )
         embed.add_field(
@@ -1989,6 +2004,9 @@ class Commands(commands.Cog):
     async def lockdown(self, ctx, channel:disnake.TextChannel=None):
          if isinstance(ctx.channel, disnake.DMChannel):
              return
+         if not ctx.author.guild_permissions.administrator:
+             return await ctx.send(
+             "У вас недостаточно прав чтобы использовать эту команду")
          await channel.set_permissions(ctx.guild.default_role,send_messages=False)
          await ctx.send(
          f"Канал {channel.mention} закрыт")
@@ -2077,8 +2095,22 @@ class Commands(commands.Cog):
     async def translate(self, ctx, lang:str=None,*, text:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
+        if lang is None:
+           return await ctx.send(
+           "Укажите язык")
+        if text is None:
+           return await ctx.send(
+           "Укажите текст")
+        if lang not in LANGUAGES:
+           await ctx.send(
+           "Некорректный язык")
+            return
         translator=Translator()
-        translated=translator.translate(text, dest=lang)
+        try:
+           translated=translator.translate(text, dest=lang)
+        except Exception as error:
+            await ctx.send(
+            f"Произошла ошибка: {error}")
         embed=disnake.Embed(
         title="Перевод на различные языки",
         description=f"Текст {text} - Язык {lang} - Перевод {translated.text}",
