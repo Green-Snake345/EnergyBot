@@ -1495,9 +1495,23 @@ class Commands(commands.Cog):
                    "Абсолютно нет",
                    "На мой взгляд, да",
                    "В моих источниках говорят, что нет",
-                   "Скорее да, чем нет"]
-        await ctx.send(
-        f"Вопрос: {question}\nОтвет: {random2.choice(responses)}")
+        ]          "Скорее да, чем нет",
+        embed=disnake.Embed(
+        title="Шар",
+        description=f"Шар",
+        colour=000000
+        )
+        embed.add_field(
+        name=f"Вопрос от {ctx.author.display_name}",
+        value=question,
+        inline=True
+        )
+        embed.add_field(
+        name="Ответ:",
+        value=random.choice(responses),
+        inline=True
+        )
+        await ctx.send(embed=embed)
 
 
     @commands.command()
