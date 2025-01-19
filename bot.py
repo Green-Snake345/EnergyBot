@@ -89,7 +89,14 @@ class Commands(commands.Cog):
     async def ping(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
-        await ctx.send(f"Понг! {round(self.bot.latency*1000)}мс")
+        embed=disnake.Embed(
+        title="Проверяем задержку...",
+        description=f"{ctx.author.mention}, я живой",
+        colour=000000
+        )
+        embed.set_footer(
+        text=f"Пинг: {round(self.bot.latency * 1000)}мс")
+        await ctx.send(embed=embed)
 
 
     @commands.command()
