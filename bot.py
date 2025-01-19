@@ -122,7 +122,7 @@ class Commands(commands.Cog):
         if not member:
             return await ctx.send(
             "Пользователь не найден")
-        if reaction is None:
+        if reason is None:
            return await ctx.send(
            "Укажите причину")
         await member.ban(reason=reason)
