@@ -36,12 +36,12 @@ async def on_member_join(member):
     channel=member.guild.system_channel
     embed=disnake.Embed(
     title="Добро пожаловать",
-    description=f"Привет, {member.mention}! Добро пожаловать на сервер",
+    description=f"Привет, {member.mention}! Добро пожаловать на сервер {member.guild.name}",
     colour=0x000000
     )
     if role:
        await member.add_roles(role)
-       await ctx.send(embed=embed)
+       await channel.send(embed=embed)
 
 
 @bot.event
@@ -50,12 +50,12 @@ async def on_member_remove(member):
      channel=member.guild.system_channel
      embed=disnake.Embed(
      title="Добро пожаловать",
-     description=f"Привет, {member.mention}! Добро пожаловать на сервер",
+     description=f"Привет, {member.mention}! Мы будем ждать тебя на сервере {member.guild.name}",
      colour=0x000000
      )
      if role:
         await member.remove_roles(role)
-        await ctx.send(embed=embed)
+        await channel.send(embed=embed)
 
 @bot.command()
 async def help(ctx):
