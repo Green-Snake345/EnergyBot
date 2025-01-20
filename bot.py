@@ -2315,7 +2315,6 @@ class Commands(commands.Cog):
         colour=000000
         )
         embed.set_author(name="Игральные кости")
-        ctx.author.avatar:
         embed.set_thumbnail(url=ctx.author.avatar.url)
         embed.set_footer(text="Оп, оп-ля")
         await ctx.send(embed=embed)
