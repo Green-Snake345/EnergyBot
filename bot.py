@@ -2310,6 +2310,7 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Произошла ошибка: {error}")
 
+
     @commands.command()
     async def dice(self ctx):
         dice=random.randint(1,6)
@@ -2323,6 +2324,7 @@ class Commands(commands.Cog):
         embed.set_thumbnail(url=ctx.author.avatar.url)
         embed.set_footer(text="Оп, оп-ля")
         await ctx.send(embed=embed)
+
 
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
