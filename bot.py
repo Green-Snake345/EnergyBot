@@ -1276,12 +1276,12 @@ class Commands(commands.Cog):
             category_info={
             "category name": category.name,
             "channels": []}
-            for channel in category.channels:
-                channel_info={
-                "name channel": channel.name,
-                "type": str(channel.type)}
-                guild_data["channels"].append(channel_info)
-                guild_data["categories"].append(category_info)
+        for channel in category.channels:
+            channel_info={
+            "name channel": channel.name,
+            "type": str(channel.type)}
+            guild_data["channels"].append(channel_info)
+            guild_data["categories"].append(category_info)
         for emoji in ctx.guild.emojis:
             emoji_info={
             "name emoji": emoji.name,
@@ -1328,11 +1328,6 @@ class Commands(commands.Cog):
            embed.add_field(
            name="Количество эмодзи резервной копии:",
            value=len(guild_data["emojis"]),
-           inline=True
-           )
-           embed.add_field(
-           name="Количество стикеров резервной копии:",
-           value=len(guild_data["stickers"]),
            inline=True
            )
            await ctx.send(embed=embed)
