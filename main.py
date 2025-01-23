@@ -216,7 +216,10 @@ async def on_message(message):
     await bot.process_commands(message)
 
 
-try: 
+try:
+   bot.load_extensions("bot.py")
+   bot.load_extensions("music.py")
+   bot.load_extensions("animals.py")
    keep_awake()
    bot.run(settings['token'])
 except ConnectionError as error:
