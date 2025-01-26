@@ -72,7 +72,7 @@ class Commands(commands.Cog):
     async def on_ready(self):
         print("Модуль {} загружен".format(self.__class__.__name__))
 
-            
+
     @commands.Cog.listener()
     async def on_guild_join(self, guild):
         embed=disnake.Embed(
@@ -80,23 +80,16 @@ class Commands(commands.Cog):
         description=f"Благодарю что добавили меня на сервер {guild.name}\nЧтобы узнать список команд, введите ``>help``",
         colour=000000
         )
-        embed.set_footer(text=f"{guild.name} | {guild.id}", icon=guild.icon)
+        embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
         embed.set_thumbnail(url=guild.icon)
-        await ctx.send(embed=embed)   
+        await guild.system_channel.send(embed=embed)
 
 
     @commands.command()
     async def ping(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
-        embed=disnake.Embed(
-        title="Проверяем задержку...",
-        description=f"{ctx.author.mention}, я живой",
-        colour=000000
-        )
-        embed.set_footer(
-        text=f"Пинг: {round(self.bot.latency * 1000)}мс")
-        await ctx.send(embed=embed)
+        await ctx.send(f"Понг! {round(self.bot.latency*1000)}мс")
 
 
     @commands.command()
@@ -140,9 +133,9 @@ class Commands(commands.Cog):
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def kick(self, ctx, member:disnake.Member=None, *, reason:str=None):
-         if isinstance(ctx.channel, disnake.DMChannel):
-             return     
-         if not ctx.author.guild_permissions.administrator:
+        if isinstance(ctx.channel, disnake.DMChannel):
+            return     
+        if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
         if member is None:
@@ -342,6 +335,24 @@ class Commands(commands.Cog):
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
+        if member is None:
+           return await ctx.send(
+            "Укажите пользователя")
+        if time is None:
+           return await ctx.send(
+           "Укажите продолжительность")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете заблокировать себя")
+        if member and member.top_role.position >= ctx.author.top_role.position:
+           return await ctx.send(
+           "Вы не можете заблокировать пользователя, у которого роль выше вашей роли")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
+        if not time:
+            return await ctx.send(
+            "Продолжительность не найдена")
         time_str=str(time)
         time_letter=time_str[-1:]
         time_numbers=int(time_str[:-1])
@@ -354,31 +365,13 @@ class Commands(commands.Cog):
                 return 60*60
             if time_letter == 'd':
                 return 60*60*24
-            if member is None:
-               return await ctx.send(
-               "Укажите пользователя")
-            if time is None:
-               return await ctx.send(
-               "Укажите продолжительность")
-            if member == ctx.author:
-               return await ctx.send(
-               "Вы не можете заблокировать себя")
-            if member and member.top_role.position >= ctx.author.top_role.position:
-               return await ctx.send(
-               "Вы не можете заблокировать пользователя, у которого роль выше вашей роли")
-            if not member:
-                return await ctx.send(
-                "Пользователь не найден")
-            if not time:
-                return await ctx.send(
-                "Продолжительность не найдена")
-            await member.ban()
-            await ctx.send(
-            f"Пользователь {member.mention} был забанен\nВремя: {time}")
-            await asyncio.sleep(int(time_letter)*time_numbers)
-            await member.unban()
-            await ctx.send(
-            f"Пользователь {member.mention} разбанен")
+        await member.ban()
+        await ctx.send(
+        f"Пользователь {member.mention} был забанен\nВремя: {time}")
+        await asyncio.sleep(int(time_letter)*time_numbers)
+        await member.unban()
+        await ctx.send(
+        f"Пользователь {member.mention} разбанен")
 
 
     @commands.command()
@@ -444,7 +437,7 @@ class Commands(commands.Cog):
 
     @commands.command()
     @commands.has_permissions(administrator=True)
-    async def temprole(ctx, member:disnake.Member=None, role:disnake.Role=None, duration:int=None):
+    async def temprole(self, ctx, member:disnake.Member=None, role:disnake.Role=None, duration:int=None):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
         if not ctx.author.guild_permissions.administrator:
@@ -459,9 +452,21 @@ class Commands(commands.Cog):
         if not member:
             return await ctx.send(
             "Пользователь не найден")
+        if not duration:
+            return await ctx.send(
+            "Продолжительность не найдена")
         if not role:
             return await ctx.send(
-            "Временная роль не найдена")
+            "Роль не найдена")
+        if role in member.roles:
+            return await ctx.send(
+            "У пользователя уже есть эта роль")
+        if duration is None:
+           return await ctx.send(
+           "Укажите продолжительность")
+        if not member:
+            return await ctx.send(
+            "Пользователь не найден")
         time_str=str(time)
         time_letter=time_str[-1:]
         time_numbers=int(time_str[:-1])
@@ -474,43 +479,15 @@ class Commands(commands.Cog):
                 return 60*60
             if time_letter == 'd':
                 return 60*60*24
-            if member is None:
-               return await ctx.send(
-               "Укажите пользователя")
-            if role is None:
-               return await ctx.send(
-               "Укажите роль")
-            if not member:
-                return await ctx.send(
-                "Пользователь не найден")
-            if not duration:
-                return await ctx.send(
-                "Продолжительность не найдена")
-            if not role:
-                return await ctx.send(
-                "Роль не найдена")
-            if role in member.roles:
-               return await ctx.send(
-               "У пользователя уже есть эта роль")
-            if duration is None:
-               return await ctx.send(
-               "Укажите продолжительность")
-            if not member:
-                return await ctx.send(
-                "Пользователь не найден")
-            if role not in member.roles:
-               await member.add_roles(role)
-               await ctx.send(
-               f"Пользователь {member.mention} получает роль {role.mention}")
-               await asyncio.sleep(int(time_letter)*time_numbers)
-               await member.remove_roles(role)
-               await ctx.send(
-               f"У пользователя {member.mention} убрана роль {role.mention}")
-            else:
-                await ctx.send(
-                f"У пользователя {member.mention} уже нет роли {role.mention}")
+        await member.add_roles(role)
+        await ctx.send(
+        f"Пользователь {member.mention} получает роль {role.mention}")
+        await asyncio.sleep(int(time_letter)*time_numbers)
+        await member.remove_roles(role)
+        await ctx.send(
+        f"У пользователя {member.mention} убрана роль {role.mention}")
 
-
+    
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def temproles(self, ctx, member:disnake.Member=None):
@@ -1276,12 +1253,12 @@ class Commands(commands.Cog):
             category_info={
             "category name": category.name,
             "channels": []}
-        for channel in category.channels:
-            channel_info={
-            "name channel": channel.name,
-            "type": str(channel.type)}
-            guild_data["channels"].append(channel_info)
-            guild_data["categories"].append(category_info)
+            for channel in category.channels:
+                channel_info={
+                "name channel": channel.name,
+                "type": str(channel.type)}
+                guild_data["channels"].append(channel_info)
+                guild_data["categories"].append(category_info)
         for emoji in ctx.guild.emojis:
             emoji_info={
             "name emoji": emoji.name,
@@ -1328,6 +1305,11 @@ class Commands(commands.Cog):
            embed.add_field(
            name="Количество эмодзи резервной копии:",
            value=len(guild_data["emojis"]),
+           inline=True
+           )
+           embed.add_field(
+           name="Количество стикеров резервной копии:",
+           value=len(guild_data["stickers"]),
            inline=True
            )
            await ctx.send(embed=embed)
@@ -1497,23 +1479,9 @@ class Commands(commands.Cog):
                    "Абсолютно нет",
                    "На мой взгляд, да",
                    "В моих источниках говорят, что нет",
-        ]          "Скорее да, чем нет",
-        embed=disnake.Embed(
-        title="Шар",
-        description=f"Шар",
-        colour=000000
-        )
-        embed.add_field(
-        name=f"Вопрос от {ctx.author.display_name}",
-        value=question,
-        inline=True
-        )
-        embed.add_field(
-        name="Ответ:",
-        value=random.choice(responses),
-        inline=True
-        )
-        await ctx.send(embed=embed)
+                   "Скорее да, чем нет"]
+        await ctx.send(
+        f"Вопрос: {question}\nОтвет: {random2.choice(responses)}")
 
 
     @commands.command()
@@ -2049,6 +2017,29 @@ class Commands(commands.Cog):
 
 
     @commands.command()
+    async def eval(self, ctx, *, expression:str=None):
+        if not ctx.author.guild_permissions.administrator:
+            return await ctx.send(
+            "У вас недостаточно прав чтобы использовать эту команду")
+        try:
+           embed=disnake.Embed(
+           description=expression,
+           colour=000000
+           )
+           embed.add_field(
+           name="Результат:",
+           value=eval(expression)
+           )
+           await ctx.send(embed=embed)
+        except SyntaxError as error:
+            await ctx.send(
+            f"Ошибка: {error}")
+        except Exception as error:
+            await ctx.send(
+            f"Ошибка: {error}")
+        
+    
+    @commands.command()
     async def calculator(self, ctx, *, expression:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
@@ -2131,13 +2122,14 @@ class Commands(commands.Cog):
         if lang not in LANGUAGES:
            await ctx.send(
            "Некорректный язык")
-            return
+           return
         translator=Translator()
         try:
            translated=translator.translate(text, dest=lang)
         except Exception as error:
             await ctx.send(
             f"Произошла ошибка: {error}")
+            return
         embed=disnake.Embed(
         title="Перевод на различные языки",
         description=f"Текст {text} - Язык {lang} - Перевод {translated.text}",
@@ -2260,29 +2252,39 @@ class Commands(commands.Cog):
 
 
     @commands.command()
-    async def wiki(ctx,*,message:int=None):
+    async def wiki(self, ctx,*,message:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
         if message is None:
            return await ctx.send(
            "Укажите запрос в википедии")
         else:
+            page=None
             try:
-               wikipedia.set_lang("ru")
-               page=wikipedia.page(message.replace(" ","_"))
-               summ=wikipedia.summary(message)
-               embed=disnake.Embed(title=page.title,description=summ,color=disnake.Colour.blue())
+                wikipedia.set_lang("ru")
+                page=wikipedia.page(str(message).replace(" ","_"))
+                summ=wikipedia.summary(message)
+                embed=disnake.Embed(title=page.title,description=summ,color=disnake.Colour.blue())
             except wikipedia.exceptions.DisambiguationError:
-                embed=disnake.Embed(description="Не найдена страница по вашему запросу!",color=disnake.Colour.red())
+                return await ctx.send(
+                "Не найдена страница по вашему запросу")
             except wikipedia.exceptions.PageError:
-                embed=disnake.Embed(description="Не найдена страница по вашему запросу!",color=disnake.Colour.red())
-        try:
-          await ctx.send(embed=embed)
-        except disnake.HTTPException:
-             embed=disnake.Embed(description="Извините, бот не может отобразить текст состоящий из 2000 и более символов!",color=disnake.Colour.blue())
-        embed.add_field(name="Ссылка:",value=page.url)
-        await ctx.send(embed=embed)
-        
+                return await ctx.send(
+                "Не найдена страница по вашему запросу")
+            try:
+              await ctx.send(embed=embed)
+            except disnake.HTTPException:
+                 await ctx.send(
+                 "Извините, бот не может отобразить текст состоящий из 2000 и более символов")
+            if 'page' in locals() and page is not None:
+              embed.add_field(name="Ссылка:",
+                              value=page.url)
+              embed.add_field(name="Страница была создана:",
+                              value=page.created_at)
+              embed.add_field(name="Автор:",
+                              value=page.author)
+              await ctx.send(embed=embed)
+
 
     @commands.command()
     async def slowmode(self, ctx, time:int):
@@ -2307,59 +2309,15 @@ class Commands(commands.Cog):
 
 
     @commands.command()
-    async def dice(self ctx):
-        dice=random.randint(1,6)
+    async def dice(self, ctx):
+        dice=random2.randint(1,6)
         embed=disnake.Embed(
         title="Бросаем кубик...",
         description=f"На кубике выпала цифра: {dice}",
         colour=000000
         )
         embed.set_author(name="Игральные кости")
-        embed.set_thumbnail(url=ctx.author.avatar.url)
-        embed.set_footer(text="Оп, оп-ля")
         await ctx.send(embed=embed)
-
-
-    @commands.command()
-    async def covid(self, ctx, *, country:str=None):
-        try:
-            if country is None:
-               return await ctx.send(
-               "Укажите страну")
-            else:
-                url=f"https://coronavirus-19-api.herokuapp.com/countries/{country}"
-                stats=requests.get(url)
-                json_stats=stats.json()
-                country=json_stats["country"]
-                totalCases=json_stats["cases"]
-                todayCases=json_stats["todayCases"]
-                totalDeaths=json_stats["deaths"]
-                todayDeaths=json_stats["todayDeaths"]
-                recovered=json_stats["recovered"]
-                active=json_stats["active"]
-                critical=json_stats["critical"]
-                casesPerOneMillion=json_stats["casesPerOneMillion"]
-                deathsPerOneMillion=json_stats["deathsPerOneMillion"]
-                totalTests=json_stats["totalTests"]
-                testsPerOneMillion=json_stats["testsPerOneMillion"]
-                embed=disnake.Embed(title=f"**COVID-19 Status Of {country}**!", description="This Information Isn't Live Always, Hence It May Not Be Accurate!", colour=0x0000ff, timestamp=ctx.message.created_at)
-                embed.add_field(name="**Total Cases**", value=totalCases, inline=True)
-                embed.add_field(name="**Today Cases**", value=todayCases, inline=True)
-                embed.add_field(name="**Total Deaths**", value=totalDeaths, inline=True)
-                embed.add_field(name="**Today Deaths**", value=todayDeaths, inline=True)
-                embed.add_field(name="**Recovered**", value=recovered, inline=True)
-                embed.add_field(name="**Active**", value=active, inline=True)
-                embed.add_field(name="**Critical**", value=critical, inline=True)
-                embed.add_field(name="**Cases Per One Million**", value=casesPerOneMillion, inline=True)
-                embed.add_field(name="**Deaths Per One Million**", value=deathsPerOneMillion, inline=True)
-                embed.add_field(name="**Total Tests**", value=totalTests, inline=True)
-                embed.add_field(name="**Tests Per One Million**", value=testsPerOneMillion, inline=True)
-                embed.set_thumbnail(url="https://cdn.discordapp.com/attachments/564520348821749766/701422183217365052/2Q.png")
-                await ctx.send(embed=embed)
-        except:
-            embed=disnake.Embed(title="Invalid Country Name Or API Error! Try Again", colour=0xff0000, timestamp=ctx.message.created_at)
-            embed3.set_author(name="Ошибка")
-            await ctx.send(embed=embed3)
 
 
     @commands.command()
@@ -2381,7 +2339,7 @@ class Commands(commands.Cog):
         def check(m):
             return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
         try:
-           payload=await bot.wait_for('message', check=check, timeout=60.0, check=check)
+           payload=await ctx.bot.wait_for('message', check=check, timeout=60.0)
            if str(payload.message) == 'Да':
                await ctx.send(
                f"{ctx.author.mention} и {member.mention} развелись")
