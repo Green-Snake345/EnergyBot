@@ -14,4 +14,4 @@
   * [👮 Раздел команд модерации](docs/moderation/README.md)
     * [👮 Модерация](docs/moderation/moderation.md)
   * [🎭 Раздел ролевых игр](docs/roleplay/README.md)
-    * [🎭 Ролевые игры](docs/roleplay/rolevye-igry.md)
+    * [🎭 Ролевые игры](docs/roleplay/roleplay.md)
