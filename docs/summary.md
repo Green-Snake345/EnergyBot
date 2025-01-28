@@ -12,4 +12,4 @@
 * 🧐 Информация - [information.md](information/information.md "mention")
 * &#x20;🛠️ Утилиты - [utilities.md](utilities/utilities.md "mention")
 * 🎵 Музыка - [music.md](razdel-muzykalnykh-komand/music.md "mention")
-* 🎭 Ролевые игры - [rolevye-igry.md](roleplay/rolevye-igry.md "mention")
+* 🎭 Ролевые игры - [rolevye-igry.md](roleplay/roleplay.md "mention")
