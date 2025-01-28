@@ -11,5 +11,5 @@
 * 🤖 Команды - [commands.md](commands/commands.md "mention")
 * 🧐 Информация - [information.md](information/information.md "mention")
 * &#x20;🛠️ Утилиты - [utilities.md](utilities/utilities.md "mention")
-* 🎵 Музыка - [music.md](razdel-muzykalnykh-komand/music.md "mention")
+* 🎵 Музыка - [music.md](music/music.md "mention")
 * 🎭 Ролевые игры - [roleplay.md](roleplay/roleplay.md "mention")
