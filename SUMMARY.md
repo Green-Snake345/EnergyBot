@@ -13,6 +13,6 @@
 * [🪛 Утилиты](utility/README.md)
   * [🪛 Команды утилит](main/utility/utility.md)
 
-## 🧰 Термины <a href="#term" id="term"></a>
+## 🧰 Термин <a href="#term" id="term"></a>
 
-* [🧰 Page 1](term/page-1.md)
+* [🧰 Термины](term/terms.md)
