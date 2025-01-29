@@ -3,7 +3,7 @@
 * [🔷 Главная](README.md)
   * [👋 Приветствуем тебя, путник!](<README (1).md>)
 * [👮‍♂️ Модерация](moderation/README.md)
-  * [👮‍♂️ Команды модерации](moderation/komandy-moderacii.md)
+  * [👮‍♂️ Команды модерации](moderation/moderation.md)
 * [🎵 Музыка](music/README.md)
   * [🎵 Команды музыки](main/music/music.md)
 * [🎭 Ролевые](roleplay/README.md)
