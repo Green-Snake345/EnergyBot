@@ -10,8 +10,8 @@
   * [🎭 Ролевые игры](main/roleplay/rolevye-igry.md)
 * [🛠️ Использование команд](usage/README.md)
   * [🛠️ Использование](main/usage/ispolzovanie.md)
-* [🪛 Утилиты](utility/README.md)
-  * [🪛 Команды утилит](main/utility/utility.md)
+* [🔧 Утилиты](utility/README.md)
+  * [🔧 Команды утилит](main/utility/utility.md)
 
 ## 🧰 Термин <a href="#term" id="term"></a>
 
