@@ -1,2 +1,9 @@
+---
+description: Вы можете посмотреть как использовать команды
+---
+
 # 🛠️ Использование
 
+## Модерация
+
+<table><thead><tr><th align="center">Команды</th><th align="center" valign="middle">Использование</th></tr></thead><tbody><tr><td align="center"><strong>ban</strong></td><td align="center" valign="middle"><strong>>ban &#x3C;@пользователь> &#x3C;причина></strong></td></tr><tr><td align="center"><strong>kick</strong></td><td align="center" valign="middle"><strong>>kick &#x3C;@пользователь> &#x3C;причина></strong></td></tr><tr><td align="center"><strong>unban</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>mute</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>unmute</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>tempmute</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>warn</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>unwarn</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>warns</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>resetwarn</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>timeout</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>untimeout</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>muted</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>tempban</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>addrole</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"><strong>removerole</strong></td><td align="center" valign="middle"></td></tr><tr><td align="center"></td><td align="center" valign="middle"></td></tr></tbody></table>
