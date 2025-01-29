@@ -1,5 +1,0 @@
-# 👮‍♂️ Команды модерации
-
-## 👮‍♂️ Команды модерации
-
-<table data-full-width="true"><thead><tr><th>Команды</th></tr></thead><tbody><tr><td><strong>ban</strong></td></tr><tr><td><strong>kick</strong></td></tr><tr><td><strong>unban</strong></td></tr><tr><td><strong>mute</strong></td></tr><tr><td><strong>unmute</strong></td></tr><tr><td><strong>tempmute</strong></td></tr><tr><td><strong>warn</strong></td></tr><tr><td><strong>unwarn</strong></td></tr><tr><td><strong>warns</strong></td></tr><tr><td><strong>resetwarn</strong></td></tr><tr><td><strong>timeout</strong></td></tr><tr><td><strong>untimeout</strong></td></tr><tr><td><strong>muted</strong></td></tr><tr><td><strong>tempban</strong></td></tr><tr><td><strong>addrole</strong></td></tr><tr><td><strong>removerole</strong></td></tr><tr><td><strong>temprole</strong></td></tr><tr><td><strong>temproles</strong></td></tr><tr><td><strong>tempwarn</strong></td></tr><tr><td><strong>report</strong></td></tr><tr><td><strong>lockdown</strong></td></tr><tr><td><strong>unlockdown</strong></td></tr><tr><td><strong>autorole</strong></td></tr><tr><td><strong>slowmode</strong></td></tr></tbody></table>
