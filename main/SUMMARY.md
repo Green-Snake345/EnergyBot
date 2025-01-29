@@ -1,6 +1,6 @@
 # Table of contents
 
-* [👋 Приветствуем тебя, путник!](README.md)
+* [👋 Приветствуем тебя, путник!](../)
 
 ## 👮‍♂️ Команды модерации <a href="#moderation" id="moderation"></a>
 

@@ -1,0 +1,15 @@
+# Table of contents
+
+* [👋 Приветствуем тебя, путник!](README.md)
+* [Table of contents](main/SUMMARY.md)
+* [👮‍♂️ moderation](moderation/README.md)
+  * [Модерация](main/moderation/moderaciya.md)
+* [🎵 music](music/README.md)
+  * [🎵 Музыка](main/music/music.md)
+* [🎭 roleplay](roleplay/README.md)
+  * [🎭 Ролевые игры](main/roleplay/rolevye-igry.md)
+* [🛠️ usage](usage/README.md)
+  * [🛠️ Использование](main/usage/ispolzovanie.md)
+  * [Использование](main/usage/usage.md)
+* [🪛 utility](utility/README.md)
+  * [🪛 Утилита](main/utility/utility.md)
