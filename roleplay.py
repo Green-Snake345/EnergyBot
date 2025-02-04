@@ -1197,7 +1197,104 @@ class RolePlay(commands.Cog):
             embed.set_image(url=chasejson['url'])
             await ctx.send(embed=embed)
 
+    
+    @commands.command()
+    async def yawn(self, ctx):
+        async with aiohttp.ClientSession() as session:
+             request=await session.get('https://nekos.best/api/v2/yawn')
+             yawnjson=await request.json()
+             embed=disnake.Embed(
+             title="Зевать",
+             description=f"{ctx.author.mention} зевает",
+             colour=000000
+             )
+             embed.set_image(url=yawnjson['url'])
+             await ctx.send(embed=embed)
 
+    
+    @commands.command()
+    async def sleep(self, ctx):
+        async with aiohttp.ClientSession() as session:
+            request=await session.get('https://nekos.best/api/v2/sleep')
+            sleepjson=await request.json()
+            embed=disnake.Embed(
+            title="Спать",
+            description=f"{ctx.author.mention} спит",
+            colour=000000
+            )
+            embed.set_image(url=sleepjson['url'])
+            await ctx.send(embed=embed)
+
+    
+    @commands.command()
+    async def nod(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя чтобы кивнуть")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете кивнуть самому себе")
+        if member.bot:
+           return await ctx.send(
+           "Вы не можете кивнуть боту")
+        async with aiohttp.ClientSession() as session:
+            request=await session.get('https://nekos.best/api/v2/nod')
+            nodjson=await request.json()
+            embed=disnake.Embed(
+            title="Кивнуть",
+            description=f"{ctx.author.mention} кивнул {member.mention}",
+            colour=000000
+            )
+            embed.set_image(url=nodjson['url'])
+            await ctx.send(embed=embed)
+
+    
+    @commands.command()
+    async def handshake(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя чтобы пожать руку")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете пожимать руку самому себе")
+        if member.bot:
+           return await ctx.send(
+           "Вы не можете пожимать руку боту")
+        async with aiohttp.ClientSession() as session:
+            request=await session.get('https://nekos.best/api/v2/handshake')
+            handshakejson=await request.json()
+            embed=disnake.Embed(
+            title="Пожимать руку",
+            description=f"{ctx.author.mention} пожимает руку {member.mention}",
+            colour=000000
+            )
+            embed.set_image(url=nodjson['url'])
+            await ctx.send(embed=embed)
+
+    
+    @commands.command()
+    async def baka(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя чтобы назвать бакой")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете называть себя бакой")
+        if member.bot is True:
+             return await ctx.send(
+             "Вы не можете называть бакой бота")
+        async with aiohttp.ClientSession() as session:
+            request=await session.get('https://waifu.it/api/v4/baka')
+            hugjson=await request.json()
+            embed=disnake.Embed(
+            title="Бака",
+            description=f"{ctx.author.mention} называет бакой {member.mention}",
+            colour=000000
+            )
+            embed.set_image(url=hugjson['url'])
+            await ctx.send(embed=embed)
+
+    
     @commands.command()
     async def triggered(self, ctx, member:disnake.Member=None):
         if member is None:
