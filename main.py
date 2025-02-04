@@ -189,7 +189,13 @@ async def on_command_error(ctx, error):
           description=f"Правильное использование команды: `{ctx.prefix}{ctx.command.name}` ({ctx.command.brief})\nExample: {ctx.prefix}{ctx.command.usage}",
           colour=0xff0000
           )
-          await ctx.send(embed=embed)
+   elif isinstance(error, disnake.HTTPException):
+         embed=disnake.Embed(
+         title="Произошла ошибка при запросе",
+         description=f"{error.status} {error.text}",
+         colour=0xFF0000
+         )
+         await ctx.send(embed=embed)
 
 @bot.event
 async def on_message(message):
