@@ -205,6 +205,14 @@ async def on_message(message):
     print(f"Сервер: {message.guild.name} | {message.guild.id}")
     if message.author == bot.user:
         return
+    else:
+        if bot.user in message.mentions:
+           embed=disnake.Embed(
+           title=f"{bot.user.name} приветствует вас",
+           description=f"Введите {bot.command_prefix}help",
+           colour=000000
+           )
+           await message.channel.send(embed=embed)
     msg=message.content.lower()
     response=None
     with open('answers.json') as file:
