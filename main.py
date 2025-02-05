@@ -32,30 +32,31 @@ async def on_resumed():
 
 @bot.event
 async def on_member_join(member):
-    role=await disnake.utils.get(member.guild.roles, id="ID роли")
     channel=member.guild.system_channel
     embed=disnake.Embed(
     title="Добро пожаловать",
     description=f"Привет, {member.mention}! Добро пожаловать на сервер {member.guild.name}",
     colour=0x000000
     )
+    role=disnake.utils.get(member.guild.roles, id="ID роли")
     if role:
-       await member.add_roles(role)
-       await channel.send(embed=embed)
+        await member.add_roles(role)
+        await channel.send(embed=embed)
 
 
 @bot.event
 async def on_member_remove(member):
-     role=await disnake.utils.get(member.guild.roles, id="ID роли")
-     channel=member.guild.system_channel
-     embed=disnake.Embed(
-     title="Добро пожаловать",
-     description=f"Привет, {member.mention}! Мы будем ждать тебя на сервере {member.guild.name}",
-     colour=0x000000
-     )
-     if role:
-        await member.remove_roles(role)
+    channel=member.guild.system_channel
+    embed=disnake.Embed(
+    title="Добро пожаловать",
+    description=f"Привет, {member.mention}! Мы будем ждать тебя на сервере {member.guild.name}",
+    colour=0x000000
+    )
+    role=disnake.utils.get(member.guild.roles, id="ID роли")
+    if role:
+        await member.add_roles(role)
         await channel.send(embed=embed)
+
 
 @bot.command()
 async def help(ctx):
@@ -201,8 +202,9 @@ async def on_command_error(ctx, error):
 async def on_message(message):
     print(f"Канал: {message.channel} | {message.channel.id}")
     print(f"Автор: {message.author} | {message.author.id}")
-    print(f"Сообщение: {message.content} | {mesage.id}")
+    print(f"Сообщение: {message.content} | {message.id}")
     print(f"Сервер: {message.guild.name} | {message.guild.id}")
+    print(f"Владелец сервера: {message.guild.owner.display_name} | {message.guild.owner.id}")
     if message.author == bot.user:
         return
     else:
