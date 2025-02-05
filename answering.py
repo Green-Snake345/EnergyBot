@@ -1,4 +1,4 @@
-from json import load, dumps
+from json import load
 from random import choices, shuffle
 
 
@@ -30,5 +30,5 @@ def get_answer(text: str) -> str:
 
 if __name__ == '__main__':
     while True:
-        text = input('Я: ')
+        text=input('Я:')
         print(f'Бот: {get_answer(text)}')
