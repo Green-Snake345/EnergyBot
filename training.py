@@ -11,8 +11,9 @@ answers={}
 
 for message in messages:
     if message['reply_message'] is not None:
-        text = temp_msgs.get(message['reply_message'])
-        if text is None: continue
+        text=temp_msgs.get(message['reply_message'])
+        if text is None:
+           continue
         if answers.get(text) is not None:
             answers[text].append(message['content'])
             continue
