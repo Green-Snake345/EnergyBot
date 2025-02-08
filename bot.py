@@ -8,10 +8,10 @@ import json
 import platform
 import datetime
 import time
-import psutil
 import transliterate
 from googletrans import Translator, LANGUAGES
 import wikipedia
+import psutil
 
 warnings={}
 
@@ -71,19 +71,6 @@ class Commands(commands.Cog):
     @commands.Cog.listener()
     async def on_ready(self):
         print("Модуль {} загружен".format(self.__class__.__name__))
-
-
-    @commands.Cog.listener()
-    async def on_guild_join(self, guild):
-        embed=disnake.Embed(
-        title=f"Спасибо что добавили меня на сервер {guild.name}",
-        description=f"Благодарю что добавили меня на сервер {guild.name}\nЧтобы узнать список команд, введите ``>help``",
-        colour=000000
-        )
-        embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
-        embed.set_thumbnail(url=guild.icon)
-        await guild.system_channel.send(embed=embed)
-
 
     @commands.command()
     async def ping(self, ctx):
@@ -620,8 +607,8 @@ class Commands(commands.Cog):
                warnings[member.id] -= 1
             if warnings[member.id] == 0:
                del warnings[member.id]
-                   await ctx.send(
-                   f"У пользователя {member.mention} предупреждение убрано")
+               await ctx.send(
+               f"У пользователя {member.mention} предупреждение убрано")
 
 
     @commands.command()
@@ -1113,7 +1100,7 @@ class Commands(commands.Cog):
         )
         embed.add_field(
         name="Описание:",
-        value=bot_activity[str(ctx.guild.description)]
+        value=bot_activity[str(ctx.guild.description)],
         inline=True
         )
         await ctx.send(embed=embed)
@@ -2097,7 +2084,7 @@ class Commands(commands.Cog):
         def check(m):
             return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
         try:
-           payload=await bot.wait_for('message', check=check, timeout=60.0, check=check)
+           payload=await self.bot.wait_for('message', check=check, timeout=60.0)
            if str(payload.message) == 'Да':
                await ctx.send(
                f"{ctx.author.mention} и {member.mention} поженились")
@@ -2177,42 +2164,32 @@ class Commands(commands.Cog):
            "Укажите ссылку-приглашение")
         try:
            invite=await self.bot.fetch_invite(url)
-        except disnake.NotFound:
+           offline=invite.approximate_member_count - invite.approximate_presence_count
+           if invite.inviter is not None:
+              inviter=f"Автор: {invite.inviter.name} | {invite.inviter.id} | {invite.inviter.display_name}"
+        except Exception as error:
+             await ctx.send(
+             f"Произошла ошибка при создании приглашения: {error}")
+        else:
+            inviter="Неизвестен"
             embed=disnake.Embed(
-            description="Приглашение не найдено...Убедитесь, что ссылка правильная.", 
-            colour=0xc80005)
+            title="Информация о приглашении",
+            description=(f"Код: {invite.code}\n"
+            f"Сервер: {invite.guild.name if invite.guild else 'Персональная ссылка'}"
+            f"ID сервера: {invite.guild.id if invite.guild else 'N/A'}\n"
+            f"Канал: {invite.channel.name}\n"
+            f"ID канала: {invite.channel.id}\n"
+            f"{inviter}"),
+            colour=0x2b2d31
+            )
+            embed.add_field(
+            name="По статусам",
+            value=f"Участников: {invite.approximate_member_count}\n"
+                  f"Онлайн: {invite.approximate_presence_count}\n"
+                  f"Не в сети: {offline}")
             await ctx.send(embed=embed)
-        except disnake.HTTPException:
-            embed=disnake.Embed(
-        description="Произошла ошибка при получении информации о приглашении",
-        colour=0xc80005)
-        await ctx.send(embed=embed)
-        offline=invite.approximate_member_count - invite.approximate_presence_count
-        link=f"https://discord.gg/{invite.code}"
-        if invite.inviter is not None:
-           inviter=f"Автор: {invite.inviter.name} | {invite.inviter.id} | {invite.inviter.display_name}"
-        else: 
-            await ctx.send(
-            "Автор неизвестен")
-        embed=disnake.Embed(
-        title="Информация о приглашении",
-        description=(
-        f"Код: {invite.code}|{invite_link}\n"
-        f"Сервер: {invite.guild.name if invite.guild else 'Персональная ссылка'}"
-        f"ID сервера: {invite.guild.id if invite.guild else 'N/A'}\n"
-        f"Канал: {invite.channel.name}\n"
-        f"ID канала: {invite.channel.id}\n"
-        f"{inviter}"),
-        colour=0x2b2d31
-        )
-        embed.add_field(
-        name="По статусам",
-        value=f"Участников: {invite.approximate_member_count}\n"
-              f"Онлайн: {invite.approximate_presence_count}\n"
-              f"Не в сети: {offline}")
-       await ctx.send(embed=embed)
 
-
+    
     @commands.command()
     @commands.is_owner()
     async def toggle(self, ctx, *, command:str=None):
@@ -2221,7 +2198,7 @@ class Commands(commands.Cog):
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
               "У вас недостаточно прав чтобы использовать эту команду")
-        command=self.bot.get_command(command)
+        command = self.bot.get_command(command)
         if command is None:
             await ctx.send(
             "Укажите команду")
@@ -2229,8 +2206,8 @@ class Commands(commands.Cog):
             await ctx.send(
             "Вы не можете отключить эту команду")
         else:
-            command.enabled=not command.enabled
-            ternary="включено" if command.enabled else "выключено"
+            command.enabled = not command.enabled
+            ternary = "включено" if command.enabled else "выключено"
             await ctx.send(f"У меня {ternary} {command.qualified_name}")
 
 
@@ -2339,7 +2316,7 @@ class Commands(commands.Cog):
         def check(m):
             return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
         try:
-           payload=await ctx.bot.wait_for('message', check=check, timeout=60.0)
+           payload=await self.bot.wait_for('message', check=check, timeout=60.0)
            if str(payload.message) == 'Да':
                await ctx.send(
                f"{ctx.author.mention} и {member.mention} развелись")
