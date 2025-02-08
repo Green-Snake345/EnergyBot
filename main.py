@@ -45,6 +45,30 @@ async def on_member_join(member):
 
 
 @bot.event
+async def on_guild_join(guild):
+    embed=disnake.Embed(
+    title=f"Спасибо что добавили меня на сервер {guild.name}",
+    description=f"Благодарю что добавили меня на сервер {guild.name}\nЧтобы узнать список команд, введите ``{bot.command_prefix}help``",
+    colour=000000
+    )
+    embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
+    embed.set_thumbnail(url=guild.icon)
+    await guild.system_channel.send(embed=embed)
+
+
+@bot.event
+async def on_guild_remove(guild):
+    embed=disnake.Embed(
+    title=f"Очень жаль что я не понравился серверу {guild.name}",
+    description=f"Я не понравился серверу {guild.name}",
+    colour=000000
+    )
+    embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
+    embed.set_thumbnail(url=guild.icon)
+    await guild.system_channel.send(embed=embed)
+
+
+@bot.event
 async def on_member_remove(member):
     channel=member.guild.system_channel
     embed=disnake.Embed(
@@ -187,7 +211,7 @@ async def on_command_error(ctx, error):
     elif isinstance(error, commands.UserInputError):
           embed=disnake.Embed(
           title="Неправильное использование команды",
-          description=f"Правильное использование команды: `{ctx.prefix}{ctx.command.name}` ({ctx.command.brief})\nExample: {ctx.prefix}{ctx.command.usage}",
+          description=f"Правильное использование команд: {bot.command_prefix}{ctx.command.name} {ctx.command.usage}",
           colour=0xff0000
           )
     elif isinstance(error, disnake.HTTPException):
