@@ -2,7 +2,6 @@ import disnake
 from disnake.ext import commands
 import aiohttp
 
-
 class RolePlay(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
@@ -1268,7 +1267,7 @@ class RolePlay(commands.Cog):
             description=f"{ctx.author.mention} пожимает руку {member.mention}",
             colour=000000
             )
-            embed.set_image(url=nodjson['url'])
+            embed.set_image(url=handshakejson['url'])
             await ctx.send(embed=embed)
 
     
