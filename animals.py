@@ -121,7 +121,7 @@ class Animals(commands.Cog):
             return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/raccoon')
-            raccoonjson=await request.json()
+            racconjson=await request.json()
             embed=disnake.Embed(
             title="Дружелюбный енотик",
             colour=000000
@@ -129,6 +129,7 @@ class Animals(commands.Cog):
             embed.set_image(url=racconjson['link'])
             await ctx.send(embed=embed)
 
+    
     @commands.command()
     async def redpanda(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -144,4 +145,4 @@ class Animals(commands.Cog):
             await ctx.send(embed=embed)
 
 def setup(bot):
-    bot.add_cog(Commands(bot))
+    bot.add_cog(Animals(bot))
