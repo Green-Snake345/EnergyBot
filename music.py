@@ -1,27 +1,29 @@
 import disnake
 from disnake.ext import commands
 import wavelink
+import humanize
+import datetime
 
 class Music(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
-    @commands.Cog.listener()
-    async def on_ready(self):
-        print("Модуль {} загружен".format(self.__class__.__name__))
-        
-        if not hasattr(self.bot, 'wavelink'):
-            bot.wavelink=wavelink.Client(bot=self.bot)
-            self.bot.loop.create_task(self.start_nodes())
         async def start_nodes(self):
             await self.bot.wait_until_ready()
             await self.bot.wavelink.initiate_node(
-            host='127.0.0.1',
-            port="2333",
-            password="youshallnotpass",
-            region="russia")
-       async def setup_hook(self):
-           nodes=[wavelink.Node(host='127.0.0.1', password='youshallnotpass', region='russia')]
-           await wavelink.Pool.connect(nodes=nodes, client=self, cache_capacity=None)
+                host='127.0.0.1',
+                port="2333",
+                password="youshallnotpass",
+                region="russia")
+        self.bot.loop.create_task(start_nodes(self))
+        if not hasattr(self.bot, 'wavelink'):
+            self.bot.wavelink=wavelink.Client(bot=self.bot)            
+            self.bot.loop.create_task(start_nodes(self))
+        async def setup_hook(self):
+            nodes=[wavelink.Node(host='127.0.0.1', password='youshallnotpass', region='russia')]
+            await wavelink.Pool.connect(nodes=nodes, client=self, cache_capacity=None)
+    @commands.Cog.listener()
+    async def on_ready(self):
+        print("Модуль {} загружен".format(self.__class__.__name__))
 
 
     @commands.Cog.listener()
@@ -270,7 +272,7 @@ class Music(commands.Cog):
 
         
         @commands.command()
-        async def remove(self, ctx, index:int=None, *, search:str=None):
+        async def delete(self, ctx, index:int=None, *, search:str=None):
             node=await self.bot.wavelink.get_node()
             player=node.get_player(ctx.guild)
             if not player.is_connected:
@@ -402,7 +404,7 @@ class Music(commands.Cog):
             if not player.is_playing:
                 return await ctx.send(
                 "Ничего не играет")
-             if search is None:
+            if search is None:
                 return await ctx.send(
                "Укажите запрос")
             tracks=await node.get_tracks(search)
@@ -540,60 +542,61 @@ class Music(commands.Cog):
             f"Найден трек: {track.title}\\nСсылка: {track.url}")
 
     
-    @commands.command()
-    async def rewind(ctx, position:int=None):
-        if position is None:
-           return await ctx.send(
-           "Укажите позицию")
-        if not position:
-            return await ctx.send(
-            "Позиция не найдена")
-        node=await self.bot.wavelink.get_node()
-        player=node.get_player(ctx.guild)
-    if not player.is_connected:
-        return await ctx.send(
-        "Я не нахожусь в голосовом канале")
-    if not player.is_playing:
-        return await ctx.send(
-        "Ничего не играет")
-    if position < 0:
-        return await ctx.send(
-        "Некорректная позиция")
-    player.rewind(position * 1000)
-    await ctx.message.add_reaction('')
-    await ctx.send(
-    f"Трек перемотан на {position} секунд назад")
+        @commands.command()
+        async def rewind(ctx, position:int=None):
+            if position is None:
+               return await ctx.send(
+               "Укажите позицию")
+            if not position:
+                return await ctx.send(
+                "Позиция не найдена")
+            node=await self.bot.wavelink.get_node()
+            player=node.get_player(ctx.guild)
+            if not player.is_connected:
+                return await ctx.send(
+                "Я не нахожусь в голосовом канале")
+            if not player.is_playing:
+                return await ctx.send(
+                "Ничего не играет")
+            if position < 0:
+               return await ctx.send(
+               "Некорректная позиция")
+            player.rewind(position * 1000)
+            await ctx.message.add_reaction('')
+            await ctx.send(
+            f"Трек перемотан на {position} секунд назад")
 
 
-@commands.command()
-async def seek(self, ctx, time:str=None):
-    node=await self.bot.wavelink.get_node()
-    player=node.get_player(ctx.guild)
-     if time is None:
-        return await ctx.send(
-        "Укажите время")
-     if not time:
-         return await ctx.send(
-         "Время не найдено")
-    if not player.is_connected:
-        return await ctx.send(
-        "Я не нахожусь в голосовом канале")
-    if not player.is_playing:
-        return await ctx.send(
-        "Ничего не играет")
-    except Exception:
-        return await ctx.send(
+        @commands.command()
+        async def seek(self, ctx, time:str=None):
+            try:
+               node=await self.bot.wavelink.get_node()
+               player=node.get_player(ctx.guild)
+               if time is None:
+                  return await ctx.send(
+                  "Укажите время")
+               if not time:
+                   return await ctx.send(
+                   "Время не найдено")
+               if not player.is_connected:
+                   return await ctx.send(
+                   "Я не нахожусь в голосовом канале")
+               if not player.is_playing:
+                   return await ctx.send(
+                   "Ничего не играет")
+            except Exception:
+                return await ctx.send(
         "Не удалось определить время, пожалуйста, используйте правильный формат! И убедитесь, что оно указано не в отрицательных значениях")
-    as_milli=seconds*1000
-    if as_milli > player.current.duration:
-       return await ctx.send(
-       "Эта продолжительность больше, чем продолжительность песни")
-    if time < 0:
-        return await ctx.send(
-        "Некорректное время")
-    player.seek(as_milli)
-    await ctx.send(
-    f"Трек перемотан на {position} секунд назад" % await self.pretty_convert(int(seconds)),)
+            as_milli=time*1000
+            if as_milli > player.current.duration:
+               return await ctx.send(
+               "Эта продолжительность больше, чем продолжительность песни")
+            if int(time) < 0:
+               return await ctx.send(
+               "Некорректное время")
+            player.seek(as_milli)
+            await ctx.send(
+            f"Трек перемотан на {position} секунд назад" % await self.pretty_convert(int(seconds)),)
 
 
 @commands.command()
@@ -606,17 +609,35 @@ async def loop(self, ctx):
      if not player.is_playing:
          return await ctx.send(
          "Ничего не играет")
-    if not player.repeat:
+     if not player.repeat:
          player.repeat=True
          await ctx.send(
          "Повтор включён")
          await ctx.message.add_reaction('🔁')
-    else:
+     else:
         player.repeat=False
         await ctx.send(
         "Повтор выключен")
         await ctx.message.add_reaction('🔂')
 
+
+@commands.command()
+async def musicinfo(self, ctx):
+    node=self.bot.wavelink
+    used=humanize.naturalsize(node.stats.memory_used)
+    total=humanize.naturalsize(node.stats.memory_allocated)
+    free=humanize.naturalsize(node.stats.memory_free)
+    cpu=node.stats.cpu_cores
+    fmt=f"WaveLink: `{wavelink.__version__}`\n"
+    f"{len(self.bot.wavelink.players)} игроки распределены по узлам\n"
+    f"{node.stats.players} игроки распределены по серверу\n"
+    f"`{node.stats.playing_players}` игроки играют на сервере\n\n"
+    f"Серверная память: {used}/{total} | ({free} бесплатно)\n"
+    f"Центральный процессор сервера: {cpu}\n"
+    f"Время безотказной работы сервера: {datetime.timedelta(milliseconds=node.stats.uptime)}\n"
+    f"Подключённый к {len(self.bot.wavelink.node)} узлам\n"
+    f"Наилучший доступный узел: {self.bot.wavelink.get_best_node().__repr__()}"
+    await ctx.send(fmt)
 
 @commands.command()
 async def forward(self, ctx, seconds: int=None):
@@ -631,11 +652,10 @@ async def forward(self, ctx, seconds: int=None):
     if not player.is_playing:
         return await ctx.send(
         "Ничего не играет")
-        new=player.position + (seconds * 1000)
-        player.seek(new)
-        await ctx.send(
-        f"Трек перемотан вперёд на {seconds} секунд")
-    
+    new=player.position + (seconds * 1000)
+    player.seek(new)
+    await ctx.send(
+    f"Трек перемотан вперёд на {seconds} секунд")
     
 def setup(bot):
     bot.add_cog(Music(bot))
