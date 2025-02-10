@@ -474,7 +474,7 @@ class Commands(commands.Cog):
         await ctx.send(
         f"У пользователя {member.mention} убрана роль {role.mention}")
 
-    
+
     @commands.command()
     @commands.has_permissions(administrator=True)
     async def temproles(self, ctx, member:disnake.Member=None):
@@ -2024,8 +2024,8 @@ class Commands(commands.Cog):
         except Exception as error:
             await ctx.send(
             f"Ошибка: {error}")
-        
-    
+
+
     @commands.command()
     async def calculator(self, ctx, *, expression:str=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -2189,7 +2189,7 @@ class Commands(commands.Cog):
                   f"Не в сети: {offline}")
             await ctx.send(embed=embed)
 
-    
+
     @commands.command()
     @commands.is_owner()
     async def toggle(self, ctx, *, command:str=None):
@@ -2264,12 +2264,19 @@ class Commands(commands.Cog):
 
 
     @commands.command()
-    async def slowmode(self, ctx, time:int):
+    async def slowmode(self, ctx, time:int=None):
         if isinstance(ctx.channel, disnake.DMChannel):
              return
         if not ctx.author.guild_permissions.administrator:
             return await ctx.send(
             "У вас недостаточно прав чтобы использовать эту команду")
+        if time is None:
+           return await ctx.send(
+           "Укажите время медленного режимя")
+        if not time:
+            return await ctx.send(
+            "Время медленного режима не найдено")
+        
         try:
             if time == 0:
                return await ctx.send(
@@ -2296,7 +2303,99 @@ class Commands(commands.Cog):
         embed.set_author(name="Игральные кости")
         await ctx.send(embed=embed)
 
+    @commands.command()
+    async def covid(self, ctx, *, country:int=None):
+        try:
+            if country is None:
+               return await ctx.send(
+               "Укажите страну")
+            else:
+                url=f"https://coronavirus-19-api.herokuapp.com/countries/{country}"
+                stats=requests.get(url)
+                json_stats=stats.json()
+                country=json_stats["country"]
+                totalCases=json_stats["cases"]
+                todayCases=json_stats["todayCases"]
+                totalDeaths=json_stats["deaths"]
+                todayDeaths=json_stats["todayDeaths"]
+                recovered=json_stats["recovered"]
+                active=json_stats["active"]
+                critical=json_stats["critical"]
+                casesPerOneMillion=json_stats["casesPerOneMillion"]
+                deathsPerOneMillion=json_stats["deathsPerOneMillion"]
+                totalTests=json_stats["totalTests"]
+                testsPerOneMillion=json_stats["testsPerOneMillion"]
+                hospitalized=json_stats["hospitalized"]
+                embed=disnake.Embed(
+                title=f"Статистика коронавируса в {country}",
+                description="Эта информация может отличаться от других источников",
+                colour=000000
+                )
+                embed.add_field(
+                name="Общее количество случаев:",
+                value=totalCases,
+                inline=True
+                )
+                embed.add_field(
+                name="Сегодняшние случаи:",
+                value=todayCases,
+                inline=True
+                )
+                embed.add_field(
+                name="Общее количество смертей:",
+                value=totalDeaths,
+                inline=True
+                )
+                embed.add_field(
+                name="Сегодняшние смерти:",
+                value=todayDeaths,
+                inline=True
+                )
+                embed.add_field(
+                name="Общее количество вылеченных:",
+                value=recovered,
+                inline=True
+                )
+                embed.add_field(
+                name="Общее количество активных случаев:",
+                value=active,
+                inline=True
+                )
+                embed.add_field(
+                name="Общее количество критических случаев:",
+                value=critical,
+                inline=True
+                )
+                embed.add_field(
+                name="Случаев на один миллион:",
+                value=casesPerOneMillion,
+                inline=True
+                )
+                embed.add_field(
+                name="Смертей на один миллион:",
+                value=deathsPerOneMillion,
+                inline=True
+                )
+                embed.add_field(
+                name="Общее количество тестов:",
+                value=totalTests,
+                inline=True
+                )
+                embed.add_field(
+                name="Тестов на один миллион:",
+                value=testsPerOneMillion,
+                inline=True
+                )
+                embed.add_field(
+                name="Госпитализировано:",
+                value=hospitalized,
+                inline=True
+                )
+        except Exception as error:
+            await ctx.send(
+            f"Произошла ошибка: {error}")
 
+    
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
         if isinstance(ctx.channel, disnake.DMChannel):
