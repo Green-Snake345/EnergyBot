@@ -2276,7 +2276,7 @@ class Commands(commands.Cog):
         if not time:
             return await ctx.send(
             "Время медленного режима не найдено")
-        
+
         try:
             if time == 0:
                return await ctx.send(
@@ -2392,10 +2392,14 @@ class Commands(commands.Cog):
                 inline=True
                 )
         except Exception as error:
-            await ctx.send(
-            f"Произошла ошибка: {error}")
+            embed=disnake.Embed(
+            title="Ошибка",
+            description=f"Произошла ошибка: {error}",
+            colour=0xff0000
+            )
+            await ctx.send(embed=embed)
 
-    
+
     @commands.command()
     async def divorce(self, ctx, member:disnake.Member=None):
         if isinstance(ctx.channel, disnake.DMChannel):
@@ -2409,7 +2413,7 @@ class Commands(commands.Cog):
         embed=disnake.Embed(
         title="Развод",
         description=f"{ctx.author.mention} решил с {member.mention} развестись",
-        color=disnake.Colour.red()
+        colour=000000
         )
         await ctx.send(embed=embed)
         def check(m):
@@ -2425,6 +2429,68 @@ class Commands(commands.Cog):
         except asyncio.TimeoutError:
             await ctx.send(
             f"{ctx.author.mention} время вышло")
+
+
+    @commands.command()
+    async def weather(self, ctx, *, city:str=None):
+        if city is None:
+           return await ctx.send(
+           "Укажите город")
+        else:
+            try:
+                 url=f"https://weather.ls.hereapi.com/weather/1.0/report.json?product=forecast_hourly&name={city}&apiKey=zgzVmU4HPct2yx7wVYa-XEKGRw6pyiRHmFuT1jbgpZk"
+                 info=requests.get(url)
+                 json_info=info.json()
+                 city=json_info["city"]
+                 sky_desc=json_info['hourlyForecasts']['forecastLocation']['forecast'][0]['description']
+                 temp=json_info['hourlyForecasts']['forecastLocation']['forecast'][0]['temperature']
+                 humidity=json_info['hourlyForecasts']['forecastLocation']['forecast'][0]['humidity']
+                 windspeed=json_info['hourlyForecasts']['forecastLocation']['forecast'][0]['windSpeed']
+                 winddirec=json_info['hourlyForecasts']['forecastLocation']['forecast'][0]['windDesc']
+                 visibility=json_info['hourlyForecasts']['forecastLocation']['forecast'][0]['visibility']
+                 embed=disnake.Embed(
+                 title=f"Погода в {city}",
+                 description="Эта информация может отличаться от других источников",
+                 colour=000000
+                 )
+                 embed.add_field(
+                 name="Описание погоды:",
+                 value=sky_desc,
+                 inline=True
+                 )
+                 embed.add_field(
+                 name="Температура:",
+                 value=temp,
+                 inline=True
+                 )
+                 embed.add_field(
+                 name="Влажность:",
+                 value=humidity,
+                 inline=True
+                 )
+                 embed.add_field(
+                 name="Скорость ветра:",
+                 value=windspeed,
+                 inline=True
+                 )
+                 embed.add_field(
+                 name="Направление ветра:",
+                 value=winddirec,
+                 inline=True
+                 )
+                 embed.add_field(
+                 name="Видимость:",
+                 value=visibility,
+                 inline=True
+                 )
+                 await ctx.send(embed=embed)
+            except Exception as error:
+                embed=disnake.Embed(
+                title="Ошибка",
+                description=f"Произошла ошибка: {error}",
+                colour=0xff0000
+                )
+                await ctx.send(embed=embed)
 
 def setup(bot):
     bot.add_cog(Commands(bot))
