@@ -1,0 +1,8 @@
+{
+    "plugins": ["cookie-consent"],
+    "pluginsConfig": {
+        "cookieConsent": {
+            "message": "Эта документация использует файлы-cookie"
+        }
+    }
+}
