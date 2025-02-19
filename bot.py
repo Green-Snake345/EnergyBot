@@ -1974,7 +1974,7 @@ class Commands(commands.Cog):
 
 
         @commands.command()
-        async def change_nicknam(self, ctx, member:disnake.Member=None, *, nick:str=None):
+        async def change_nickname(self, ctx, member:disnake.Member=None, *, nick:str=None):
              if isinstance(ctx.channel, disnake.DMChannel):
                  return
              if member is None:
