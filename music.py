@@ -596,7 +596,7 @@ class Music(commands.Cog):
                "Некорректное время")
             player.seek(as_milli)
             await ctx.send(
-            f"Трек перемотан на {position} секунд назад" % await self.pretty_convert(int(seconds)),)
+            f"Трек перемотан на {position} секунд" % await self.pretty_convert(int(seconds)),)
 
 
 @commands.command()
