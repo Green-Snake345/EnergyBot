@@ -1,4 +1,4 @@
-# Table of contents
+# Содержание раздела
 
 * [🏠 Главная](README.md)
   * [👋 Добро пожаловать, новичок!](main/welcome.md)
