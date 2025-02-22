@@ -38,12 +38,12 @@
 ## 🎯 Первые шаги <a href="#the_first_steps" id="the_first_steps"></a>
 
 * [🛡️ Политика Конфиденциальности](the_first_steps/privacy_policy.md)
-* [🎫 Разрешения на использование команд](the_first_steps/razresheniya-na-ispolzovanie-komand.md)
+* [🎫 Разрешения на использование команд](the_first_steps/permissions_to_use_commands.md)
 * [🗃️ Хранящиеся данные](the_first_steps/stored_data.md)
 
 ## 🤖 Все команды <a href="#commands" id="commands"></a>
 
-* [🤖 Команды](commands/komandy.md)
+* [🤖 Команды](commands/commands.md)
 
 ## 🧰 Термин <a href="#term" id="term"></a>
 
