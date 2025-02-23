@@ -47,12 +47,14 @@ async def on_member_join(member):
 @bot.event
 async def on_guild_join(guild):
     embed=disnake.Embed(
-    title=f"Спасибо что добавили меня на сервер {guild.name}",
-    description=f"Благодарю что добавили меня на сервер {guild.name}\nЧтобы узнать список команд, введите ``{bot.command_prefix}help``",
-    colour=000000
+    title=f"Приветствую! Спасибо что добавили меня на сервер {guild.name}!",
+    description=f"Я - {bot.user.name}, многофункциональный бот, весело провести время, узнать полезную информацию о пользователях или сервере, посмотреть погоду и многое другое!\nВведите `{bot.command_prefix}help` для дальнейших инструкций. Удачи!"
     )
-    embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
-    embed.set_thumbnail(url=guild.icon)
+    embed=disnake.Embed(
+    title="Документация",
+    description="Вы можете прочитать документацию про меня и мастер-класс по disnake",
+    url="https://discord-bot-forzabot.gitbook.io/docs",
+    )
     await guild.system_channel.send(embed=embed)
 
 
@@ -257,9 +259,11 @@ async def on_message(message):
 
 
 try:
-   bot.load_extensions("bot.py")
-   bot.load_extensions("music.py")
-   bot.load_extensions("animals.py")
+   bot.load_extension("cogs.bot")
+   bot.load_extension("cogs.music")
+   bot.load_extension("cogs.animals")
+   bot.load_extension("cogs.roleplay")
+   bot.load_extension("cogs.logger")
    keep_awake()
    bot.run(settings['token'])
 except ConnectionError as error:
