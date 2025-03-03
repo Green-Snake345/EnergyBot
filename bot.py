@@ -73,7 +73,7 @@ def convert(time):
        return -1
     try:
        val=int(time[:-1])
-    except:
+    except ValueError:
         return -2
     return val*time_dict[unit]
     
@@ -2560,7 +2560,7 @@ class Commands(commands.Cog):
 
 
         @commands.command()
-        async def gstart(self, ctx, mins: int = None, *, prize: str = None):
+        async def gstart(self, ctx, mins:int=None, *, prize:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
                 return
             if mins is None:
@@ -2596,9 +2596,74 @@ class Commands(commands.Cog):
             await ctx.send(
             f"Поздравляем! {winner.mention} выиграл {prize}!")
 
+
+        @commands.command()
+        async def giveaway(self, ctx):
+            await ctx.send(
+            "Давайте начнем с розыгрыша призов! Ответьте на эти вопросы в течение 15 секунд!")
+            questions=[
+                      "На каком канале это должно быть размещено?",
+                      "Какой должна быть продолжительность розыгрыша призов? (с | м | ч | д)",
+                      "Каков приз розыгрыша призов?"]
+            answers=[]
+            def check(m):
+                return m.author == ctx.author and m.channel == ctx.channel
+            for i in questions:
+             await ctx.send(
+             i)
+             try:
+                 message=await self.bot.wait_for('messsage', timeout=15.0, check=check)
+             except asyncio.TimeoutError:
+                 await ctx.send(
+                 "Вы не ответили вовремя, пожалуйста, в следующий раз будьте быстрее!")
+                 return
+             else:
+                 answers.append(message.content)
+            try:
+                c_id=int(answers[0][2:-1])
+            except Exception as error:
+                  await ctx.send(
+                  f"Ошибка: {error}")
+                  return
+            channel=self.bot.get_channel(c_id)
+            time=convert(answers[1])
+            if time == -1:
+               await ctx.send(
+               "Вы ответили неправильной единицей измерения. Используйте (с | м | ч | д) в следующий раз!")
+               return
+            elif time == -2:
+                 await ctx.send(
+                 "Время должно быть просто целым числом. Пожалуйста, в следующий раз введите целое число")
+                 return
+            prize=answers[2]
+            await ctx.send(
+            f"Розыгрыш состоится в {channel.mention} и будет длиться {answers[1]} секунды!")
+            embed=disnake.Embed(
+            title="Розыгрыш",
+            description=f"{prize}",
+            colour=000000
+            )
+            embed.add_field(
+            name="Автор розыгрыша:",
+            value=ctx.author.mention
+            )
+            embed.set_footer(
+            text=f"Заканчивается {answers[1]} с этого момента!")
+            message=await channel.send(embed=embed)
+            await message.add_reaction("🎉")
+            await asyncio.sleep(time)
+            message=await channel.fetch_message(message.id)
+            users=await message.reactions[0].users().flatten()
+            users.pop(users.index(self.bot.user))
+            winner=random2.choice(users)
+            await channel.send(
+            f"Поздравляем! {winner.mention} выиграл приз: {prize}")
+
         
         @commands.command()
-        async def reroll(ctx, channel:disnake.TextChannel=None, id:int=None):
+        async def reroll(self, ctx, channel:disnake.TextChannel=None, id:int=None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
             try:
                 message=await channel.fetch_message(id)
             except Exception as error:
