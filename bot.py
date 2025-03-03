@@ -65,6 +65,18 @@ owner_bot={"true": "Да",
 description_guild={
 "none": "Отсутствует"}
 
+def convert(time):
+    pos=["с","м","ч","д"]
+    time_dict={"с" : 1, "м" : 60, "ч" : 3600, "д": 3600*24}
+    unit=time[-1]
+    if unit not in pos:
+       return -1
+    try:
+       val=int(time[:-1])
+    except:
+        return -2
+    return val*time_dict[unit]
+    
 class Commands(commands.Cog):
     def __init__(self, bot):
         self.bot=bot
@@ -1681,7 +1693,7 @@ class Commands(commands.Cog):
             )
             await ctx.send(embed=embed)
 
-        
+
         @commands.command()
         async def set_gender(self, ctx, gender:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -2354,7 +2366,7 @@ class Commands(commands.Cog):
             embed.set_author(name="Игральные кости")
             await ctx.send(embed=embed)
 
-        
+
         @commands.command()
         async def covid(self, ctx, *, country:int=None):
             try:
@@ -2545,5 +2557,59 @@ class Commands(commands.Cog):
                     colour=0xff0000
                     )
                     await ctx.send(embed=embed)
+
+
+        @commands.command()
+        async def gstart(self, ctx, mins: int = None, *, prize: str = None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
+            if mins is None:
+                return await ctx.send(
+                "Укажите время")
+            if prize is None:
+                return await ctx.send("Укажите приз")
+            embed=disnake.Embed(
+            title="Розыгрыш",
+            description=f"{prize}",
+            colour=000000
+            )
+            end=datetime.datetime.now(datetime.UTC) + datetime.timedelta(minutes=mins)
+            embed.add_field(
+            name="Заканчивается через:",
+            value=f"{end} UTC"
+            )
+            embed.set_footer(text=f"Заканчивается через {mins} минут!")
+            message=await ctx.send(embed=embed)
+            await message.add_reaction("🎉")
+            await asyncio.sleep(mins * 60)
+            message=await ctx.channel.fetch_message(message.id)
+            users=[]
+            for reaction in message.reactions:
+                if str(reaction.emoji) == "🎉":
+                    async for user in reaction.users():
+                        if user != self.bot.user:
+                            users.append(user)
+            if not users:
+                return await ctx.send(
+                "Никто не участвовал в розыгрыше")
+            winner=random2.choice(users)
+            await ctx.send(
+            f"Поздравляем! {winner.mention} выиграл {prize}!")
+
+        
+        @commands.command()
+        async def reroll(ctx, channel:disnake.TextChannel=None, id:int=None):
+            try:
+                message=await channel.fetch_message(id)
+            except Exception as error:
+                await ctx.send(
+                f"Ошибка {error}")
+                return
+            users=await message.reactions[0].users().flatten()
+            users.pop(users.index(self.bot.user))
+            winner=random2.choice(users)
+            await channel.send(
+            f"Поздравляем, новым победителем стал: {winner.mention} для повторного розыгрыша призов!")
+
 def setup(bot):
     bot.add_cog(Commands(bot))
