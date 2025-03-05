@@ -9,7 +9,7 @@ import platform
 import datetime
 import time
 import transliterate
-from googletrans import Translator, LANGUAGES
+from googletrans import Translator
 import wikipedia
 import psutil
 
@@ -547,9 +547,6 @@ class Commands(commands.Cog):
             if member is None:
                 return await ctx.send(
                 "Укажите пользователя")
-            if reason is None:
-               return await ctx.send(
-               "Укажите причину")
             if not member:
                 return await ctx.send(
                 "Пользователь не найден")
@@ -1642,6 +1639,7 @@ class Commands(commands.Cog):
             )
             await ctx.send(embed=embed)
 
+        
         @commands.command()
         async def channelinfo(self, ctx, channel:disnake.TextChannel=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -1688,7 +1686,7 @@ class Commands(commands.Cog):
             )
             embed.add_field(
             name="Количество сообщений:",
-            value=len(channel.history),
+            value=len(await channel.history().flatten()),
             inline=True
             )
             await ctx.send(embed=embed)
@@ -2043,6 +2041,7 @@ class Commands(commands.Cog):
 
 
         @commands.command()
+        @commands.has_permissions(administrator=True)
         async def lockdown(self, ctx, channel:disnake.TextChannel=None):
              if isinstance(ctx.channel, disnake.DMChannel):
                  return
@@ -2055,6 +2054,7 @@ class Commands(commands.Cog):
 
 
         @commands.command()
+        @commands.has_permissions(administrator=True)
         async def unlockdown(self, ctx, channel:disnake.TextChannel=None):
              if isinstance(ctx.channel, disnake.DMChannel):
                  return
@@ -2064,6 +2064,33 @@ class Commands(commands.Cog):
 
 
         @commands.command()
+        @commands.has_permissions(administrator=True)
+        async def voicelockdown(self, ctx, voice:disnake.VoiceChannel=None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
+            if not ctx.author.guild_permissions.administrator:
+                return await ctx.send(
+                "У вас недостаточно прав чтобы использовать эту команду")
+            await voice.set_permissions(ctx.guild.default_role,connect=False)
+            await ctx.send(
+            f"Голосовой канал {voice.mention} закрыт")
+
+
+        @commands.command()
+        @commands.has_permissions(administrator=True)
+        async def voiceunlockdown(self, ctx, voice:disnake.VoiceChannel=None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                 return
+            if not ctx.author.guild_permissions.administrator:
+                return await ctx.send(
+                "У вас недостаточно прав чтобы использовать эту команду")
+            await voice.set_permissions(ctx.guild.default_role,connect=True)
+            await ctx.send(
+            f"Голосовой канал {voice.mention} открыт")
+
+        
+        @commands.command()
+        @commands.is_owner()
         async def eval(self, ctx, *, expression:str=None):
             if not ctx.author.guild_permissions.administrator:
                 return await ctx.send(
@@ -2169,25 +2196,34 @@ class Commands(commands.Cog):
             if text is None:
                return await ctx.send(
                "Укажите текст")
-            if lang not in LANGUAGES:
-               await ctx.send(
-               "Некорректный язык")
-               return
             translator=Translator()
-            try:
-               translated=translator.translate(text, dest=lang)
-            except Exception as error:
-                await ctx.send(
-                f"Произошла ошибка: {error}")
-                return
+            translation=translator.translate(text, lang)
+            if translation is None:
+               await ctx.send(
+               "Не удалось найти перевод")
+               return
             embed=disnake.Embed(
             title="Перевод на различные языки",
-            description=f"Текст {text} - Язык {lang} - Перевод {translated.text}",
             colour=000000
+            )
+            embed.add_field(
+            name="Текст:",
+            value=text,
+            inline=True
+            )
+            embed.add_field(
+            name="Язык:",
+            value=lang,
+            inline=True
+            )
+            embed.add_field(
+            name="Перевод:",
+            value=(await translation).text,
+            inline=True
             )
             await ctx.send(embed=embed)
 
-
+        
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def autorole(self, ctx, role:disnake.Role=None):
@@ -2370,91 +2406,91 @@ class Commands(commands.Cog):
         @commands.command()
         async def covid(self, ctx, *, country:int=None):
             try:
-                if country is None:
-                   return await ctx.send(
-                   "Укажите страну")
-                else:
-                    url=f"https://coronavirus-19-api.herokuapp.com/countries/{country}"
-                    stats=requests.get(url)
-                    json_stats=stats.json()
-                    country=json_stats["country"]
-                    totalCases=json_stats["cases"]
-                    todayCases=json_stats["todayCases"]
-                    totalDeaths=json_stats["deaths"]
-                    todayDeaths=json_stats["todayDeaths"]
-                    recovered=json_stats["recovered"]
-                    active=json_stats["active"]
-                    critical=json_stats["critical"]
-                    casesPerOneMillion=json_stats["casesPerOneMillion"]
-                    deathsPerOneMillion=json_stats["deathsPerOneMillion"]
-                    totalTests=json_stats["totalTests"]
-                    testsPerOneMillion=json_stats["testsPerOneMillion"]
-                    hospitalized=json_stats["hospitalized"]
-                    embed=disnake.Embed(
-                    title=f"Статистика коронавируса в {country}",
-                    description="Эта информация может отличаться от других источников",
-                    colour=000000
-                    )
-                    embed.add_field(
-                    name="Общее количество случаев:",
-                    value=totalCases,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Сегодняшние случаи:",
-                    value=todayCases,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Общее количество смертей:",
-                    value=totalDeaths,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Сегодняшние смерти:",
-                    value=todayDeaths,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Общее количество вылеченных:",
-                    value=recovered,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Общее количество активных случаев:",
-                    value=active,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Общее количество критических случаев:",
-                    value=critical,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Случаев на один миллион:",
-                    value=casesPerOneMillion,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Смертей на один миллион:",
-                    value=deathsPerOneMillion,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Общее количество тестов:",
-                    value=totalTests,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Тестов на один миллион:",
-                    value=testsPerOneMillion,
-                    inline=True
-                    )
-                    embed.add_field(
-                    name="Госпитализировано:",
-                    value=hospitalized,
-                    inline=True
-                    )
+               if country is None:
+                  return await ctx.send(
+                  "Укажите страну")
+               else:
+                   url=f"https://coronavirus-19-api.herokuapp.com/countries/{country}"
+                   stats=requests.get(url)
+                   json_stats=stats.json()
+                   country=json_stats["country"]
+                   totalCases=json_stats["cases"]
+                   todayCases=json_stats["todayCases"]
+                   totalDeaths=json_stats["deaths"]
+                   todayDeaths=json_stats["todayDeaths"]
+                   recovered=json_stats["recovered"]
+                   active=json_stats["active"]
+                   critical=json_stats["critical"]
+                   casesPerOneMillion=json_stats["casesPerOneMillion"]
+                   deathsPerOneMillion=json_stats["deathsPerOneMillion"]
+                   totalTests=json_stats["totalTests"]
+                   testsPerOneMillion=json_stats["testsPerOneMillion"]
+                   hospitalized=json_stats["hospitalized"]
+                   embed=disnake.Embed(
+                   title=f"Статистика коронавируса в {country}",
+                   description="Эта информация может отличаться от других источников",
+                   colour=000000
+                   )
+                   embed.add_field(
+                   name="Общее количество случаев:",
+                   value=totalCases,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Сегодняшние случаи:",
+                   value=todayCases,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Общее количество смертей:",
+                   value=totalDeaths,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Сегодняшние смерти:",
+                   value=todayDeaths,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Общее количество вылеченных:",
+                   value=recovered,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Общее количество активных случаев:",
+                   value=active,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Общее количество критических случаев:",
+                   value=critical,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Случаев на один миллион:",
+                   value=casesPerOneMillion,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Смертей на один миллион:",
+                   value=deathsPerOneMillion,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Общее количество тестов:",
+                   value=totalTests,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Тестов на один миллион:",
+                   value=testsPerOneMillion,
+                   inline=True
+                   )
+                   embed.add_field(
+                   name="Госпитализировано:",
+                   value=hospitalized,
+                   inline=True
+                   )
             except Exception as error:
                 embed=disnake.Embed(
                 title="Ошибка",
