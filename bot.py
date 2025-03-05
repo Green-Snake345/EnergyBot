@@ -1194,7 +1194,7 @@ class Commands(commands.Cog):
                 f"Приглашение создано: {invite.url}")
             except Exception as error:
                 await ctx.send(
-                f"Произошла ошибка при создании приглашения: {error}")
+                f"Произошла ошибка: {str(error)}")
 
 
         @commands.command()
@@ -1218,7 +1218,7 @@ class Commands(commands.Cog):
                 "Приглашение не найдено")
             except Exception as error:
                 await ctx.send(
-                f"Произошла ошибка: {error}")
+                f"Произошла ошибка: {str(error)}")
 
 
         @commands.command()
@@ -1426,7 +1426,7 @@ class Commands(commands.Cog):
                 await ctx.send(embed=embed)
             except Exception as error:
                 await ctx.send(
-                f"Произошла ошибка при получении цитаты: {error}")
+                f"Произошла ошибка: {str(error)}")
 
 
         @commands.command()
@@ -1707,7 +1707,8 @@ class Commands(commands.Cog):
                 "Пожалуйста, укажите корректный пол: 'мужской' или 'женский'")
                 return
             user_genders[ctx.author.id]=gender.lower()
-            await ctx.send(f"Пол установлен: {gender.lower()}")
+            await ctx.send(
+            f"Пол установлен: {gender.lower()}")
 
 
         @commands.command()
@@ -2037,7 +2038,7 @@ class Commands(commands.Cog):
                 await ctx.send(result)
              except Exception as error:
                 await ctx.send(
-                f"Произошла ошибка: {error}")
+                f"Произошла ошибка: {str(error)}")
 
 
         @commands.command()
@@ -2187,7 +2188,7 @@ class Commands(commands.Cog):
 
 
         @commands.command()
-        async def translate(self, ctx, lang:str=None,*, text:str=None):
+        async def translate(self, ctx, lang:str=None, *, text:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
                 return
             if lang is None:
@@ -2197,31 +2198,35 @@ class Commands(commands.Cog):
                return await ctx.send(
                "Укажите текст")
             translator=Translator()
-            translation=translator.translate(text, lang)
-            if translation is None:
-               await ctx.send(
-               "Не удалось найти перевод")
-               return
-            embed=disnake.Embed(
-            title="Перевод на различные языки",
-            colour=000000
-            )
-            embed.add_field(
-            name="Текст:",
-            value=text,
-            inline=True
-            )
-            embed.add_field(
-            name="Язык:",
-            value=lang,
-            inline=True
-            )
-            embed.add_field(
-            name="Перевод:",
-            value=(await translation).text,
-            inline=True
-            )
-            await ctx.send(embed=embed)
+            try:
+               translation=await translator.translate(text, dest=lang)
+               if translation is not None:
+                    embed=disnake.Embed(
+                    title="Перевод на различные языки",
+                    colour=000000
+                    )
+                    embed.add_field(
+                    name="Текст:",
+                    value=text,
+                    inline=True
+                    )
+                    embed.add_field(
+                    name="Язык:",
+                    value=lang,
+                    inline=True
+                    )
+                    embed.add_field(
+                    name="Перевод:",
+                    value=translation.text,
+                    inline=True
+                    )
+                    await ctx.send(embed=embed)
+               else:
+                   await ctx.send(
+                   "Ошибка при переводе")
+            except Exception as error:
+                await ctx.send(
+                f"Произошла ошибка: {str(error)}")
 
         
         @commands.command()
@@ -2388,7 +2393,7 @@ class Commands(commands.Cog):
                 "Медленный режим выключен")
             except Exception as error:
                 await ctx.send(
-                f"Произошла ошибка: {error}")
+                f"Произошла ошибка: {str(error)}")
 
 
         @commands.command()
@@ -2494,7 +2499,7 @@ class Commands(commands.Cog):
             except Exception as error:
                 embed=disnake.Embed(
                 title="Ошибка",
-                description=f"Произошла ошибка: {error}",
+                description=f"Произошла ошибка: {str(error)}",
                 colour=0xff0000
                 )
                 await ctx.send(embed=embed)
