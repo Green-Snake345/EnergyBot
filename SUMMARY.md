@@ -5,3 +5,5 @@
 • [Команды информации](https://github.com/Green-Snake345/ForzaBot/blob/main/information.md)
 
 • [Команды модерации](https://github.com/Green-Snake345/ForzaBot/blob/main/moderation.md)
+
+• [Музыкальные команды](https://github.com/Green-Snake345/ForzaBot/blob/main/music.md)
