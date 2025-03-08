@@ -1,3 +1,7 @@
-[Добро пожаловать](https://github.com/Green-Snake345/ForzaBot/blob/main/README.md)
+• [Добро пожаловать](https://github.com/Green-Snake345/ForzaBot/blob/main/README.md)
 
-[Команды бота](https://github.com/Green-Snake345/ForzaBot/blob/main/commands.md)
+• [Команды бота](https://github.com/Green-Snake345/ForzaBot/blob/main/commands.md)
+
+• [Команды информации](https://github.com/Green-Snake345/ForzaBot/blob/main/information.md)
+
+• [Команды модерации](https://github.com/Green-Snake345/ForzaBot/blob/main/moderation.md)
