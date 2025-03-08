@@ -10,4 +10,4 @@
 
 • [🧰 Термины](https://github.com/Green-Snake345/ForzaBot/blob/main/terms.md)
 
-• [Руководство по созданию дискорд ботов на python](https://github.com/Green-Snake345/ForzaBot/blob/main/tutorial.md)
+• [📚 Руководство по созданию дискорд ботов на python](https://github.com/Green-Snake345/ForzaBot/blob/main/tutorial.md)
