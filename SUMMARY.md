@@ -2,8 +2,8 @@
 
 • [🤖 Команды бота](https://github.com/Green-Snake345/ForzaBot/blob/main/commands.md)
 
-• [Команды информации](https://github.com/Green-Snake345/ForzaBot/blob/main/information.md)
+• [🧐 Команды информации](https://github.com/Green-Snake345/ForzaBot/blob/main/information.md)
 
-• [Команды модерации](https://github.com/Green-Snake345/ForzaBot/blob/main/moderation.md)
+• [👮‍♂️ Команды модерации](https://github.com/Green-Snake345/ForzaBot/blob/main/moderation.md)
 
-• [Музыкальные команды](https://github.com/Green-Snake345/ForzaBot/blob/main/music.md)
+• [🎵 Музыкальные команды](https://github.com/Green-Snake345/ForzaBot/blob/main/music.md)
