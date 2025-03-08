@@ -7,3 +7,5 @@
 • [👮‍♂️ Команды модерации](https://github.com/Green-Snake345/ForzaBot/blob/main/moderation.md)
 
 • [🎵 Музыкальные команды](https://github.com/Green-Snake345/ForzaBot/blob/main/music.md)
+
+• [🧰 Термины](https://github.com/Green-Snake345/ForzaBot/blob/main/terms.md)
