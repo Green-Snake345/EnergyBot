@@ -107,7 +107,19 @@ class Commands(commands.Cog):
             await ctx.send(
             f"{message}".format(message))
 
+                
+        @commands.command()
+        async def sayembed(self, ctx, *, message):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
+            await ctx.message.delete()
+            embed=disnake.Embed(
+            description=f"{message}".format(message),
+            colour=000000
+            )
+            await ctx.send(embed=embed)
 
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def ban(self, ctx, member:disnake.Member=None, *, reason:str=None):
