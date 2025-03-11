@@ -4,10 +4,16 @@ from config import settings
 import random2
 import json
 from webserver import keep_awake
-from Cybernator import Paginator
+from Cybernator import Paginator as pag
 
 bot=commands.Bot(settings['prefix'],intents=disnake.Intents.all(),case_insensitive=True)
 bot.remove_command("help")
+
+bot.load_extension("cogs.bot")
+bot.load_extension("cogs.music")
+bot.load_extension("cogs.animals")
+bot.load_extension("cogs.roleplay")
+bot.load_extension("cogs.logger")
 
 
 @bot.event
@@ -50,11 +56,8 @@ async def on_guild_join(guild):
     title=f"Приветствую! Спасибо что добавили меня на сервер {guild.name}!",
     description=f"Я - {bot.user.name}, многофункциональный бот, весело провести время, узнать полезную информацию о пользователях или сервере, посмотреть погоду и многое другое!\nВведите `{bot.command_prefix}help` для дальнейших инструкций. Удачи!"
     )
-    embed=disnake.Embed(
-    title="Документация",
-    description="Вы можете прочитать документацию про меня и мастер-класс по disnake",
-    url="https://discord-bot-forzabot.gitbook.io/docs",
-    )
+    embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
+    embed.set_thumbnail(url=guild.icon)
     await guild.system_channel.send(embed=embed)
 
 
@@ -190,7 +193,7 @@ async def help(ctx):
     message=await ctx.send(embed=embed1)
     reactions=["⬆️",
                "⬇️"]
-    page=Paginator(
+    page=pag(
     bot,
     message,
     only=ctx.author, 
@@ -220,6 +223,12 @@ async def on_command_error(ctx, error):
           embed=disnake.Embed(
           title="Произошла ошибка при запросе",
           description=f"{error.status} {error.text}",
+          colour=0xFF0000
+          )
+    elif isinstance(error, commands.BotMissingPermissions):
+          embed=disnake.Embed(
+          title="У бота недостаточно прав для использования команды",
+          description=f"Недостаточно прав: {','.join(error.missing_permissions)}",
           colour=0xFF0000
           )
           await ctx.send(embed=embed)
@@ -259,11 +268,6 @@ async def on_message(message):
 
 
 try:
-   bot.load_extension("cogs.bot")
-   bot.load_extension("cogs.music")
-   bot.load_extension("cogs.animals")
-   bot.load_extension("cogs.roleplay")
-   bot.load_extension("cogs.logger")
    keep_awake()
    bot.run(settings['token'])
 except ConnectionError as error:
