@@ -12,6 +12,8 @@ import transliterate
 from googletrans import Translator
 import wikipedia
 import psutil
+from humanize import naturalsize
+from os import getpid
 
 warnings={}
 
@@ -100,18 +102,24 @@ class Commands(commands.Cog):
 
 
         @commands.command()
-        async def say(self, ctx, *, message):
+        async def say(self, ctx, *, message:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
                 return
+            if message is None:
+               return await ctx.send(
+               "Укажите сообщение")
             await ctx.message.delete()
             await ctx.send(
             f"{message}".format(message))
 
-                
+
         @commands.command()
-        async def sayembed(self, ctx, *, message):
+        async def sayembed(self, ctx, *, message:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
                 return
+            if message is None:
+               return await ctx.send(
+               "Укажите сообщение")
             await ctx.message.delete()
             embed=disnake.Embed(
             description=f"{message}".format(message),
@@ -119,7 +127,33 @@ class Commands(commands.Cog):
             )
             await ctx.send(embed=embed)
 
-                
+        
+        @commands.command()
+        async def edit(self, ctx, *, message:str=None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
+            if ctx.message.reference is None:
+                return await ctx.send(
+                "Сначала необходимо сослаться на сообщение для редактирования")
+            try:
+                original=await ctx.channel.fetch_message(ctx.message.reference.message.id)
+                if original is None:
+                   return await ctx.send(
+                   "Укажите новый текст для сообщения")
+                if message is not None:                   
+                    await original.edit(content=message)                
+                    await ctx.send("Сообщение успешно отредактировано")
+            except disnake.NotFound:
+                await ctx.send(
+                "Сообщение для редактирования не найдено")
+            except AttributeError:
+                await ctx.send(
+                "Сначала используйте команду say")
+            except Exception as error:
+                await ctx.send(
+                f"Произошла ошибка: {str(error)}")
+
+        
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def ban(self, ctx, member:disnake.Member=None, *, reason:str=None):
@@ -1401,6 +1435,16 @@ class Commands(commands.Cog):
             value=system[str(platform.system())],
             inline=True
             )
+            embed.add_field(
+            name="Оперативная память:",
+            value=naturalsize(psutil.Process(getpid()).memory_info().rss),
+            inline=True
+            )
+            embed.add_field(
+            name="Общий объем оперативной памяти:",
+            value=naturalsize(psutil.virtual_memory().total),
+            inline=True
+            )
             await ctx.send(embed=embed)
 
 
@@ -1703,7 +1747,7 @@ class Commands(commands.Cog):
             )
             await ctx.send(embed=embed)
 
-
+        
         @commands.command()
         async def set_gender(self, ctx, gender:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -1749,19 +1793,6 @@ class Commands(commands.Cog):
             await channel.send(f"ID предложения: {message.id}")
             await message.add_reaction('✅')
             await message.add_reaction('❌')
-            def check(reaction, user):
-                return (
-                    user != ctx.bot.user
-                    and str(reaction.emoji) in ['✅', '❌']
-                    and reaction.message.id == message.id
-                    )
-            reaction, user=await ctx.bot.wait_for('reaction_add', check=check)
-            if str(reaction.emoji) == '✅':
-                await ctx.send(
-                "Ваше предложение нравится")
-            elif str(reaction.emoji) == '❌':
-                await ctx.send(
-                "Ваше предложение не нравится")
 
 
         @commands.command()
@@ -1780,7 +1811,7 @@ class Commands(commands.Cog):
                "Укажите канал")
             message=await channel.fetch_message(id)
             embed=disnake.Embed(
-            title="Предложение одобрено",
+            title="Предложение отказано",
             description=f"Предложение с ID {message.id} было отказано {ctx.author.mention} | Причина: {reason}",
             colour=000000
             )
@@ -2121,10 +2152,10 @@ class Commands(commands.Cog):
                await ctx.send(embed=embed)
             except SyntaxError as error:
                 await ctx.send(
-                f"Ошибка: {error}")
+                f"Произошла ошибка: {str(error)}")
             except Exception as error:
                 await ctx.send(
-                f"Ошибка: {error}")
+                f"Произошла ошибка: {str(error)}")
 
 
         @commands.command()
@@ -2143,7 +2174,7 @@ class Commands(commands.Cog):
                f"Результат: {result}")
             except Exception as error:
                 await ctx.send(
-                f"Ошибка при выполнении математического выражения: {error}")
+                f"Произошла ошибка: {str(error)}")
 
 
         @commands.command()
@@ -2178,9 +2209,7 @@ class Commands(commands.Cog):
             if not member:
                 return await ctx.send(
                 "Пользователь не найден")
-            embed=disnake.Embed(
-            title="Свадьба",
-            description=f"{ctx.author.mention} предложил {member.mention} пожениться",
+            embed=disnake.Embed(description=f"{ctx.author.mention} предложил {member.mention} пожениться",
             colour=000000
             )
             await ctx.send(embed=embed)
@@ -2199,6 +2228,66 @@ class Commands(commands.Cog):
                 f"{ctx.author.mention} время вышло")
 
 
+        @commands.command()
+        async def annul(self, ctx, member:disnake.Member=None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
+            if member is None:
+               return await ctx.send(
+               "Укажите пользователя, брак с которым хотите аннулировать")
+            if not member:
+                return await ctx.send("Пользователь не найден")
+            if member == ctx.author:
+                return await ctx.send("Вы не можете аннулировать брак с самим собой")
+            if member.bot:
+                return await ctx.send("Вы не можете аннулировать брак с ботом")
+            embed=disnake.Embed(description=f"{ctx.author.mention} хочет аннулировать брак с {member.mention}",
+            colour=000000
+            )
+            await ctx.send(embed=embed)
+            def check(m):
+                return m.author == member and m.channel == ctx.channel and m.content.lower() in ['да', 'да!', 'согласен', 'согласна', 'нет', 'нет!', 'не согласен', 'не согласна']
+            try:
+                payload=await self.bot.wait_for('message', check=check, timeout=60.0)
+                if payload.content.lower() in ['да', 'да!', 'согласен', 'согласна']:
+                    await ctx.send(
+                    f"Брак между {ctx.author.mention} и {member.mention} аннулирован")
+                elif payload.content.lower() in ['нет', 'нет!', 'не согласен', 'не согласна']:
+                    await ctx.send(f"{member.mention} не соглашается на аннулирование брака с {ctx.author.mention}"
+                    )
+                    await ctx.send(embed=embed)
+            except asyncio.TimeoutError:
+                await ctx.send(
+                f"{ctx.author.mention} время вышло")
+
+
+        @commands.command()
+        async def propose(self, ctx, member:disnake.Member=None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
+            if member is None:
+                return await ctx.send(
+                "Укажите пользователя")
+            if not member:
+                return await ctx.send("Пользователь не найден")
+            if member == ctx.author:
+                return await ctx.send("Вы не можете сделать предложение самому себе")
+            if member.bot:
+                return await ctx.send("Вы не можете сделать предложение боту.")
+            await ctx.send(f"{ctx.author.mention} делает предложение {member.mention}! Принимаете ли вы предложение?"
+            )
+            def check(m):
+                return m.author == member and m.channel == ctx.channel and m.content.lower() in ['да', 'да!', 'согласен', 'согласна', 'нет', 'нет!', 'не согласен', 'не согласна']
+            try:
+                payload=await self.bot.wait_for('message', check=check, timeout=60.0)
+                if payload.content.lower() in ['да', 'да!', 'согласен', 'согласна']:
+                  await ctx.send(embed=disnake.Embed(description=f"{member.mention} принимает предложение от {ctx.author.mention}",colour=000000))
+                elif payload.content.lower() in ['нет', 'нет!', 'не согласен', 'не согласна']:
+                    await ctx.send(embed=disnake.Embed(description=f"{member.mention} отклоняет предложение от {ctx.author.mention}",colour=000000))
+            except asyncio.TimeoutError:
+                await ctx.send(f"{ctx.author.mention} время вышло")
+
+        
         @commands.command()
         async def translate(self, ctx, lang:str=None, *, text:str=None):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -2287,7 +2376,8 @@ class Commands(commands.Cog):
                  await ctx.send(
                  f"Произошла ошибка при создании приглашения: {error}")
             else:
-                inviter="Неизвестен"
+                await ctx.send(
+                "Автор неизвестен")
                 embed=disnake.Embed(
                 title="Информация о приглашении",
                 description=(f"Код: {invite.code}\n"
@@ -2392,7 +2482,6 @@ class Commands(commands.Cog):
             if not time:
                 return await ctx.send(
                 "Время медленного режима не найдено")
-
             try:
                 if time == 0:
                    return await ctx.send(
@@ -2546,6 +2635,13 @@ class Commands(commands.Cog):
             except asyncio.TimeoutError:
                 await ctx.send(
                 f"{ctx.author.mention} время вышло")
+            except Exception as error:
+                embed=disnake.Embed(
+                title="Ошибка",
+                description=f"Произошла ошибка: {str(error)}",
+                colour=0xff0000
+                )
+                await ctx.send(embed=embed)
 
         
         @commands.command()
@@ -2721,13 +2817,30 @@ class Commands(commands.Cog):
                 message=await channel.fetch_message(id)
             except Exception as error:
                 await ctx.send(
-                f"Ошибка {error}")
+                f"Произошла ошибка: {str(error)}")
                 return
             users=await message.reactions[0].users().flatten()
             users.pop(users.index(self.bot.user))
             winner=random2.choice(users)
             await channel.send(
             f"Поздравляем, новым победителем стал: {winner.mention} для повторного розыгрыша призов!")
+
+
+        @commands.command()
+        async def qrcodecreator(ctx, link:str=None):
+            if isinstance(ctx.channel, disnake.DMChannel):
+                return
+            if link is None:
+               return await ctx.send(
+               "Укажите ссылку")
+            else:
+                embed=disnake.Embed(
+                title="QR код",
+                description="Это сгенерированный qr-код",
+                colour=000000
+                )
+                embed.set_image(f"https://api.qrserver.com/v1/create-qr-code/?size=450x450&data={link}")
+                await ctx.send(embed=embed)
 
 def setup(bot):
     bot.add_cog(Commands(bot))
