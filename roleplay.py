@@ -30,6 +30,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=hugjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -52,6 +53,7 @@ class RolePlay(commands.Cog):
             description=f"{ctx.author.mention} целует {member.mention}",
             colour=000000
             )
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             embed.set_image(url=hugjson['url'])
             await ctx.send(embed=embed)
 
@@ -76,6 +78,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=hugjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -99,6 +102,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=hugjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -122,6 +126,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=cuddlejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -145,6 +150,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=bonkjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
 
@@ -159,6 +165,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=blushjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -173,6 +180,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=cryjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
 
@@ -187,6 +195,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=dancejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -210,6 +219,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=hugjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -224,6 +234,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=patjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
              
@@ -247,6 +258,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=lickjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
 
@@ -261,6 +273,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=smugjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -275,6 +288,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=smilejson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
 
@@ -298,6 +312,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=yeetjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -321,6 +336,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=wavejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -344,6 +360,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=highfivejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -367,6 +384,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=handholdjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -390,6 +408,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=nomjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -413,6 +432,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=slapjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -436,6 +456,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=slapjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -459,6 +480,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=kickjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
     
@@ -473,6 +495,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=cringejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -487,6 +510,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=happyjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -510,6 +534,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=bullyjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -524,6 +549,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=angryjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -547,6 +573,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=lovejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -561,6 +588,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=laughjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -575,6 +603,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=runjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -598,6 +627,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=shootjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -612,6 +642,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=shrugjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -626,6 +657,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=sipjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -640,6 +672,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=sleepyjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -663,6 +696,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=stabjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -686,6 +720,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=starejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -700,6 +735,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=suicidejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -723,6 +759,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=teasejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -737,6 +774,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=thinkjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -760,6 +798,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=thumbsupjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -783,6 +822,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=midfingjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -797,6 +837,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=nervousjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -820,6 +861,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=nuzzlejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -843,6 +885,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=nuzzlejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -866,6 +909,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=nuzzlejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -889,6 +933,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=wagjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -912,6 +957,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=yesjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -935,6 +981,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=nopejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -958,6 +1005,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=ticklejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
    
@@ -972,6 +1020,7 @@ class RolePlay(commands.Cog):
            colour=000000
            )
            embed.set_image(url=facepalmjson['url'])
+           embed.set_footer(text="ForzaBot|Ролевые игры")
            await ctx.send(embed=embed)
 
    
@@ -986,6 +1035,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=sadjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -1009,6 +1059,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=punchjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
    
@@ -1023,6 +1074,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=lurkjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
    
@@ -1037,6 +1089,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )  
              embed.set_image(url=panicjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
    
@@ -1060,6 +1113,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=holdjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -1074,6 +1128,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=boredjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
    
@@ -1097,6 +1152,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=disgustjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -1120,6 +1176,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=hijson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -1143,6 +1200,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=byejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -1166,6 +1224,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=cheerjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
 
@@ -1180,6 +1239,7 @@ class RolePlay(commands.Cog):
               colour=000000
               )
               embed.set_image(url=diejson['url'])
+              embed.set_footer(text="ForzaBot|Ролевые игры")
               await ctx.send(embed=embed)
 
 
@@ -1194,6 +1254,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=chasejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
     
@@ -1208,6 +1269,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=yawnjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
     
@@ -1222,6 +1284,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=sleepjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
     
@@ -1245,6 +1308,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=nodjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
     
@@ -1268,6 +1332,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=handshakejson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
     
@@ -1291,6 +1356,7 @@ class RolePlay(commands.Cog):
             colour=000000
             )
             embed.set_image(url=hugjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
     
@@ -1314,6 +1380,7 @@ class RolePlay(commands.Cog):
              colour=000000
              )
              embed.set_image(url=triggeredjson['url'])
+             embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
 def setup(bot):
