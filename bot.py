@@ -2246,7 +2246,7 @@ class Commands(commands.Cog):
              embed.set_footer(text="ForzaBot|Информация")
              await ctx.send(embed=embed)
 
-
+                
         @commands.command()
         async def marry(self, ctx, member:disnake.Member=None):
             if isinstance(ctx.channel, disnake.DMChannel):
