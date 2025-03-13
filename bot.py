@@ -125,6 +125,7 @@ class Commands(commands.Cog):
             description=f"{message}".format(message),
             colour=000000
             )
+            embed.set_footer(text="ForzaBot|Утилиты")
             await ctx.send(embed=embed)
 
         
@@ -174,7 +175,7 @@ class Commands(commands.Cog):
             await member.ban(reason=reason)
             await ctx.send(
             embed=disnake.Embed(title="Пользователь забанен",description=f"Пользователь {member.mention} был забанен\nПричина: {reason}",colour==000000))
-
+            embed.set_footer(text="ForzaBot|Модерация")
 
         @commands.command()
         @commands.has_permissions(administrator=True)
@@ -202,8 +203,9 @@ class Commands(commands.Cog):
             await member.kick(reason=reason)
             await ctx.send(
             embed=disnake.Embed(title="Пользователь кикнут",description=f"Пользователь {member.mention} был кикнут\nПричина: {reason}",colour=000000))
+            embed.set_footer(text="ForzaBot|Модерация")
 
-
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def unban(self, ctx, id:int=None):
@@ -222,8 +224,9 @@ class Commands(commands.Cog):
             await ctx.guild.unban(user)
             await ctx.send(
             embed=disnake.Embed(title="Пользователь кикнут",description=f"Пользователь {member.mention} был разбанен",colour=000000))
+            embed.set_footer(text="ForzaBot|Модерация")
 
-
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def mute(self, ctx, member:disnake.Member=None):        
@@ -253,8 +256,8 @@ class Commands(commands.Cog):
                await member.add_roles(muteRole)
                await ctx.send(
                embed=disnake.Embed(title="Мут",description=f"Пользователь {member.mention} был заглушен",colour=000000))
-
-
+               embed.set_footer(text="ForzaBot|Модерация")
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def unmute(self, ctx, member:disnake.Member=None):
@@ -280,8 +283,8 @@ class Commands(commands.Cog):
                await member.remove_roles(muteRole)
                await ctx.send(
                embed=disnake.Embed(title="Размьют",description=f"Пользователь {member.mention} был разглушен",colour=000000))
-
-
+               embed.set_footer(text="ForzaBot|Модерация")
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def muted(self, ctx):
@@ -304,6 +307,7 @@ class Commands(commands.Cog):
                    value=muted,
                    inline=True
                    )
+                   embed.set_footer(text="ForzaBot|Модерация")
                    await ctx.send(embed=embed)
                 else:
                     await ctx.send(
@@ -367,8 +371,9 @@ class Commands(commands.Cog):
             await member.remove_roles(muteRole)
             await ctx.send(
             embed=disnake.Embed(title="Размьют",description=f"Пользователь {member.mention} был разглушен",colour=000000))
+            embed.set_footer(text="ForzaBot|Модерация")
 
-
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def tempban(self, ctx, member:disnake.Member=None, time:int=None):
@@ -414,7 +419,7 @@ class Commands(commands.Cog):
             await member.unban()
             await ctx.send(
             embed=disnake.Embed(title="Разбан",description=f"Пользователь {member.mention} был разбанен",colour=000000))
-
+            embed.set_footer(text="ForzaBot|Модерация")
 
         @commands.command()
         @commands.has_permissions(administrator=True)
@@ -446,8 +451,9 @@ class Commands(commands.Cog):
             else:
                 await ctx.send(
                 embed=disnake.Embed(title="Роль уже получена",description=f"У пользователя {member.mention} уже есть роль {role.mention}",colour=000000))
+                embed.set_footer(text="ForzaBot|Модерация")
 
-
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def removerole(self, ctx, member:disnake.Member=None, role:disnake.Role=None):
@@ -472,10 +478,13 @@ class Commands(commands.Cog):
                await member.remove_roles(role)
                await ctx.send(
                embed=disnake.Embed(title="Отбирание роли",description=f"У пользователя {member.mention} убрана роль {role.mention}",colour=000000))
+               embed.set_footer(text="ForzaBot|Модерация")
+               await ctx.send(embed=embed)
             else:
                 await ctx.send(
                 embed=disnake.Embed(title="Роль уже убрана",description=f"У пользователя {member.mention} уже убрана роль {role.mention}",colour=000000))
-
+                embed.set_footer(text="ForzaBot|Модерация")
+                await ctx.send(embed=embed)
 
         @commands.command()
         @commands.has_permissions(administrator=True)
@@ -524,11 +533,14 @@ class Commands(commands.Cog):
             await member.add_roles(role)
             await ctx.send(
             embed=disnake.Embed(title="Получение роли",description=f"Пользователь {member.mention} получает роль {role.mention} на {duration} минут",colour=000000))
+            embed.set_footer(text="ForzaBot|Модерация")
+            await ctx.send(embed=embed)        
             await asyncio.sleep(int(time_letter)*time_numbers)
             await member.remove_roles(role)
             await ctx.send(
             embed=disnake.Embed(title="Отбирание роли",description=f"У пользователя {member.mention} убрана роль {role.mention}",colour=000000))
-
+            embed.set_footer(text="ForzaBot|Модерация")
+            await ctx.send(embed=embed)
 
         @commands.command()
         @commands.has_permissions(administrator=True)
@@ -547,9 +559,10 @@ class Commands(commands.Cog):
             else:
                 roles='\n'.join([role.mention for role in roles])
                 await ctx.send(embed=disnake.Embed(title="Активные временные роли пользователя",description=f"Активные временные роли у {member.mention}:\n{roles}",colour=000000))
+                embed.set_footer(text="ForzaBot|Модерация")
+                await ctx.send(embed=embed)
 
-
-
+                
         @commands.command()
         @commands.has_permissions(administrator=True)
         async def warn(self, ctx, member:disnake.Member=None, reason:str=None):
@@ -751,7 +764,9 @@ class Commands(commands.Cog):
             await member.edit(timeout=disnake.utils.utcnow()+datetime.timedelta
                               (seconds=seconds))
             await ctx.send(
-            f"{member.mention} получил тайм-аут на {duration}")
+            embed=disnake.Embed(title="Тайм-аут",description=f"{member.mention} получил тайм-аут на {duration} минут",colour=000000))
+            embed.set_footer(text="ForzaBot|Модерация")
+            await ctx.send(embed=embed)
 
 
         @commands.command()
@@ -770,9 +785,11 @@ class Commands(commands.Cog):
                 "Пользователь не найден")
             await member.edit(timeout=None)
             await ctx.send(
-            f"Пользователь {member.mention} больше не в тайм-ауте")
+            embed=disnake.Embed(title="Тайм-аут убран",description=f"{member.mention} получил тайм-аут на {duration} минут",colour=000000))
+            embed.set_footer(text="ForzaBot|Модерация")
+            await ctx.send(embed=embed)
 
-
+                
         @commands.command()
         async def botinfo(self, ctx):
             if isinstance(ctx.channel, disnake.DMChannel):
@@ -901,6 +918,7 @@ class Commands(commands.Cog):
             value=bot_activity[str(self.bot.activity)],
             inline=True
             )
+            embed.set_footer(text="ForzaBot|Информация")
             await ctx.send(embed=embed)
 
 
@@ -991,6 +1009,7 @@ class Commands(commands.Cog):
                   value=gender,
                   inline=True
                   )
+                  embed.set_footer(text="ForzaBot|Информация")
                   await ctx.send(embed=embed)
 
 
@@ -1155,6 +1174,7 @@ class Commands(commands.Cog):
             value=bot_activity[str(ctx.guild.description)],
             inline=True
             )
+            embed.set_footer(text="ForzaBot|Информация")
             await ctx.send(embed=embed)
 
 
@@ -1227,6 +1247,7 @@ class Commands(commands.Cog):
             value=role.is_integration(),
             inline=True
             )
+            embed.set_footer(text="ForzaBot|Информация")
             await ctx.send(embed=embed)
 
 
@@ -1352,6 +1373,7 @@ class Commands(commands.Cog):
                inline=True
                )
                await ctx.send(embed=embed)
+               embed.set_footer(text="ForzaBot|Информация")
             else:
                 await ctx.send(
                 "Резервная копия сервера не найдена")
@@ -1445,6 +1467,7 @@ class Commands(commands.Cog):
             value=naturalsize(psutil.virtual_memory().total),
             inline=True
             )
+            embed.set_footer(text="ForzaBot|Информация")
             await ctx.send(embed=embed)
 
 
@@ -1693,6 +1716,7 @@ class Commands(commands.Cog):
             value=emoji.available,
             inline=True
             )
+            embed.set_footer(text="ForzaBot|Информация")
             await ctx.send(embed=embed)
 
         
@@ -1745,6 +1769,7 @@ class Commands(commands.Cog):
             value=len(await channel.history().flatten()),
             inline=True
             )
+            embed.set_footer(text="ForzaBot|Информация")
             await ctx.send(embed=embed)
 
         
@@ -1853,6 +1878,7 @@ class Commands(commands.Cog):
             )
             if member.avatar:
                embed.set_image(url=member.avatar.url)
+               embed.set_footer(text="ForzaBot|Утилиты")
                await ctx.send(embed=embed)
 
 
@@ -1866,6 +1892,7 @@ class Commands(commands.Cog):
              )
              if ctx.guild.icon:
                 embed.set_image(url=ctx.guild.icon.url)
+                embed.set_footer(text="ForzaBot|Утилиты")
                 await ctx.send(embed=embed)
 
 
@@ -2024,6 +2051,7 @@ class Commands(commands.Cog):
             colour=000000
             )
             embed.set_image(url=member.banner)
+            embed.set_footer(text="ForzaBot|Утилиты")
             await ctx.send(embed=embed)
 
 
@@ -2149,6 +2177,7 @@ class Commands(commands.Cog):
                value=disnake.utils.escape_markdown(expression),
                inline=True
                )
+               embed.set_footer(text="ForzaBot|Утилиты")
                await ctx.send(embed=embed)
             except SyntaxError as error:
                 await ctx.send(
@@ -2212,6 +2241,7 @@ class Commands(commands.Cog):
             embed=disnake.Embed(description=f"{ctx.author.mention} предложил {member.mention} пожениться",
             colour=000000
             )
+            embed.set_footer(text="ForzaBot|Загс")
             await ctx.send(embed=embed)
             def check(m):
                 return m.author == member and m.content.lower() in ['да', 'да!', 'согласен', 'согласна']
@@ -2255,6 +2285,7 @@ class Commands(commands.Cog):
                 elif payload.content.lower() in ['нет', 'нет!', 'не согласен', 'не согласна']:
                     await ctx.send(f"{member.mention} не соглашается на аннулирование брака с {ctx.author.mention}"
                     )
+                    embed.set_footer(text="ForzaBot|Загс")
                     await ctx.send(embed=embed)
             except asyncio.TimeoutError:
                 await ctx.send(
@@ -2277,6 +2308,7 @@ class Commands(commands.Cog):
             embed=disnake.f"{ctx.author.mention} делает предложение {member.mention}! Принимаете ли вы предложение?",
             colour=000000
             )
+            embed.set_footer(text="ForzaBot|Загс")
             await ctx.send(embed=embed)
             def check(m):
                 return m.author == member and m.channel == ctx.channel and m.content.lower() in ['да', 'да!', 'согласен', 'согласна', 'нет', 'нет!', 'не согласен', 'не согласна']
@@ -2323,6 +2355,7 @@ class Commands(commands.Cog):
                     value=translation.text,
                     inline=True
                     )
+                    embed.set_footer(text="ForzaBot|Утилиты")
                     await ctx.send(embed=embed)
                else:
                    await ctx.send(
@@ -2359,6 +2392,7 @@ class Commands(commands.Cog):
              description=f"Когда кто-то присоединяется к серверу, роль {role.mention} будет автоматически выдана пользователю",
              colour=000000
              )
+             embed.set_footer(text="ForzaBot|Модерация")
              await ctx.send(embed=embed)
 
 
@@ -2395,6 +2429,7 @@ class Commands(commands.Cog):
                 value=f"Участников: {invite.approximate_member_count}\n"
                       f"Онлайн: {invite.approximate_presence_count}\n"
                       f"Не в сети: {offline}")
+                embed.set_footer(text="ForzaBot|Информация")
                 await ctx.send(embed=embed)
 
 
@@ -2468,6 +2503,7 @@ class Commands(commands.Cog):
                                   value=page.pageid)
                   embed.add_field(name="Автор:",
                                   value=page.original_title)
+                  embed.set_footer(text="ForzaBot|Информация")
                   await ctx.send(embed=embed)
 
 
@@ -2507,7 +2543,7 @@ class Commands(commands.Cog):
             description=f"На кубике выпала цифра: {dice}",
             colour=000000
             )
-            embed.set_author(name="Игральные кости")
+            embed.set_footer(text="ForzaBot|Игры")
             await ctx.send(embed=embed)
 
 
@@ -2605,6 +2641,7 @@ class Commands(commands.Cog):
                 description=f"Произошла ошибка: {str(error)}",
                 colour=0xff0000
                 )
+                embed.set_footer(text="ForzaBot|Информация")
                 await ctx.send(embed=embed)
 
 
@@ -2643,6 +2680,7 @@ class Commands(commands.Cog):
                 description=f"Произошла ошибка: {str(error)}",
                 colour=0xff0000
                 )
+                embed.set_footer(text="ForzaBot|Загс")
                 await ctx.send(embed=embed)
 
         
@@ -2707,6 +2745,7 @@ class Commands(commands.Cog):
                     description=f"Произошла ошибка: {error}",
                     colour=0xff0000
                     )
+                    embed.set_footer(text="ForzaBot|Информация")
                     await ctx.send(embed=embed)
 
 
@@ -2729,7 +2768,7 @@ class Commands(commands.Cog):
             name="Заканчивается через:",
             value=f"{end} UTC"
             )
-            embed.set_footer(text=f"Заканчивается через {mins} минут!")
+            embed.set_footer(text="ForzaBot|Развлечение")
             message=await ctx.send(embed=embed)
             await message.add_reaction("🎉")
             await asyncio.sleep(mins * 60)
@@ -2798,8 +2837,7 @@ class Commands(commands.Cog):
             name="Автор розыгрыша:",
             value=ctx.author.mention
             )
-            embed.set_footer(
-            text=f"Заканчивается {answers[1]} с этого момента!")
+            embed.set_footer(text="ForzaBot|Развлечение")
             message=await channel.send(embed=embed)
             await message.add_reaction("🎉")
             await asyncio.sleep(time)
@@ -2825,7 +2863,8 @@ class Commands(commands.Cog):
             users.pop(users.index(self.bot.user))
             winner=random2.choice(users)
             await channel.send(
-            f"Поздравляем, новым победителем стал: {winner.mention} для повторного розыгрыша призов!")
+            embed=disnake.Embed(title="Повторный розыгрыш",f"Поздравляем, новым победителем стал: {winner.mention} для повторного розыгрыша призов!",colour=000000))
+            embed.set_footer(text="ForzaBot|Развлечение")
 
 
         @commands.command()
@@ -2842,6 +2881,7 @@ class Commands(commands.Cog):
                 colour=000000
                 )
                 embed.set_image(f"https://api.qrserver.com/v1/create-qr-code/?size=450x450&data={link}")
+                embed.set_footer(text="ForzaBot|Утилиты")
                 await ctx.send(embed=embed)
 
 def setup(bot):
