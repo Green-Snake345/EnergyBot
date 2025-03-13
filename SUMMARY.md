@@ -15,3 +15,5 @@
 • [🔧 Команды утилит](https://github.com/Green-Snake345/ForzaBot/blob/main/utility.md)
 
 • [🎭 Ролевые игры](https://github.com/Green-Snake345/ForzaBot/blob/main/roleplay.md)
+
+• [🎮 Команды с играми](https://github.com/Green-Snake345/ForzaBot/blob/main/games.md)
