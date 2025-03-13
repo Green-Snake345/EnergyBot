@@ -173,7 +173,7 @@ class Commands(commands.Cog):
                "Укажите причину")
             await member.ban(reason=reason)
             await ctx.send(
-            f"Пользователь {member.mention} был забанен\nПричина: {reason}")
+            embed=disnake.Embed(title="Пользователь забанен",description=f"Пользователь {member.mention} был забанен\nПричина: {reason}",colour==000000))
 
 
         @commands.command()
@@ -201,7 +201,7 @@ class Commands(commands.Cog):
                "Вы не можете выгнать пользователя, у которого роль выше вашей роли")
             await member.kick(reason=reason)
             await ctx.send(
-            f"Пользователь {member.mention} был кикнут\nПричина: {reason}")
+            embed=disnake.Embed(title="Пользователь кикнут",description=f"Пользователь {member.mention} был кикнут\nПричина: {reason}",colour=000000))
 
 
         @commands.command()
@@ -221,7 +221,7 @@ class Commands(commands.Cog):
             user=await self.bot.fetch_user(id)
             await ctx.guild.unban(user)
             await ctx.send(
-            "Пользователь разбанен")
+            embed=disnake.Embed(title="Пользователь кикнут",description=f"Пользователь {member.mention} был разбанен",colour=000000))
 
 
         @commands.command()
@@ -252,7 +252,7 @@ class Commands(commands.Cog):
             if muteRole:
                await member.add_roles(muteRole)
                await ctx.send(
-               f"Пользователь {member.mention} был заглушен")
+               embed=disnake.Embed(title="Мут",description=f"Пользователь {member.mention} был заглушен",colour=000000))
 
 
         @commands.command()
@@ -279,7 +279,7 @@ class Commands(commands.Cog):
             if muteRole:
                await member.remove_roles(muteRole)
                await ctx.send(
-               f"Пользователь {member.mention} был разглушен")
+               embed=disnake.Embed(title="Размьют",description=f"Пользователь {member.mention} был разглушен",colour=000000))
 
 
         @commands.command()
@@ -362,11 +362,11 @@ class Commands(commands.Cog):
                 "Продолжительность не найдена")
             await member.add_roles(muteRole)
             await ctx.send(
-            f"Пользователь {member.mention} был заглушен\nВремя: {time}")
+            embed=disnake.Embed(title="Мут",description=f"Пользователь {member.mention} был заглушен\nВремя: {time}",colour=000000))
             await asyncio.sleep(int(time_letter)*time_numbers)
             await member.remove_roles(muteRole)
             await ctx.send(
-            f"Пользователь {member.mention} был разглушен")
+            embed=disnake.Embed(title="Размьют",description=f"Пользователь {member.mention} был разглушен",colour=000000))
 
 
         @commands.command()
@@ -409,11 +409,11 @@ class Commands(commands.Cog):
                     return 60*60*24
             await member.ban()
             await ctx.send(
-            f"Пользователь {member.mention} был забанен\nВремя: {time}")
+            embed=disnake.Embed(title="Бан",description=f"Пользователь {member.mention} был забанен\nВремя {time}",colour=000000))
             await asyncio.sleep(int(time_letter)*time_numbers)
             await member.unban()
             await ctx.send(
-            f"Пользователь {member.mention} разбанен")
+            embed=disnake.Embed(title="Разбан",description=f"Пользователь {member.mention} был разбанен",colour=000000))
 
 
         @commands.command()
@@ -442,10 +442,10 @@ class Commands(commands.Cog):
             if role not in member.roles:
                await member.add_roles(role)
                await ctx.send(
-               f"Пользователь {member.mention} получает роль {role.mention}")
+               embed=disnake.Embed(title="Получение роли",description=f"Пользователь {member.mention} получает роль {role.mention}",colour=000000))
             else:
                 await ctx.send(
-                f"У пользователя {member.mention} уже есть роль {role.mention}")
+                embed=disnake.Embed(title="Роль уже получена",description=f"У пользователя {member.mention} уже есть роль {role.mention}",colour=000000))
 
 
         @commands.command()
@@ -471,10 +471,10 @@ class Commands(commands.Cog):
             if role in member.roles:
                await member.remove_roles(role)
                await ctx.send(
-               f"У пользователя {member.mention} убрана роль {role.mention}")
+               embed=disnake.Embed(title="Отбирание роли",description=f"У пользователя {member.mention} убрана роль {role.mention}",colour=000000))
             else:
                 await ctx.send(
-                f"У пользователя {member.mention} уже нет роли {role.mention}")
+                embed=disnake.Embed(title="Роль уже убрана",description=f"У пользователя {member.mention} уже убрана роль {role.mention}",colour=000000))
 
 
         @commands.command()
@@ -523,11 +523,11 @@ class Commands(commands.Cog):
                     return 60*60*24
             await member.add_roles(role)
             await ctx.send(
-            f"Пользователь {member.mention} получает роль {role.mention}")
+            embed=disnake.Embed(title="Получение роли",description=f"Пользователь {member.mention} получает роль {role.mention} на {duration} минут",colour=000000))
             await asyncio.sleep(int(time_letter)*time_numbers)
             await member.remove_roles(role)
             await ctx.send(
-            f"У пользователя {member.mention} убрана роль {role.mention}")
+            embed=disnake.Embed(title="Отбирание роли",description=f"У пользователя {member.mention} убрана роль {role.mention}",colour=000000))
 
 
         @commands.command()
@@ -546,7 +546,7 @@ class Commands(commands.Cog):
                 "Пользователь не найден")
             else:
                 roles='\n'.join([role.mention for role in roles])
-                await ctx.send(f"Активные временные роли у {member.mention}:\n{roles}")
+                await ctx.send(embed=disnake.Embed(title="Активные временные роли пользователя",description=f"Активные временные роли у {member.mention}:\n{roles}",colour=000000))
 
 
 
