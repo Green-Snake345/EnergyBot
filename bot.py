@@ -2274,8 +2274,10 @@ class Commands(commands.Cog):
                 return await ctx.send("Вы не можете сделать предложение самому себе")
             if member.bot:
                 return await ctx.send("Вы не можете сделать предложение боту.")
-            await ctx.send(f"{ctx.author.mention} делает предложение {member.mention}! Принимаете ли вы предложение?"
+            embed=disnake.f"{ctx.author.mention} делает предложение {member.mention}! Принимаете ли вы предложение?",
+            colour=000000
             )
+            await ctx.send(embed=embed)
             def check(m):
                 return m.author == member and m.channel == ctx.channel and m.content.lower() in ['да', 'да!', 'согласен', 'согласна', 'нет', 'нет!', 'не согласен', 'не согласна']
             try:
