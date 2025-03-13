@@ -13,3 +13,5 @@
 • [📚 Руководство по созданию дискорд ботов на python с использованием disnake](https://github.com/Green-Snake345/ForzaBot/blob/main/tutorial.md)
 
 • [🔧 Команды утилит](https://github.com/Green-Snake345/ForzaBot/blob/main/utility.md)
+
+• [🎭 Ролевые игры](https://github.com/Green-Snake345/ForzaBot/blob/main/roleplay.md)
