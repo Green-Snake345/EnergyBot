@@ -13,6 +13,6 @@
 
 Сам бот написан на **Disnake**
 
-Перейдите в [Команды](https://github.com/Green-Snake345/ForzaBot/blob/main/commands.md) чтобы ознакомиться с командами по дискорд боту ForzaBot
+Перейдите в [Команды](https://github.com/Green-Snake345/ForzaBot/blob/main/commands.md) чтобы ознакомиться с командами по использованию дискорд бота ForzaBot
 
 ForzaBot - это многофункциональный Discord бот, который защитит ваш сервер от зловредных участников которые хотят разрушить ваш сервер!
