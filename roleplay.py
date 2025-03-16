@@ -1359,6 +1359,29 @@ class RolePlay(commands.Cog):
             embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
+    @commands.command()
+    async def tail(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя чтобы спровоцировать")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете провоцировать самого себя")
+        if member.bot:
+           return await ctx.send(
+           "Вы не можете вилять хвостом перед ботом")
+        async with aiohttp.ClientSession() as session:
+            request=await session.get('https://purrbot.site/api/img/sfw/tail/gif')
+            tailjson=await request.json()
+            embed=disnake.Embed(
+            title="Провоцировать",
+            description=f"{ctx.author.mention} провоцирует {member.mention}",
+            colour=000000
+            )
+            embed.set_image(url=triggeredjson['url'])
+            embed.set_footer(text="ForzaBot|Ролевые игры")
+            await ctx.send(embed=embed)
+
     
     @commands.command()
     async def triggered(self, ctx, member:disnake.Member=None):
