@@ -116,17 +116,17 @@ class Animals(commands.Cog):
 
 
     @commands.command()
-    async def raccon(self, ctx):
+    async def raccoon(self, ctx):
         if isinstance(ctx.channel, disnake.DMChannel):
             return
         async with aiohttp.ClientSession() as session:
             request=await session.get('https://some-random-api.com/animal/raccoon')
-            racconjson=await request.json()
+            raccoonjson=await request.json()
             embed=disnake.Embed(
             title="Дружелюбный енотик",
             colour=000000
             )
-            embed.set_image(url=racconjson['link'])
+            embed.set_image(url=raccoonjson['link'])
             await ctx.send(embed=embed)
 
     
