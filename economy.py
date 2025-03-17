@@ -150,7 +150,6 @@ async def remove_shop(ctx, role:disnake.Role=None):
 @commands.command(])
 async def shop(self, ctx):
     embed=discord.Embed(title='Магазин ролей')
-
     for row in cursor.execute("SELECT role_id, cost FROM shop WHERE id = {}".format(ctx.guild.id)):
         if ctx.guild.get_role(row[0]) != None:
             embed.add_field(
@@ -177,6 +176,22 @@ async def buy(self, ctx, role:disnake.Role=None):
             await ctx.author.add_roles(role)
             cursor.execute("UPDATE users SET cash = cash - {} WHERE id = {}".format(cursor.execute("SELECT cost FROM shop WHERE role_id = {}".format(role.id)).fetchone()[0], ctx.author.id))
             connection.commit()
+
+
+ @commands.command()
+ async def exchange(self, ctx, member:disnake.Member=None, amount:int=None):
+     if member is None:
+        await ctx.send(f"{ctx.author.mention}, укажите пользователя, с которым хотите обменяться")
+            return
+        if amount is None:
+            await ctx.send(f"{ctx.author.mention}, укажите сумму для обмена")
+        elif cursor.execute("SELECT cash FROM users WHERE id = ?", (ctx.author.id,)).fetchone()[0]
+             await ctx.send(f"{ctx.author.mention}, у вас недостаточно средств для обмена")
+             return
+        cursor.execute("UPDATE users SET cash = cash - ? WHERE id = ?", (amount, ctx.author.id))
+        cursor.execute("UPDATE users SET cash = cash + ? WHERE id = ?", (amount, member.id))
+        cursor.execute("UPDATE users SET cash = cash + ? WHERE id = ?", (amount, ctx.author.id))
+        connection.commit()
 
 
 @commands.command()
