@@ -42,14 +42,15 @@ async def on_member_join(member):
 @commands.command()
 async def balance(self, ctx, member:discord.Member=None):
     if member is None:
-        await ctx.send(embed=discord.Embed(
-        description=f"""Баланс пользователя **{ctx.author}** составляет **{cursor.execute("SELECT cash FROM users WHERE id = {}".format(ctx.author.id)).fetchone()[0]}"""
-        ))
-        
+        await ctx.send(embed=disnake.Embed(
+        description=f"""Баланс пользователя **{ctx.author}** составляет: **{cursor.execute("SELECT cash FROM users WHERE id = {}".format(ctx.author.id)).fetchone()[0]} денег""",
+        colour=000000))
+        embed.set_footer(text="ForzaBot|Экономика")
+        await ctx.send(embed=embed)
     else:
-        await ctx.send(embed=discord.Embed(
-        description=f"""Баланс пользователя **{member}** составляет **{cursor.execute("SELECT cash FROM users WHERE id = {}".format(member.id)).fetchone()[0]} :leaves:**"""
-        ))
+        await ctx.send(embed=disnake.Embed(
+        description=f"""Баланс пользователя **{member}** составляет: {cursor.execute("SELECT cash FROM users WHERE id = {}".format(member.id)).fetchone()[0]} денег""",
+        colour=000000))
 
 
 @commands.command()
@@ -60,9 +61,14 @@ async def award(self, ctx, member:disnake.Member=None, amount:int=None):
     else:
         if amount is None:
             await ctx.send(
-            f"{ctx.author.mention}, укажите сумму, которую желаете начислить на счёт пользователя")
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите сумму, которую желаете начислить на счёт пользователя",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         elif amount < 1:
-            await ctx.send(f"{ctx.author.mention}, укажите сумму больше одного")
+            await ctx.send(
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите сумму больше одного",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         else:
             cursor.execute("UPDATE users SET cash = cash + {} WHERE id = {}".format(amount, member.id))
             connection.commit()
@@ -72,14 +78,20 @@ async def award(self, ctx, member:disnake.Member=None, amount:int=None):
 async def pay(self, ctx, member:disnake.Member=None, amount:int=None):
     if member is None:
         await ctx.send(
-        f"{ctx.author.mention}, укажите пользователя, которому желаете выдать определённую сумму")
+        embed=disnake.Emded(description=f"{ctx.author.mention}, укажите пользователя, которому желаете выдать определённую сумму",colour=000000))
+        embed.set_footer(text="ForzaBot|Экономика")
+        await ctx.send(embed=embed)
     else:
         if amount is None:
             await ctx.send(
-            f"{ctx.author.mention}, укажите сумму, которую желаете начислить на счёт пользователя")
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите сумму, которую желаете начислить на счёт пользователя",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         elif amount < 1:
             await ctx.send(
-            f"{ctx.author.mention}, укажите сумму больше одного")
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите сумму больше одного",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         else:
             cursor.execute("UPDATE users SET cash = cash + {} WHERE id = {}".format(amount, member.id))
             connection.commit()
@@ -88,16 +100,24 @@ async def pay(self, ctx, member:disnake.Member=None, amount:int=None):
 @commands.command()
 async def take(self, ctx, member:disnake.Member=None, amount=None):
     if member is None:
-        await ctx.send(f"{ctx.author.mention}, укажите пользователя, у которого желаете отнять сумму денег")
+        await ctx.send(
+        embed=disnake.Embed(description=f"{ctx.author.mention}, укажите пользователя, у которого желаете отнять сумму денег",colour=000000))
+        embed.set_footer(text="ForzaBot|Экономика")
+        await ctx.send(embed=embed)
     else:
         if amount is None:
             await ctx.send(
-            f"{ctx.author.mention}, укажите сумму, которую желаете отнять у пользователя")
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите сумму, которую желаете отнять у пользователя",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         elif amount == 'все':
             cursor.execute("UPDATE users SET cash = {} WHERE id = {}".format(0, member.id))
             connection.commit()
         elif int(amount) < 1:
-            await ctx.send(f"{ctx.author}, укажите сумму больше одного")
+            await ctx.send(
+            embed=disnake.Embed(description=f"{ctx.author}, укажите сумму больше одного",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         else:
             cursor.execute("UPDATE users SET cash = cash - {} WHERE id = {}".format(int(amount), member.id))
             connection.commit()
@@ -107,17 +127,23 @@ async def take(self, ctx, member:disnake.Member=None, amount=None):
 async def rob(ctx, member:disnake.Member=None, amount=None):
     if member is None:
         await ctx.send(
-        f"{ctx.author.mention}, укажите пользователя, которого хотите ограбить сумму денег")
+        embed=disnake.Embed(description=f"{ctx.author.mention}, укажите пользователя, которого хотите ограбить сумму денег",colour=000000))
+        embed.set_footer(text="ForzaBot|Экономика")
+        await ctx.send(embed=embed)
     else:
         if amount is None:
             await ctx.send(
-            f"{ctx.author.mention}, укажите сумму денег, которую желаете ограбить у пользователя")
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите сумму денег, которую желаете ограбить у пользователя",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         elif amount == 'все':
             cursor.execute("UPDATE users SET cash = {} WHERE id = {}".format(0, member.id))
             connection.commit()
         elif int(amount) < 1:
             await ctx.send(
-            f"{ctx.author.mention}, укажите сумму больше одного")
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите больше денег",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         else:
             cursor.execute("UPDATE users SET cash = cash - {} WHERE id = {}".format(int(amount), member.id))
             connection.commit()
@@ -126,12 +152,19 @@ async def rob(ctx, member:disnake.Member=None, amount=None):
 @client.command()
 async def add_shop(ctx, role: discord.Role=None, cost:int=None):
     if role is None:
-        await ctx.send(f"**{ctx.author}**, укажите роль, которую вы желаете внести в магазин")
+        await ctx.send(
+        embed=disnake.Embed(description=f"{ctx.author.mention}, укажите роль, которую вы желаете внести в магазин",colour=000000))
+        embed.set_footer(text="ForzaBot|Экономика")
+        await ctx.send(embed=embed)
     else:
         if cost is None:
-            await ctx.send(f"**{ctx.author}**, укажите стоимость для даннойй роли")
+            await ctx.send(
+            embed=disnake.Embed(description=f"{ctx.author.mention}, укажите стоимость для даннойй роли",colour=000000))
+            embed.set_footer(text="ForzaBot|Экономика")
+            await ctx.send(embed=embed)
         elif cost < 0:
-            await ctx.send(f"**{ctx.author}**, стоимость роли не может быть такой маленькой")
+            await ctx.send(
+            embed=disnake.Embed(description=f"{ctx.author.mention}, стоимость роли не может быть такой маленькой",colour=000000))   
         else:
             cursor.execute("INSERT INTO shop VALUES ({}, {}, {})".format(role.id, ctx.guild.id, cost))
             connection.commit()
@@ -141,7 +174,7 @@ async def add_shop(ctx, role: discord.Role=None, cost:int=None):
 async def remove_shop(ctx, role:disnake.Role=None):
     if role is None:
         await ctx.send(
-        f"{ctx.author.mention}, укажите роль, которую вы желаете удалить из магазина")
+        embed=disnake.Embed(description=f"{ctx.author.mention}, укажите роль, которую вы желаете удалить из магазина")
     else:
         cursor.execute("DELETE FROM shop WHERE role_id = {}".format(role.id))
         connection.commit()
@@ -153,7 +186,7 @@ async def shop(self, ctx):
     for row in cursor.execute("SELECT role_id, cost FROM shop WHERE id = {}".format(ctx.guild.id)):
         if ctx.guild.get_role(row[0]) != None:
             embed.add_field(
-            name=f"Стоимость **{row[1]} :leaves:**",
+            name=f"Стоимость {row[1]} денег",
             value=f"Вы приобрете роль {ctx.guild.get_role(row[0]).mention}",
             inline=True)
         else:
