@@ -1,6 +1,5 @@
 ---
 ForzaBot Changelog
----
 
 # Version 1
 
@@ -630,3 +629,4 @@ ForzaBot Changelog
 
 
 • Улучшена команда **pypi**
+
