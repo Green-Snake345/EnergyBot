@@ -4,16 +4,9 @@ from config import settings
 import random2
 import json
 from webserver import keep_awake
-from Cybernator import Paginator as pag
 
-bot=commands.Bot(settings['prefix'],intents=disnake.Intents.all(),case_insensitive=True)
+bot=commands.Bot(command_prefix="f.",intents=disnake.Intents.all(),case_insensitive=True)
 bot.remove_command("help")
-
-bot.load_extension("cogs.bot")
-bot.load_extension("cogs.music")
-bot.load_extension("cogs.animals")
-bot.load_extension("cogs.roleplay")
-bot.load_extension("cogs.logger")
 
 
 @bot.event
@@ -89,119 +82,48 @@ async def on_member_remove(member):
 
 @bot.command()
 async def help(ctx):
-    embed1=disnake.Embed(
-    title="Модерация",
-    description="Ban - Забанить пользователя\n"
-                "Kick - Выгнать пользователя\n"
-                "Mute - Заглушить пользователя\n"
-                "Unmute - Разглушить пользователя\n"
-                "Tempmute - Временно заглушить пользователя\n"
-                "Tempban - Временно забанить пользователя\n"
-                "Clear - Очистить количество сообщений\n"
-                "Unban - Разбанить пользователя по ID\n"
-                "Warn - Выдать предупреждение пользователю\n"
-                "Unwarn - Убрать предупреждение с пользователя\n"
-                "Warns - Посмотреть все предупреждения пользователя\n"
-                "Resetwarn - Сбросить все предупреждения пользователя\n"
-                "Timeout - Отправить пользователя подумать над своим поведением\n"
-                "Untimeout - Убрать с пользователя тайм-аут")
-    embed2=disnake.Embed(
-    title="Животные",
-    description="Cat - Отправить случайную картинку кошек\n"
-                "Dog - Отправить случайную картинку собак\n"
-                "Fox - Отправить случайную картинку лис\n"
-                "Bird - Отправить случайную картинку птиц\n"
-                "Kangaroo - Отправить случайную картинку кенгуру\n"
-                "Panda - Отправить случайную картинку панд\n"
-                "Koala - Отправить случайную картинку коал\n"
-                "Raccoon - Отправить случайную картинку енота\n"
-                "Red panda - Отправить случайную картинку красной панды"
-                "Pikachu - Отправить случайную картинку пикачу\n"
-                "Whale - Отправить случайную картинку кита")
-    embed3=disnake.Embed(
-    title="Информация",
-    description="Userinfo - Посмотреть информацию о пользователе\n"
-                "Serverinfo - Посмотреть информацию о сервере\n"
-                "Channelinfo - Посмотреть информацию о текстовом канале\n"
-                "Voichannelinfo - Посмотреть информацию о голосовом канале\n"
-                "Roleinfo - Посмотреть информацию о роли\n"
-                "Emojiinfo - Посмотреть информацию о эмодзи\n"
-                "Botinfo - Посмотреть информацию о боте\n"
-                "Ping - Посмотреть пинг бота\n"
-                "Stats - Посмотреть статистику бота")
-    embed4=disnake.Embed(
-    title="Ролевые игры:",
-    description="Hug - Обнять пользователя\n"
-                "Kiss - Поцеловать пользователя\n"
-                "Pat - Погладить пользователя\n"
-                "Slap - Дать пощёчину пользователю\n"
-                "Wink - Подмигнуть пользователю\n"
-                "Lick - Облизнуть пользователя\n"
-                "Cuddle - Прижаться к пользователю\n"
-                "Kill - Устранить пользователя\n"
-                "Bite - Укусить пользователя\n"
-                "Highfive - Дать пять пользователю\n"
-                "Smug - Самодовольничать\n"
-                "Bonk - Стукнуть пользователя\n"
-                "Bully - Похулиганить с пользователем\n"
-                "Blush - Покраснеть\n"
-                "Glomp - Прыгнуть на пользователя\n"
-                "Handhold - Подержать руку пользователю\n"
-                "Happy - Радоваться\n"
-                "Nom - Покормить пользователя\n"
-                "Smile - Улыбаться\n"
-                "Wave - Помахать пользователю\n"
-                "Leg - Выпнуть пользователя\n"
-                "Dance - Потанцевать\n"
-                "Poke - Тыкнуть в пользователя\n"
-                "Cringe - Съёживаться\n"
-                "Yeet - Выкинуть пользователя\n"
-                "Face palm - Фейспалм\n"
-                "Bored - Скучать\n"
-                "Angry - Злиться на пользователя\n"
-                "Bye - Попрощаться\n"
-                "Dab - Нанести вред пользователю\n"
-                "Die - Умереть\n"
-                "Disgust - Отвращение\n"
-                "Feed - Подать еду пользователю\n"
-                "Hold - Удержаться\n"
-                "Laugh - Посмеяться\n"
-                "Love - Признаться пользователю в любви\n"
-                "Lurk - Притвориться\n"
-                "Midfing - Показать пользователю средний палец\n"
-                "Nervous - Нервничать\n"
-                "Nope - Отказать пользователю\n"
-                "Nuzzle - Прижаться\n"
-                "Peck - Клюнуть в пользователя\n"
-                "Pout - Надуться\n"
-                "Run - Бежать\n"
-                "Sad - Печалиться\n"
-                "Shoot - Выстрелить в пользователя\n"
-                "Shrug - Пожать плечами\n"
-                "Tease - Дразнить пользователя\n"
-                "Think - Подумать\n"
-                "Tickle - Пощекотать пользователя\n"
-                "Triggered - Вызвать\n"
-                "Cheer - Погнаться\n"
-                "Baka - Обзывать\n"
-                "Panic - Паниковать\n"
-                "Punch - Ударить пользователя\n"
-                "Sleepy - Уснуть\n"
-                "Thumbsup - Поднять большой палец\n"
-                "Yes - Согласиться с пользователем")
-    embeds=[embed1, embed2, embed3, embed4]
-    message=await ctx.send(embed=embed1)
-    reactions=["⬆️",
-               "⬇️"]
-    page=pag(
-    bot,
-    message,
-    only=ctx.author, 
-    use_more=False,
-    embeds=embeds,
-    footer=False,
-    reactions=reactions)
-    await page.start()
+    embed=disnake.Embed(
+    title="Список команд",
+    description="Ниже представлены доступные команды бота",
+    colour=000000
+    )
+    embed.add_field(
+    name="Информация",
+    value="`f.help` `f.userinfo` `f.serverinfo` `f.roleinfo` `f.backupinfo` `f.stats` `f.emojiinfo` `f.ownerinfo` `f.channelinfo` `f.botinfo`"
+    inline=False
+    )
+    embed.add_field(
+    name="Утилиты",
+    value="`f.avatar` `f.set_gender` `set_prefix` `f.create_invite` `f.delete_invite` `f.restore` `f.deny` `f.approve` `f.servericon` `f.feedback` `f.translate` `f.translit` `f.set_timer` `f.save` `f.recover` `f.say` `f.sayembed` `f.edit`",
+    inline=False
+    )
+    embed.add_field(
+    name="Модерация",
+    value="`f.ban` `f.unban` `f.kick` `f.mute` `f.unmute` `f.muted` `f.tempmute` `f.tempban` `f.addrole` `f.removerole` `f.temprole` `f.temproles` `f.warn` `f.unwarn` `f.warns` `f.tempwarn` `f.resetwarn` `f.warnsearch` `f.timeout` `f.untimeout` `f.report` `f.lockdown` `f.unlockdown` `f.voicelockdown` `f.voiceunlockdown` `f.autorole` `f.slowmode",
+    inline=False
+    )
+    embed.add_field(
+    name="Развлечение",
+    value="`f.dice` `f.coinflip` `f.fish` `f.lenny` `f.ascii` `f.riddle` `f.reverse` `f.reverseembed` `f.insult`",
+    inline=False
+    )
+    embed.add_field(
+    name="Игры",
+    value="`f.random` `f.8ball` `f.quote` `f.8ballembed` `f.start_guess` `f.guess` `f.rps",
+    inline=False
+    )
+    embed.add_field(
+    name="Животные",
+    value="`f.dog` `f.cat` `f.bird` `f.fox` `f.kangaroo` `f.koala` `f.panda` `f.raccoon` `f.redpanda`",
+    inline=False
+    )
+    embed.add_field(
+    name="Ролевые игры",
+    value="`f.hug` `f.kiss` `f.kill` `f.bite` `f.cuddle` `f.bonk` `f.blush` `f.cry` `f.dance` `f.wink` `f.pat` `f.lick` `f.smug` `f.smile` `f.yeet` `f.wave` `f.higfive` `f.handhold` `f.nom` `f.slap` `f.poke` `f.leg` `f.cringe` `f.happy` `f.bully` `f.angry` `f.love` `f.laugh` `f.run` `f.shoot` `f.shrug` `f.sip` `f.sleepy` `f.stab` `f.stare` `f.sicide` `f.tease` `f.think` `f.midfing` `f.nervous` `f.nuzzle` `f.peck` `f.pout` `f.wag` `f.yes` `f.no` `f.tickle` `f.facepalm` `f.sad` `f.punch` `f.lurk` `f.panic` `f.hold` `f.bored` `f.disgust` `f.hi` `f.bye` `f.cheer` `f.die` `f.chase` `f.yawn` `f.sleep` `f.nod` `f.handshake` `f.baka` `f.triggered` `f.blowkiss` `f.confused` `f.dab`",
+    inline=False
+    )
+    embed.set_footer(text="ForzaBot|Информация")
+    await ctx.send(embed=embed)
 
 
 @bot.event
