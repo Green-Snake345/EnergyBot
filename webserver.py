@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 from gevent.pywsgi import WSGIServer
 import requests
 from threading import Thread
@@ -9,7 +9,7 @@ application=Flask(__name__)
 
 @application.route('/')
 def index():
-  return "Бот работает"
+  return render_template('index.html')
 
 
 def run():
