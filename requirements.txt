@@ -88,3 +88,4 @@ yarg==0.1.9
 yarl==1.18.3
 zope.event==5.0
 zope.interface==7.2
+jupyter_core==5.8.1
