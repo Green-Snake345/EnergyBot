@@ -4,6 +4,9 @@ from config import settings
 import random2
 import json
 from webserver import keep_awake
+from fastapi import FastAPI
+
+app=FastAPI()
 
 bot=commands.Bot(command_prefix="f.",intents=disnake.Intents.all(),case_insensitive=True)
 bot.remove_command("help")
