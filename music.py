@@ -29,6 +29,33 @@ class Music(commands.Cog):
     @commands.Cog.listener()
     async def on_wavelink_node_ready(self, payload:wavelink.NodeReadyEventPayload):
         print(f"Узел подключён: {payload.node} | Возобновлено: {payload.resumed}")
+
+    
+    @commands.Cog.listener()
+    async def on_wavelink_track_start(self, payload: wavelink.TrackStartEventPayload):
+        embed=disnake.Embed(
+        title=f"Сейчас играет: {payload.track.title}",
+        description=f"Длина: {MusicService.mil_to_time(payload.track.length)}\nСсылка: {}",
+        colour=000000
+        )
+        if payload.track.artwork:
+           embed.set_image(url=payload.track.artwork)
+           await ctx.send(embed=embed)
+
+    
+    @commands.Cog.listener()
+    async def on_wavelink_track_end(self, payload:wavelink.TrackEndEventPayload):   
+        print(f'Трек {payload.track.title} завершён')
+        if len(self.player.queue):
+            track=self.player.queue.get()
+            await self.player.play(track, start=track.pass_sec*1000)
+
+    
+    @commands.Cog.listener()
+    async def on_wavelink_inactive_player(self, payload:wavelink.Player):
+        print('Отключено из-за неактивности')
+        await self.stop(None)
+
     
     @commands.command()
     async def join(self, ctx, channel:disnake.VoiceChannel):
