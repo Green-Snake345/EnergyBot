@@ -8,4 +8,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . /bot
 
-CMD ["python", "main.py", "bot.py"]
+CMD ["python", "main.py"]
