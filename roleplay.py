@@ -1406,5 +1406,29 @@ class RolePlay(commands.Cog):
              embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
+
+  @commands.command()
+  async def bleh(self, ctx, member:disnake.Member=None):
+      if member is None:
+         return await ctx.send(
+         "Укажите пользователя чтобы сказать «Тьфу»")
+     if member == ctx.author:
+        return await ctx.send(
+        "Вы не можете сказать «Тьфу» самому себе")
+     if member.bot:
+        return await ctx.send(
+        "Вы не можете сказать боту «Тьфу»")
+    async with aiohttp.ClientSession() as session:
+        request=await session.get('https://nekos.best/api/v2/bleh')
+        blehjson=await request.json()
+        embed=disnake.Embed(
+        title="Тьфу",
+        description=f"{ctx.author.mention} говорит «Тьфу» {member.mention}",
+        colour=000000
+        )
+        embed.set_image(url=blehjson['url'])
+        embed.set_footer(text="ForzaBot|Ролевые игры")
+        await ctx.send(embed=embed)
+
 def setup(bot):
     bot.add_cog(RolePlay(bot))
