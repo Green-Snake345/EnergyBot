@@ -8,7 +8,7 @@ from fastapi import FastAPI
 
 app=FastAPI()
 
-bot=commands.Bot(command_prefix="f.",intents=disnake.Intents.all(),case_insensitive=True)
+bot=commands.Bot(command_prefix=settings=["prefix"],intents=disnake.Intents.all(),case_insensitive=True)
 bot.remove_command("help")
 
 
