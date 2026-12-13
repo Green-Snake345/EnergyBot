@@ -1,6 +1,7 @@
+import os
 import time
 
 settings={
-    'token': '',
+    'token': os.getenv('TOKEN'),
     'prefix': '>',
     'uptime': int(time.time())}
