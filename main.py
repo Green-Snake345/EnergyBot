@@ -3,12 +3,31 @@ from disnake.ext import commands
 from config import settings
 import random2
 import json
+from pathlib import Path
 from webserver import keep_awake
-from fastapi import FastAPI
+from disnake.ui import Button, View
 
-app=FastAPI()
+def load_answers():
+    path = Path("answers.json")
+    if not path.exists():
+        return {"общее": {}}
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+            if not isinstance(data, dict):
+                return {"общее": {}}
+            return data
+    except (json.JSONDecodeError, IOError):
+        print("Ошибка чтения answers.json, используется пустой набор ответов.")
+        return {"общее": {}}
 
-bot=commands.Bot(command_prefix=settings=["prefix"],intents=disnake.Intents.all(),case_insensitive=True)
+answers = load_answers()
+
+bot = commands.Bot(
+    command_prefix=">",
+    intents=disnake.Intents.all(),
+    case_insensitive=True
+)
 bot.remove_command("help")
 
 
@@ -34,172 +53,308 @@ async def on_resumed():
 
 @bot.event
 async def on_member_join(member):
-    channel=member.guild.system_channel
-    embed=disnake.Embed(
-    title="Добро пожаловать",
-    description=f"Привет, {member.mention}! Добро пожаловать на сервер {member.guild.name}",
-    colour=0x000000
+    channel = member.guild.system_channel
+    if channel is None:
+        return
+
+    embed = disnake.Embed(
+        title="Добро пожаловать",
+        description=f"Привет, {member.mention}! Добро пожаловать на сервер {member.guild.name}",
+        colour=0x000000
     )
-    role=disnake.utils.get(member.guild.roles, id="ID роли")
+    embed.add_field(name="Никнейм", value=member.display_name, inline=True)
+    embed.add_field(name="Имя", value=member.name, inline=True)
+    embed.add_field(name="ID", value=member.id, inline=True)
+
+    if member.activity is not None and member.activity.name:
+        embed.add_field(name="Активность", value=member.activity.name, inline=True)
+    if member.joined_at is not None:
+        embed.add_field(
+            name="Дата присоединения",
+            value=member.joined_at.strftime("%d.%m.%Y %H:%M:%S"),
+            inline=True
+        )
+    if member.created_at is not None:
+        embed.add_field(
+            name="Дата создания аккаунта",
+            value=member.created_at.strftime("%d.%m.%Y %H:%M:%S"),
+            inline=True
+        )
+
+    role_id = 123456789012345678  # <-- замени на настоящий числовой ID роли
+    role = disnake.utils.get(member.guild.roles, id=role_id)
     if role:
-        await member.add_roles(role)
-        await channel.send(embed=embed)
+        try:
+            await member.add_roles(role)
+        except disnake.Forbidden:
+            pass
+
+    await channel.send(embed=embed)
 
 
 @bot.event
 async def on_guild_join(guild):
-    embed=disnake.Embed(
-    title=f"Приветствую! Спасибо что добавили меня на сервер {guild.name}!",
-    description=f"Я - {bot.user.name}, многофункциональный бот, весело провести время, узнать полезную информацию о пользователях или сервере, посмотреть погоду и многое другое!\nВведите `{bot.command_prefix}help` для дальнейших инструкций. Удачи!"
+    prefix_path = Path("prefix.json")
+    prefixes = {}
+    if prefix_path.exists():
+        try:
+            with prefix_path.open("r", encoding="utf-8") as f:
+                prefixes = json.load(f)
+        except (json.JSONDecodeError, IOError):
+            prefixes = {}
+
+    prefixes[str(guild.id)] = ">"
+    with prefix_path.open("w", encoding="utf-8") as f:
+        json.dump(prefixes, f, indent=4)
+
+    embed = disnake.Embed(
+        title=f"Приветствую! Спасибо, что добавили меня на сервер {guild.name}!",
+        description=(
+            f"Я — {bot.user.name}, многофункциональный бот. "
+            f"Помогу весело провести время, узнать полезную информацию о пользователях или сервере, "
+            f"посмотреть погоду и многое другое!\n"
+            f"Введите `{bot.command_prefix}help` для дальнейших инструкций. Удачи!"
+        ),
+        colour=0x000000
     )
-    embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
-    embed.set_thumbnail(url=guild.icon)
-    await guild.system_channel.send(embed=embed)
+    if guild.icon:
+        embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
+        embed.set_thumbnail(url=guild.icon)
+    else:
+        embed.set_footer(text=f"{guild.name} | {guild.id}")
+
+    if guild.system_channel:
+        await guild.system_channel.send(embed=embed)
 
 
 @bot.event
 async def on_guild_remove(guild):
-    embed=disnake.Embed(
-    title=f"Очень жаль что я не понравился серверу {guild.name}",
-    description=f"Я не понравился серверу {guild.name}",
-    colour=000000
+    prefix_path = Path("prefix.json")
+    prefixes = {}
+    if prefix_path.exists():
+        try:
+            with prefix_path.open("r", encoding="utf-8") as f:
+                prefixes = json.load(f)
+        except (json.JSONDecodeError, IOError):
+            prefixes = {}
+
+    prefixes.pop(str(guild.id), None)
+    with prefix_path.open("w", encoding="utf-8") as f:
+        json.dump(prefixes, f, indent=4)
+
+    embed = disnake.Embed(
+        title=f"Меня удалили с сервера {guild.name}",
+        description="Очень жаль, что я не пригодился. Если захотите вернуть — добавьте снова!",
+        colour=0xFF0000
     )
-    embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
-    embed.set_thumbnail(url=guild.icon)
-    await guild.system_channel.send(embed=embed)
+    if guild.icon:
+        embed.set_footer(text=f"{guild.name} | {guild.id}", icon_url=guild.icon.url)
+        embed.set_thumbnail(url=guild.icon)
+    else:
+        embed.set_footer(text=f"{guild.name} | {guild.id}")
+
+    if guild.system_channel:
+        await guild.system_channel.send(embed=embed)
 
 
 @bot.event
 async def on_member_remove(member):
-    channel=member.guild.system_channel
-    embed=disnake.Embed(
-    title="Добро пожаловать",
-    description=f"Привет, {member.mention}! Мы будем ждать тебя на сервере {member.guild.name}",
-    colour=0x000000
+    channel = member.guild.system_channel
+    if channel is None:
+        return
+
+    embed = disnake.Embed(
+        title="До свидания",
+        description=f"{member.mention}, нам будет тебя не хватать. Возвращайся! 👋",
+        colour=0x000000
     )
-    role=disnake.utils.get(member.guild.roles, id="ID роли")
+    embed.add_field(name="Отображаемое имя", value=member.display_name, inline=True)
+
+    role_id = 123456789012345678
+    role = disnake.utils.get(member.guild.roles, id=role_id)
     if role:
-        await member.add_roles(role)
-        await channel.send(embed=embed)
+        try:
+            await member.remove_roles(role)
+        except disnake.Forbidden:
+            pass
+
+    await channel.send(embed=embed)
 
 
 @bot.command()
 async def help(ctx):
-    embed=disnake.Embed(
-    title="Список команд",
-    description="Ниже представлены доступные команды бота",
-    colour=000000
+    embed = disnake.Embed(
+        title="Список команд",
+        description="Ниже представлены доступные команды бота",
+        colour=0x000000
     )
     embed.add_field(
-    name="Информация",
-    value="`f.help` `f.userinfo` `f.serverinfo` `f.roleinfo` `f.backupinfo` `f.stats` `f.emojiinfo` `f.ownerinfo` `f.channelinfo` `f.botinfo`"
-    inline=False
+        name="Информация",
+        value=(
+            "`>help` `>userinfo` `>serverinfo` `>roleinfo` `>backupinfo` `>stats` "
+            "`>emojiinfo` `>ownerinfo` `>channelinfo` `>botinfo`"
+        ),
+        inline=False
     )
     embed.add_field(
-    name="Утилиты",
-    value="`f.avatar` `f.set_gender` `set_prefix` `f.create_invite` `f.delete_invite` `f.restore` `f.deny` `f.approve` `f.servericon` `f.feedback` `f.translate` `f.translit` `f.set_timer` `f.save` `f.recover` `f.say` `f.sayembed` `f.edit`",
-    inline=False
+        name="Утилиты",
+        value=(
+            "`>avatar` `>set_gender` `>set_prefix` `>create_invite` `>delete_invite` "
+            "`>restore` `>deny` `>approve` `>servericon` `>feedback` `>translate` "
+            "`>translit` `>set_timer` `>save` `>recover` `>say` `>sayembed` `>edit`"
+        ),
+        inline=False
     )
     embed.add_field(
-    name="Модерация",
-    value="`f.ban` `f.unban` `f.kick` `f.mute` `f.unmute` `f.muted` `f.tempmute` `f.tempban` `f.addrole` `f.removerole` `f.temprole` `f.temproles` `f.warn` `f.unwarn` `f.warns` `f.tempwarn` `f.resetwarn` `f.warnsearch` `f.timeout` `f.untimeout` `f.report` `f.lockdown` `f.unlockdown` `f.voicelockdown` `f.voiceunlockdown` `f.autorole` `f.slowmode",
-    inline=False
+        name="Модерация",
+        value=(
+            "`>ban` `>unban` `>kick` `>mute` `>unmute` `>muted` `>tempmute` `>tempban` "
+            "`>addrole` `>removerole` `>temprole` `>temproles` `>warn` `>unwarn` `>warns` "
+            "`>tempwarn` `>resetwarn` `>warnsearch` `>timeout` `>untimeout` `>report` "
+            "`>lockdown` `>unlockdown` `>voicelockdown` `>voiceunlockdown` `>autorole` `>slowmode`"
+        ),
+        inline=False
     )
     embed.add_field(
-    name="Развлечение",
-    value="`f.dice` `f.coinflip` `f.fish` `f.lenny` `f.ascii` `f.riddle` `f.reverse` `f.reverseembed` `f.insult`",
-    inline=False
+        name="Развлечение",
+        value=(
+            "`>dice` `>coinflip` `>fish` `>lenny` `>ascii` `>riddle` `>reverse` `>reverseembed` `>insult`"
+        ),
+        inline=False
     )
     embed.add_field(
-    name="Игры",
-    value="`f.random` `f.8ball` `f.quote` `f.8ballembed` `f.start_guess` `f.guess` `f.rps",
-    inline=False
+        name="Игры",
+        value="`>random` `>8ball` `>quote` `>8ballembed` `>start_guess` `>guess` `>rps`",
+        inline=False
     )
     embed.add_field(
-    name="Животные",
-    value="`f.dog` `f.cat` `f.bird` `f.fox` `f.kangaroo` `f.koala` `f.panda` `f.raccoon` `f.redpanda`",
-    inline=False
+        name="Животные",
+        value=(
+            "`>dog` `>cat` `>bird` `>fox` `>kangaroo` `>koala` `>panda` `>raccoon` `>redpanda`"
+        ),
+        inline=False
     )
     embed.add_field(
-    name="Ролевые игры",
-    value="`f.hug` `f.kiss` `f.kill` `f.bite` `f.cuddle` `f.bonk` `f.blush` `f.cry` `f.dance` `f.wink` `f.pat` `f.lick` `f.smug` `f.smile` `f.yeet` `f.wave` `f.higfive` `f.handhold` `f.nom` `f.slap` `f.poke` `f.leg` `f.cringe` `f.happy` `f.bully` `f.angry` `f.love` `f.laugh` `f.run` `f.shoot` `f.shrug` `f.sip` `f.sleepy` `f.stab` `f.stare` `f.sicide` `f.tease` `f.think` `f.midfing` `f.nervous` `f.nuzzle` `f.peck` `f.pout` `f.wag` `f.yes` `f.no` `f.tickle` `f.facepalm` `f.sad` `f.punch` `f.lurk` `f.panic` `f.hold` `f.bored` `f.disgust` `f.hi` `f.bye` `f.cheer` `f.die` `f.chase` `f.yawn` `f.sleep` `f.nod` `f.handshake` `f.baka` `f.triggered` `f.blowkiss` `f.confused` `f.dab`",
-    inline=False
+        name="Ролевые игры",
+        value=(
+            "`>hug` `>kiss` `>kill` `>bite` `>cuddle` `>bonk` `>blush` `>cry` `>dance` `>wink` `>pat` `>lick` "
+            "`>smug` `>smile` `>yeet` `>wave` `>higfive` `>handhold` `>nom` `>slap` `>poke` `>leg` `>cringe` "
+            "`>happy` `>bully` `>angry` `>love` `>laugh` `>run` `>shoot` `>shrug` `>sip` `>sleepy` `>stab` "
+            "`>stare` `>sicide` `>tease` `>think` `>midfing` `>nervous` `>nuzzle` `>peck` `>pout` `>wag` "
+            "`>yes` `>no` `>tickle` `>facepalm` `>sad` `>punch` `>lurk` `>panic` `>hold` `>bored` `>disgust` "
+            "`>hi` `>bye` `>cheer` `>die` `>chase` `>yawn` `>sleep` `>nod` `>handshake` `>baka` `>triggered` "
+            "`>blowkiss` `>confused` `>dab`"
+        ),
+        inline=False
     )
-    embed.set_footer(text="ForzaBot|Информация")
-    await ctx.send(embed=embed)
+    embed.add_field(
+        name="Экономика",
+        value=(
+            "`>balance` `>award` `>pay` `>take` `>rob` `>add_shop` `>remove_shop` `>shop` `>buy` `>exchange` "
+            "`>crime` `>transfer` `>work` `>add_money` `>deposit` `>sell` `>remove_money` `>mine`"
+        ),
+        inline=False
+    )
+
+    view = View()
+    docs_button = Button(
+        label="📖 Документация",
+        style=disnake.ButtonStyle.url,
+        url="https://gitflic.ru/project/_green_snake_/energybot"
+    )
+    view.add_item(docs_button)
+
+    embed.set_footer(text="EnergyBot | Информация")
+    await ctx.send(embed=embed, view=view)
 
 
 @bot.event
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
-        embed=disnake.Embed(
-        title="Команда не найдена",
-        description=f"Используйте {bot.command_prefix}help чтобы посмотреть весь список доступных команд",
-        colour=0xFF0000
+        embed = disnake.Embed(
+            title="Команда не найдена",
+            description=f"Используйте `{bot.command_prefix}help`, чтобы посмотреть список команд.",
+            colour=0xFF0000
         )
         await ctx.send(embed=embed)
+        return
     elif isinstance(error, commands.UserInputError):
-          embed=disnake.Embed(
-          title="Неправильное использование команды",
-          description=f"Правильное использование команд: {bot.command_prefix}{ctx.command.name} {ctx.command.usage}",
-          colour=0xff0000
-          )
+        usage = ctx.command.usage or ""
+        embed = disnake.Embed(
+            title="Неправильное использование команды",
+            description=f"Правильное использование: `{ctx.prefix}{ctx.command.name} {usage}`",
+            colour=0xFF0000
+        )
+        await ctx.send(embed=embed)
+        return
     elif isinstance(error, disnake.HTTPException):
-          embed=disnake.Embed(
-          title="Произошла ошибка при запросе",
-          description=f"{error.status} {error.text}",
-          colour=0xFF0000
-          )
+        embed = disnake.Embed(
+            title="Произошла ошибка при запросе",
+            description=f"{error.status} {error.text}",
+            colour=0xFF0000
+        )
+        await ctx.send(embed=embed)
+        return
     elif isinstance(error, commands.BotMissingPermissions):
-          embed=disnake.Embed(
-          title="У бота недостаточно прав для использования команды",
-          description=f"Недостаточно прав: {','.join(error.missing_permissions)}",
-          colour=0xFF0000
-          )
-          await ctx.send(embed=embed)
+        missing = ", ".join(error.missing_permissions)
+        embed = disnake.Embed(
+            title="У бота недостаточно прав",
+            description=f"Недостаточно прав: {missing}",
+            colour=0xFF0000
+        )
+        await ctx.send(embed=embed)
+        return
+
 
 @bot.event
-async def on_message(message):
-    print(f"Канал: {message.channel} | {message.channel.id}")
-    print(f"Автор: {message.author} | {message.author.id}")
-    print(f"Сообщение: {message.content} | {message.id}")
-    print(f"Сервер: {message.guild.name} | {message.guild.id}")
-    print(f"Владелец сервера: {message.guild.owner.display_name} | {message.guild.owner.id}")
+async def on_message(message: disnake.Message):
     if message.author == bot.user:
         return
-    else:
-        if bot.user in message.mentions:
-           embed=disnake.Embed(
-           title=f"{bot.user.name} приветствует вас",
-           description=f"Введите {bot.command_prefix}help",
-           colour=000000
-           )
-           await message.channel.send(embed=embed)
+
     msg=message.content.lower()
     response=None
-    with open('answers.json') as file:
-        answers=json.load(file)
-    if 'forza' in msg:
-        for key, value in answers['Forza'].items():
-            if key in msg:
-                response=random2.choice(value)
-    else:
-        for key, value in answers['общее'].items():
-            if key in msg:
-                response=random2.choice(value)
+    answers=answers.get("общее", {})
+    for key, value in answers.items():
+        if key in msg:
+            response = random2.choice(value)
+            break
     if response:
-        await message.channel.send(response)
+        try:
+            await message.reply(response, mention_author=False)
+        except disnake.Forbidden:
+            await message.channel.send(response)
     await bot.process_commands(message)
 
 
+cog_list = [
+    "cogs.bot",
+    "cogs.music",
+    "cogs.animals",
+    "cogs.roleplay",
+    "cogs.logger",
+    "cogs.economy",
+    "cogs.image"
+]
+
+for cog in cog_list:
+    try:
+        bot.load_extension(cog)
+        print(f"Ког загружен: {cog}")
+    except Exception as e:
+        print(f"Не удалось загрузить ког {cog}: {e}")
+
 try:
-   keep_awake()
-   bot.run(settings['token'])
-except ConnectionError as error:
-    print(f"Ошибка: {error}")
-except disnake.errors.HTTPException as error:
-    print(f"Ошибка: {error}")
-except disnake.errors.LoginFailure as error:
-     print(f"Ошибка: {error}")
-except Exception as error:
-    print(f"Ошибка: {error}")
+    keep_awake()
+    token=settings.get("token")
+    if not token:
+        print("Токен не найден! Проверь переменную окружения TOKEN в Railway или запусти локально с set TOKEN=...")
+        exit(1)
+    bot.run(token)
+except disnake.errors.LoginFailure as e:
+    print(f"Ошибка входа (неверный токен): {e}")
+except disnake.errors.HTTPException as e:
+    print(f"HTTP ошибка: {e}")
+except ConnectionError as e:
+    print(f"Ошибка соединения: {e}")
+except Exception as e:
+    print(f"Общая ошибка: {e}")
