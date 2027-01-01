@@ -70,7 +70,14 @@ header {
   font-size: 1.2rem;
 }
 
-.logo svg { width: 24px; height: 24px; fill: var(--accent); }
+/* ПРАВКА 1: шапка — svg и img в одном правиле */
+.logo svg,
+.logo-img { width: 24px; height: 24px; flex-shrink: 0; }
+
+.logo-img {
+  object-fit: cover;
+  border-radius: 50%;
+}
 
 nav ul { display: flex; gap: 1.5rem; }
 
@@ -200,11 +207,13 @@ nav a:hover, nav a.active {
   border: 1px solid rgba(255,255,255,0.1);
 }
 
-.energy-badge svg {
+/* ПРАВКА 2: hero — добавлен img, свечение стало оранжевым */
+.energy-badge svg,
+.energy-badge img {
   width: 80px;
   height: 80px;
-  fill: #fff;
-  filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(243, 156, 18, 0.6));
 }
 
 .section {
@@ -444,11 +453,12 @@ nav a:hover, nav a.active {
   align-items: center;
 }
 
-.notfound-badge svg {
+/* ПРАВКА 3: 404 — добавлен img */
+.notfound-badge svg,
+.notfound-badge img {
   width: 48px;
   height: 48px;
-  fill: #fff;
-  filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+  object-fit: contain;
 }
 
 .notfound-code {
