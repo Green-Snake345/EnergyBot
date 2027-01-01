@@ -38,21 +38,99 @@
 
     <section class="section">
       <h2 class="section-title">Ролевые игры</h2>
-      <p class="section-desc">Ролевые механики и управление ролями.</p>
+      <p class="section-desc">Анимированные ролевые реакции: бот отправляет GIF и упоминает участника. Формат один и тот же — <code>/команда участник:@пользователь</code>. Команды-реакции без участника отправляются без упоминания.</p>
 
-      <input type="text" id="command-search" class="command-search" placeholder="Поиск команды, например: setrole" autocomplete="off" />
+      <input type="text" id="command-search" class="command-search" placeholder="Поиск команды, например: kiss" autocomplete="off" />
 
       <div class="commands-grid">
         <div class="command-card">
-          <h3>Управление ролями</h3>
-          <div class="cmd-row"><span class="cmd-name">/setrole</span><span class="cmd-desc">Установить роль</span></div>
-          <div class="cmd-row"><span class="cmd-name">/delrole</span><span class="cmd-desc">Удалить роль</span></div>
+          <h3>Романтика и нежность</h3>
+          <div class="cmd-row"><span class="cmd-name">/kiss</span><span class="cmd-desc">Поцеловать участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/hug</span><span class="cmd-desc">Обнять участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cuddle</span><span class="cmd-desc">Прижаться и обнимашки</span></div>
+          <div class="cmd-row"><span class="cmd-name">/handhold</span><span class="cmd-desc">Взять за руку</span></div>
+          <div class="cmd-row"><span class="cmd-name">/hold</span><span class="cmd-desc">Держать в объятиях</span></div>
+          <div class="cmd-row"><span class="cmd-name">/pat</span><span class="cmd-desc">Погладить по голове</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nuzzle</span><span class="cmd-desc">Потереться носом</span></div>
+          <div class="cmd-row"><span class="cmd-name">/peck</span><span class="cmd-desc">Чмокнуть участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/love</span><span class="cmd-desc">Признаться в любви</span></div>
+          <div class="cmd-row"><span class="cmd-name">/lick</span><span class="cmd-desc">Лизнуть участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/wag</span><span class="cmd-desc">Вилять хвостом от радости</span></div>
         </div>
 
         <div class="command-card">
-          <h3>Прогресс и действия</h3>
-          <div class="cmd-row"><span class="cmd-name">/path</span><span class="cmd-desc">Прогресс по ролям</span></div>
-          <div class="cmd-row"><span class="cmd-name">/action</span><span class="cmd-desc">Ролевое действие</span></div>
+          <h3>Игривые и дерзкие</h3>
+          <div class="cmd-row"><span class="cmd-name">/bite</span><span class="cmd-desc">Укусить участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bonk</span><span class="cmd-desc">Стукнуть по голове</span></div>
+          <div class="cmd-row"><span class="cmd-name">/slap</span><span class="cmd-desc">Дать пощёчину</span></div>
+          <div class="cmd-row"><span class="cmd-name">/punch</span><span class="cmd-desc">Стукнуть кулаком</span></div>
+          <div class="cmd-row"><span class="cmd-name">/poke</span><span class="cmd-desc">Тыкнуть участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/tickle</span><span class="cmd-desc">Пощекотать участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/tease</span><span class="cmd-desc">Подразнить участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bully</span><span class="cmd-desc">Позадирать участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/yeet</span><span class="cmd-desc">Зашвырнуть участника</span></div>
+          <div class="cmd-row"><span class="cmd-name">/chase</span><span class="cmd-desc">Погнаться за участником</span></div>
+          <div class="cmd-row"><span class="cmd-name">/baka</span><span class="cmd-desc">Назвать участника дураком</span></div>
+          <div class="cmd-row"><span class="cmd-name">/midfing</span><span class="cmd-desc">Показать средний палец</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>Эмоции и состояния</h3>
+          <div class="cmd-row"><span class="cmd-name">/blush</span><span class="cmd-desc">Покраснеть</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cry</span><span class="cmd-desc">Заплакать</span></div>
+          <div class="cmd-row"><span class="cmd-name">/smug</span><span class="cmd-desc">Самодовольная ухмылка</span></div>
+          <div class="cmd-row"><span class="cmd-name">/smile</span><span class="cmd-desc">Улыбнуться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/happy</span><span class="cmd-desc">Обрадоваться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/angry</span><span class="cmd-desc">Разозлиться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/laugh</span><span class="cmd-desc">Посмеяться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sad</span><span class="cmd-desc">Погрустнеть</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sleepy</span><span class="cmd-desc">Сонное настроение</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nervous</span><span class="cmd-desc">Разволноваться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bored</span><span class="cmd-desc">Заскучать</span></div>
+          <div class="cmd-row"><span class="cmd-name">/disgust</span><span class="cmd-desc">Скорчить брезгливое лицо</span></div>
+          <div class="cmd-row"><span class="cmd-name">/panic</span><span class="cmd-desc">Запаниковать</span></div>
+          <div class="cmd-row"><span class="cmd-name">/pout</span><span class="cmd-desc">Надуться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cringe</span><span class="cmd-desc">Сморщиться от неловкости</span></div>
+          <div class="cmd-row"><span class="cmd-name">/triggered</span><span class="cmd-desc">Прийти в ярость</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>Действия и жесты</h3>
+          <div class="cmd-row"><span class="cmd-name">/dance</span><span class="cmd-desc">Потанцевать</span></div>
+          <div class="cmd-row"><span class="cmd-name">/wave</span><span class="cmd-desc">Помахать рукой</span></div>
+          <div class="cmd-row"><span class="cmd-name">/highfive</span><span class="cmd-desc">Дать пять</span></div>
+          <div class="cmd-row"><span class="cmd-name">/handshake</span><span class="cmd-desc">Пожать руку</span></div>
+          <div class="cmd-row"><span class="cmd-name">/hi</span><span class="cmd-desc">Поздороваться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bye</span><span class="cmd-desc">Попрощаться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nod</span><span class="cmd-desc">Кивнуть</span></div>
+          <div class="cmd-row"><span class="cmd-name">/yes</span><span class="cmd-desc">Согласиться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nope</span><span class="cmd-desc">Отказаться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/thumbsup</span><span class="cmd-desc">Показать палец вверх</span></div>
+          <div class="cmd-row"><span class="cmd-name">/shrug</span><span class="cmd-desc">Пожать плечами</span></div>
+          <div class="cmd-row"><span class="cmd-name">/wink</span><span class="cmd-desc">Подмигнуть</span></div>
+          <div class="cmd-row"><span class="cmd-name">/stare</span><span class="cmd-desc">Пристально смотреть</span></div>
+          <div class="cmd-row"><span class="cmd-name">/think</span><span class="cmd-desc">Задуматься</span></div>
+          <div class="cmd-row"><span class="cmd-name">/leg</span><span class="cmd-desc">Показать ножку</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>Быт и режим дня</h3>
+          <div class="cmd-row"><span class="cmd-name">/nom</span><span class="cmd-desc">Перекусить</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sip</span><span class="cmd-desc">Потягивать напиток</span></div>
+          <div class="cmd-row"><span class="cmd-name">/yawn</span><span class="cmd-desc">Зевнуть</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sleep</span><span class="cmd-desc">Уснуть</span></div>
+          <div class="cmd-row"><span class="cmd-name">/run</span><span class="cmd-desc">Убежать</span></div>
+          <div class="cmd-row"><span class="cmd-name">/lurk</span><span class="cmd-desc">Подкрасться незаметно</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cheer</span><span class="cmd-desc">Подбодрить и порадоваться</span></div>
+          <div class="cmd-row"><span class="cmd-name">/facepalm</span><span class="cmd-desc">Прикрыть лицо ладонью</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>Драма и битвы</h3>
+          <div class="cmd-row"><span class="cmd-name">/shoot</span><span class="cmd-desc">Выстрелить в участника (GIF)</span></div>
+          <div class="cmd-row"><span class="cmd-name">/stab</span><span class="cmd-desc">Ударить участника (GIF)</span></div>
+          <div class="cmd-row"><span class="cmd-name">/die</span><span class="cmd-desc">«Умереть» на сцене (GIF)</span></div>
+          <div class="cmd-row"><span class="cmd-name">/suicide</span><span class="cmd-desc">РП-сцена гибели (GIF)</span></div>
         </div>
       </div>
 
@@ -62,4 +140,5 @@
   </div>
   <script src="index.js"></script>
 </body>
+  
 </html>
