@@ -1,38 +1,42 @@
 const themeToggle = document.getElementById('theme-toggle');
 
-if (localStorage.getItem('theme') === 'light') {
+if (themeToggle && localStorage.getItem('theme') === 'light') {
   themeToggle.checked = true;
 }
 
-themeToggle.addEventListener('change', () => {
-  localStorage.setItem('theme', themeToggle.checked ? 'light' : 'dark');
-});
+if (themeToggle) {
+  themeToggle.addEventListener('change', () => {
+    localStorage.setItem('theme', themeToggle.checked ? 'light' : 'dark');
+  });
+}
 
 const searchInput = document.getElementById('command-search');
 const cards = document.querySelectorAll('.command-card');
 const emptyMessage = document.getElementById('search-empty');
 
-searchInput.addEventListener('input', () => {
-  const query = searchInput.value.trim().toLowerCase();
-  let visibleTotal = 0;
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleTotal = 0;
 
-  cards.forEach(card => {
-    const rows = card.querySelectorAll('.cmd-row');
-    let visibleInCard = 0;
+    cards.forEach(card => {
+      const rows = card.querySelectorAll('.cmd-row');
+      let visibleInCard = 0;
 
-    rows.forEach(row => {
-      const text = row.textContent.toLowerCase();
-      const match = text.includes(query);
-      row.style.display = match ? '' : 'none';
-      if (match) visibleInCard++;
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const match = text.includes(query);
+        row.style.display = match ? '' : 'none';
+        if (match) visibleInCard++;
+      });
+
+      card.style.display = visibleInCard > 0 ? '' : 'none';
+      visibleTotal += visibleInCard;
     });
 
-    card.style.display = visibleInCard > 0 ? '' : 'none';
-    visibleTotal += visibleInCard;
+    emptyMessage.hidden = visibleTotal > 0;
   });
-
-  emptyMessage.hidden = visibleTotal > 0;
-});
+}
 
 const commandNames = document.querySelectorAll('.cmd-name');
 let toast = null;
@@ -115,16 +119,29 @@ faqItems.forEach(item => {
 const burger = document.getElementById('burger');
 const nav = document.querySelector('header nav');
 
-burger.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  burger.classList.toggle('open', isOpen);
-  burger.setAttribute('aria-expanded', isOpen);
-});
+if (burger && nav) {
+  burger.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+}
 
 navLinks.forEach(link => {
   link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    burger.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
+    if (nav) {
+      nav.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
   });
 });
+
+const toTop = document.getElementById('to-top');
+
+if (toTop) {
+  toTop.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
