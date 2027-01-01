@@ -262,6 +262,26 @@ nav a:hover, nav a.active {
   padding-left: 0.5rem;
 }
 
+.cat-link {
+  color: inherit;
+}
+
+.cat-link:hover {
+  color: var(--accent);
+}
+
+.cat-more {
+  display: inline-block;
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.cat-more:hover {
+  color: var(--accent-hover);
+}
+
 .cmd-row {
   display: flex;
   justify-content: space-between;
@@ -403,49 +423,6 @@ nav a:hover, nav a.active {
 
 .about-link:hover {
   color: var(--accent-hover);
-}
-
-.commands-page .section-desc { margin-bottom: 2rem; }
-
-.commands-doc {
-  max-width: 800px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.cat-title {
-  font-size: 1.4rem;
-  color: var(--accent);
-  margin: 2rem 0 0.5rem;
-}
-
-.commands-doc .cat-title:first-child { margin-top: 0; }
-
-.cmd-block {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.1rem 1.3rem;
-  transition: border-color 0.2s;
-}
-
-.cmd-block:hover { border-color: var(--accent); }
-
-.cmd-block p {
-  color: var(--text-muted);
-  margin: 0.4rem 0;
-}
-
-.cmd-usage code {
-  font-family: monospace;
-  font-size: 0.9rem;
-  background: rgba(0,0,0,0.15);
-  padding: 0.3rem 0.6rem;
-  border-radius: 6px;
-  color: var(--text-main);
-  display: inline-block;
-  margin-top: 0.2rem;
 }
 
 @media (max-width: 768px) {
