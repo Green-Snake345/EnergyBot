@@ -425,6 +425,51 @@ nav a:hover, nav a.active {
   color: var(--accent-hover);
 }
 
+.notfound {
+  text-align: center;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.notfound-badge {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--accent) 0%, var(--bg-card) 60%);
+  border: 4px solid var(--border);
+  box-shadow: 0 0 30px rgba(243, 156, 18, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.notfound-badge svg {
+  width: 48px;
+  height: 48px;
+  fill: #fff;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+}
+
+.notfound-code {
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.notfound-title {
+  font-size: 2rem;
+  margin: 1rem auto 1.5rem;
+  max-width: 600px;
+}
+
+.notfound-alt {
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+}
+
 @media (max-width: 768px) {
   .hero { grid-template-columns: 1fr; text-align: center; }
   .hero-text h1 { font-size: 2.2rem; }
