@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Использование — EnergyBot</title>
+  <link rel="icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0d17" />
+  <meta name="description" content="Как пользоваться EnergyBot: полный список команд с примерами — модерация, информация, утилиты, ролевые игры, игры и животные." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <input type="checkbox" id="theme-toggle" class="theme-toggle" />
+  <div class="page">
+
+    <header>
+      <div class="logo">
+        <img src="logo.png" alt="EnergyBot" class="logo-img" width="28" height="28">
+        <span>EnergyBot</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="usage.html" class="active">Использование</a></li>
+          <li><a href="commands.html">Все команды</a></li>
+          <li><a href="moderation.html">Модерация</a></li>
+          <li><a href="information.html">Информация</a></li>
+          <li><a href="utility.html">Утилиты</a></li>
+          <li><a href="economic.html">Экономика</a></li>
+          <li><a href="games.html">Игры</a></li>
+          <li><a href="roleplay.html">Ролевые игры</a></li>
+        </ul>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <label for="theme-toggle" class="theme-btn" title="Переключить тему">
+        <span class="theme-icon-dark">🌙</span>
+        <span class="theme-icon-light">☀️</span>
+      </label>
+    </header>
+
+    <section id="usage" class="section">
+      <h2 class="section-title">Использование</h2>
+      <p class="section-desc">Все команды — слэш-команды: начните вводить <code>/</code> в чате, и Discord подскажет варианты.</p>
+
+      <input type="text" id="command-search" class="command-search" placeholder="Поиск команды, например: tempmute" autocomplete="off" />
+
+      <div class="commands-grid">
+
+        <div class="command-card">
+          <h3>👮‍♂️ Модерация</h3>
+          <div class="cmd-row"><span class="cmd-name">/ban</span><span class="cmd-desc">/ban &lt;@пользователь&gt; &lt;причина&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/unban</span><span class="cmd-desc">/unban &lt;ID пользователя&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/mute</span><span class="cmd-desc">/mute &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/unmute</span><span class="cmd-desc">/unmute &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/muted</span><span class="cmd-desc">/muted</span></div>
+          <div class="cmd-row"><span class="cmd-name">/tempmute</span><span class="cmd-desc">/tempmute &lt;@пользователь&gt; &lt;время&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/tempban</span><span class="cmd-desc">/tempban &lt;@пользователь&gt; &lt;время&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/addrole</span><span class="cmd-desc">/addrole &lt;@пользователь&gt; &lt;@роль&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/removerole</span><span class="cmd-desc">/removerole &lt;@пользователь&gt; &lt;@роль&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/temprole</span><span class="cmd-desc">/temprole &lt;@пользователь&gt; &lt;@роль&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/temproles</span><span class="cmd-desc">/temproles &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/warn</span><span class="cmd-desc">/warn &lt;@пользователь&gt; &lt;причина&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/unwarn</span><span class="cmd-desc">/unwarn &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/warns</span><span class="cmd-desc">/warns &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/tempwarn</span><span class="cmd-desc">/tempwarn &lt;@пользователь&gt; &lt;время&gt; &lt;причина&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/resetwarn</span><span class="cmd-desc">/resetwarn &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/timeout</span><span class="cmd-desc">/timeout &lt;@пользователь&gt; &lt;время&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/untimeout</span><span class="cmd-desc">/untimeout &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/slowmode</span><span class="cmd-desc">/slowmode &lt;время&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/autorole</span><span class="cmd-desc">/autorole &lt;@пользователь&gt; &lt;@роль&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/lockdown</span><span class="cmd-desc">/lockdown &lt;#текстовый канал&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/unlockdown</span><span class="cmd-desc">/unlockdown &lt;#текстовый канал&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/voicelockdown</span><span class="cmd-desc">/voicelockdown &lt;#голосовой канал&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/voiceunlockdown</span><span class="cmd-desc">/voiceunlockdown &lt;#голосовой канал&gt;</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>🧐 Информация</h3>
+          <div class="cmd-row"><span class="cmd-name">/userinfo</span><span class="cmd-desc">/userinfo &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/serverinfo</span><span class="cmd-desc">/serverinfo</span></div>
+          <div class="cmd-row"><span class="cmd-name">/botinfo</span><span class="cmd-desc">/botinfo</span></div>
+          <div class="cmd-row"><span class="cmd-name">/emojiinfo</span><span class="cmd-desc">/emojiinfo &lt;эмодзи&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/stats</span><span class="cmd-desc">/stats</span></div>
+          <div class="cmd-row"><span class="cmd-name">/backupinfo</span><span class="cmd-desc">/backupinfo</span></div>
+          <div class="cmd-row"><span class="cmd-name">/ownerinfo</span><span class="cmd-desc">/ownerinfo</span></div>
+          <div class="cmd-row"><span class="cmd-name">/channelinfo</span><span class="cmd-desc">/channelinfo &lt;#текстовый канал&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/inviteinfo</span><span class="cmd-desc">/inviteinfo &lt;ссылка приглашения&gt;</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>🔧 Утилиты</h3>
+          <div class="cmd-row"><span class="cmd-name">/reverse</span><span class="cmd-desc">/reverse &lt;текст&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/set_prefix</span><span class="cmd-desc">/set_prefix &lt;префикс&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/create_invite</span><span class="cmd-desc">/create_invite</span></div>
+          <div class="cmd-row"><span class="cmd-name">/delete_invite</span><span class="cmd-desc">/delete_invite &lt;код приглашения&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/backup</span><span class="cmd-desc">/backup</span></div>
+          <div class="cmd-row"><span class="cmd-name">/restore</span><span class="cmd-desc">/restore &lt;резервная копия&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/set_gender</span><span class="cmd-desc">/set_gender &lt;пол&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/suggest</span><span class="cmd-desc">/suggest &lt;предложение&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/deny</span><span class="cmd-desc">/deny &lt;ID предложения&gt; &lt;причина&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/approve</span><span class="cmd-desc">/approve &lt;ID предложения&gt; &lt;причина&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/avatar</span><span class="cmd-desc">/avatar &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/servericon</span><span class="cmd-desc">/servericon</span></div>
+          <div class="cmd-row"><span class="cmd-name">/feedback</span><span class="cmd-desc">/feedback &lt;сообщение&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/banner</span><span class="cmd-desc">/banner &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/change_nickname</span><span class="cmd-desc">/change_nickname &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/reset_nickname</span><span class="cmd-desc">/reset_nickname &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/translit</span><span class="cmd-desc">/translit &lt;текст&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/calculator</span><span class="cmd-desc">/calculator</span></div>
+          <div class="cmd-row"><span class="cmd-name">/translate</span><span class="cmd-desc">/translate &lt;язык&gt; &lt;текст&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/set_timer</span><span class="cmd-desc">/set_timer &lt;время&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/wiki</span><span class="cmd-desc">/wiki &lt;поиск&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/ping</span><span class="cmd-desc">/ping</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sayembed</span><span class="cmd-desc">/sayembed &lt;сообщение&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/say</span><span class="cmd-desc">/say &lt;сообщение&gt;</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>🎭 Ролевые игры</h3>
+          <div class="cmd-row"><span class="cmd-name">/hug</span><span class="cmd-desc">/hug &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/kiss</span><span class="cmd-desc">/kiss &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/kill</span><span class="cmd-desc">/kill &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bite</span><span class="cmd-desc">/bite &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cuddle</span><span class="cmd-desc">/cuddle &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bonk</span><span class="cmd-desc">/bonk &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/blush</span><span class="cmd-desc">/blush</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cry</span><span class="cmd-desc">/cry</span></div>
+          <div class="cmd-row"><span class="cmd-name">/dance</span><span class="cmd-desc">/dance</span></div>
+          <div class="cmd-row"><span class="cmd-name">/wink</span><span class="cmd-desc">/wink &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/pat</span><span class="cmd-desc">/pat &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/lick</span><span class="cmd-desc">/lick &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/smug</span><span class="cmd-desc">/smug</span></div>
+          <div class="cmd-row"><span class="cmd-name">/smile</span><span class="cmd-desc">/smile</span></div>
+          <div class="cmd-row"><span class="cmd-name">/yeet</span><span class="cmd-desc">/yeet &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/wave</span><span class="cmd-desc">/wave &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/highfive</span><span class="cmd-desc">/highfive &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/handhold</span><span class="cmd-desc">/handhold &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nom</span><span class="cmd-desc">/nom &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/slap</span><span class="cmd-desc">/slap &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/poke</span><span class="cmd-desc">/poke &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/leg</span><span class="cmd-desc">/leg &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cringe</span><span class="cmd-desc">/cringe</span></div>
+          <div class="cmd-row"><span class="cmd-name">/happy</span><span class="cmd-desc">/happy</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bully</span><span class="cmd-desc">/bully &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/angry</span><span class="cmd-desc">/angry</span></div>
+          <div class="cmd-row"><span class="cmd-name">/love</span><span class="cmd-desc">/love &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/laugh</span><span class="cmd-desc">/laugh</span></div>
+          <div class="cmd-row"><span class="cmd-name">/run</span><span class="cmd-desc">/run</span></div>
+          <div class="cmd-row"><span class="cmd-name">/shoot</span><span class="cmd-desc">/shoot &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/shrug</span><span class="cmd-desc">/shrug</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sip</span><span class="cmd-desc">/sip</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sleepy</span><span class="cmd-desc">/sleepy</span></div>
+          <div class="cmd-row"><span class="cmd-name">/stab</span><span class="cmd-desc">/stab &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/stare</span><span class="cmd-desc">/stare &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/suicide</span><span class="cmd-desc">/suicide</span></div>
+          <div class="cmd-row"><span class="cmd-name">/tease</span><span class="cmd-desc">/tease &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/think</span><span class="cmd-desc">/think</span></div>
+          <div class="cmd-row"><span class="cmd-name">/thumbsup</span><span class="cmd-desc">/thumbsup &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/midfing</span><span class="cmd-desc">/midfing &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nervous</span><span class="cmd-desc">/nervous</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nuzzle</span><span class="cmd-desc">/nuzzle &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/peck</span><span class="cmd-desc">/peck &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/pout</span><span class="cmd-desc">/pout &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/wag</span><span class="cmd-desc">/wag &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/yes</span><span class="cmd-desc">/yes &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nope</span><span class="cmd-desc">/nope &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/tickle</span><span class="cmd-desc">/tickle &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/facepalm</span><span class="cmd-desc">/facepalm</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sad</span><span class="cmd-desc">/sad</span></div>
+          <div class="cmd-row"><span class="cmd-name">/punch</span><span class="cmd-desc">/punch &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/lurk</span><span class="cmd-desc">/lurk</span></div>
+          <div class="cmd-row"><span class="cmd-name">/panic</span><span class="cmd-desc">/panic</span></div>
+          <div class="cmd-row"><span class="cmd-name">/hold</span><span class="cmd-desc">/hold &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bored</span><span class="cmd-desc">/bored</span></div>
+          <div class="cmd-row"><span class="cmd-name">/disgust</span><span class="cmd-desc">/disgust &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/hi</span><span class="cmd-desc">/hi &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bye</span><span class="cmd-desc">/bye &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cheer</span><span class="cmd-desc">/cheer &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/die</span><span class="cmd-desc">/die</span></div>
+          <div class="cmd-row"><span class="cmd-name">/chase</span><span class="cmd-desc">/chase</span></div>
+          <div class="cmd-row"><span class="cmd-name">/yawn</span><span class="cmd-desc">/yawn</span></div>
+          <div class="cmd-row"><span class="cmd-name">/sleep</span><span class="cmd-desc">/sleep</span></div>
+          <div class="cmd-row"><span class="cmd-name">/nod</span><span class="cmd-desc">/nod &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/handshake</span><span class="cmd-desc">/handshake &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/baka</span><span class="cmd-desc">/baka &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/triggered</span><span class="cmd-desc">/triggered &lt;@пользователь&gt;</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>🎮 Игры</h3>
+          <div class="cmd-row"><span class="cmd-name">/random</span><span class="cmd-desc">/random</span></div>
+          <div class="cmd-row"><span class="cmd-name">/quote</span><span class="cmd-desc">/quote</span></div>
+          <div class="cmd-row"><span class="cmd-name">/8ball</span><span class="cmd-desc">/8ball &lt;вопрос&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/rps</span><span class="cmd-desc">/rps &lt;выбор&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/coinflip</span><span class="cmd-desc">/coinflip</span></div>
+          <div class="cmd-row"><span class="cmd-name">/start_guess</span><span class="cmd-desc">/start_guess</span></div>
+          <div class="cmd-row"><span class="cmd-name">/guess</span><span class="cmd-desc">/guess &lt;число&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/randomemoji</span><span class="cmd-desc">/randomemoji &lt;@пользователь&gt; &lt;@роль&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/dice</span><span class="cmd-desc">/dice</span></div>
+          <div class="cmd-row"><span class="cmd-name">/marry</span><span class="cmd-desc">/marry &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/divorce</span><span class="cmd-desc">/divorce &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/propose</span><span class="cmd-desc">/propose &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/annul</span><span class="cmd-desc">/annul &lt;@пользователь&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/gstart</span><span class="cmd-desc">/gstart &lt;минут&gt; &lt;приз&gt;</span></div>
+          <div class="cmd-row"><span class="cmd-name">/giveaway</span><span class="cmd-desc">/giveaway</span></div>
+          <div class="cmd-row"><span class="cmd-name">/reroll</span><span class="cmd-desc">/reroll &lt;#текстовый канал&gt; &lt;ID сообщения&gt;</span></div>
+        </div>
+
+        <div class="command-card">
+          <h3>🐾 Животные</h3>
+          <div class="cmd-row"><span class="cmd-name">/dog</span><span class="cmd-desc">/dog</span></div>
+          <div class="cmd-row"><span class="cmd-name">/cat</span><span class="cmd-desc">/cat</span></div>
+          <div class="cmd-row"><span class="cmd-name">/bird</span><span class="cmd-desc">/bird</span></div>
+          <div class="cmd-row"><span class="cmd-name">/fox</span><span class="cmd-desc">/fox</span></div>
+          <div class="cmd-row"><span class="cmd-name">/kangaroo</span><span class="cmd-desc">/kangaroo</span></div>
+          <div class="cmd-row"><span class="cmd-name">/koala</span><span class="cmd-desc">/koala</span></div>
+          <div class="cmd-row"><span class="cmd-name">/raccoon</span><span class="cmd-desc">/raccoon</span></div>
+          <div class="cmd-row"><span class="cmd-name">/redpanda</span><span class="cmd-desc">/redpanda</span></div>
+        </div>
+
+      </div>
+
+      <p id="search-empty" class="search-empty" hidden>Ничего не нашлось — попробуй другое слово 🙈</p>
+    </section>
+
+  </div>
+  <script src="index.js"></script>
+</body>
+  
+</html>
