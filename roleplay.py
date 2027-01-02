@@ -1359,6 +1359,7 @@ class RolePlay(commands.Cog):
             embed.set_footer(text="ForzaBot|Ролевые игры")
             await ctx.send(embed=embed)
 
+    
     @commands.command()
     async def tail(self, ctx, member:disnake.Member=None):
         if member is None:
@@ -1384,6 +1385,29 @@ class RolePlay(commands.Cog):
 
     
     @commands.command()
+    async def airkiss(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя чтобы послать воздушный поцелуй")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете послать воздушный поцелуй самому себе")
+        if member.bot:
+           return await ctx.send(
+           "Вы не можете послать воздушный поцелуй боту")
+        async with aiohttp.ClientSession() as session:
+            request=await session.get('https://api.otakugifs.xyz/gif?reaction=airkiss')
+            airkissjson=await request.json()
+            embed=disnake.Embed(
+            title="Воздушный поцелуй",
+            description=f"{ctx.author.mention} посылает воздушный поцелуй {member.mention}",
+            colour=000000
+            )
+            embed.set_image(url=airkissjson['url'])
+            embed.set_footer(text="EnergyBot|Ролевые игры")
+            await ctx.send(embed=embed)
+
+    @commands.command()
     async def triggered(self, ctx, member:disnake.Member=None):
         if member is None:
            return await ctx.send(
@@ -1406,29 +1430,30 @@ class RolePlay(commands.Cog):
              embed.set_footer(text="ForzaBot|Ролевые игры")
              await ctx.send(embed=embed)
 
+    
+    @commands.command()
+    async def bleh(self, ctx, member:disnake.Member=None):
+        if member is None:
+           return await ctx.send(
+           "Укажите пользователя чтобы сказать «Тьфу»")
+        if member == ctx.author:
+           return await ctx.send(
+           "Вы не можете сказать «Тьфу» самому себе")
+        if member.bot:
+           return await ctx.send(
+           "Вы не можете сказать боту «Тьфу»")
+        async with aiohttp.ClientSession() as session:
+            request=await session.get('https://nekos.best/api/v2/bleh')
+            blehjson=await request.json()
+            embed=disnake.Embed(
+            title="Тьфу",
+            description=f"{ctx.author.mention} говорит «Тьфу» {member.mention}",
+            colour=000000
+            )
+            embed.set_image(url=blehjson['results'][0]['url'])
+            embed.set_footer(text="EnergyBot|Ролевые игры")
+            await ctx.send(embed=embed)
 
-  @commands.command()
-  async def bleh(self, ctx, member:disnake.Member=None):
-      if member is None:
-         return await ctx.send(
-         "Укажите пользователя чтобы сказать «Тьфу»")
-     if member == ctx.author:
-        return await ctx.send(
-        "Вы не можете сказать «Тьфу» самому себе")
-     if member.bot:
-        return await ctx.send(
-        "Вы не можете сказать боту «Тьфу»")
-    async with aiohttp.ClientSession() as session:
-        request=await session.get('https://nekos.best/api/v2/bleh')
-        blehjson=await request.json()
-        embed=disnake.Embed(
-        title="Тьфу",
-        description=f"{ctx.author.mention} говорит «Тьфу» {member.mention}",
-        colour=000000
-        )
-        embed.set_image(url=blehjson['url'])
-        embed.set_footer(text="ForzaBot|Ролевые игры")
-        await ctx.send(embed=embed)
 
 def setup(bot):
     bot.add_cog(RolePlay(bot))
